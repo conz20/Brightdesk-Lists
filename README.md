@@ -13,7 +13,7 @@
 
 ## Standalone implementation
 
-This repository now includes the runnable standalone desktop application source, with its own product identity and startup configuration. The working workspace is implemented in the application code below. The preview artwork above remains a design concept, not a captured screenshot.
+This repository contains the runnable standalone desktop application source, with its own product identity and startup configuration. The actual workspace is rendered by the application code. The preview artwork above remains a design concept, not a captured screenshot.
 
 - [Desktop application shell](src/index.html)
 - [Product module](src/lists-service.js)
@@ -39,7 +39,9 @@ Brightdesk Lists is a local-first place to organise projects, inventories, conta
 
 ## Implementation status
 
-**Standalone source included.** This repository contains the desktop application, app modules, shared Rust engine integration, package configuration and automated UI tests. The README preview remains concept artwork; the actual interface is rendered by the application source.
+<badge>Repository scaffold</badge>
+
+This repository contains the standalone desktop application, app modules, shared Rust engine integration, package configuration and automated UI tests. The README preview remains concept artwork; the actual interface is rendered by the application source.
 
 ## Design brief
 
