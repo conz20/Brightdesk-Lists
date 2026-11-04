@@ -11,14 +11,15 @@
 
 > **Visual example:** This is the proposed Brightdesk Lists experience. It is a design concept, not a screenshot of a finished application.
 
-## Live implementation in Brightdesk Suite
+## Standalone implementation
 
-The working version of this app is currently integrated into the [Brightdesk Office Suite](https://github.com/connormolloy12/Brightdesk-suite). Its app module and UI integration checks are maintained there; the shared runtime styling is in [the suite stylesheet](https://github.com/connormolloy12/Brightdesk-suite/blob/main/src/styles.css).
+This repository contains the runnable standalone desktop application source for Brightdesk Lists. The actual workspace is rendered by the app code, and the professional design layer is loaded at runtime from `src/design-system.css`. The preview artwork above remains a design concept, not a captured screenshot.
 
-- [Lists service](https://github.com/connormolloy12/Brightdesk-suite/blob/main/src/lists-service.js)
-- [Lists UI integration tests](https://github.com/connormolloy12/Brightdesk-suite/blob/main/tests/lists-ui-integration.test.js)
-
-**Standalone status:** this repository is still a design and documentation scaffold. The preview above describes the intended standalone workspace; it is not a screenshot of this repository running as a separate app. The visual experience is implemented in the suite until the standalone app source is published here.
+- [Desktop application shell](src/index.html)
+- [Product module](src/lists-service.js)
+- [Professional design system](src/design-system.css)
+- [UI integration tests](tests/lists-ui-integration.test.js)
+- [Shared Brightdesk Suite](https://github.com/connormolloy12/Brightdesk-suite)
 
 ## Shared Brightdesk design standard
 
@@ -38,9 +39,11 @@ Brightdesk Lists is planned as a local-first place to organise projects, invento
 
 ## Implementation status
 
-<badge>Repository scaffold</badge>
+**Standalone source committed to main.**
 
-This repository currently contains the product brief and visual assets only. The runnable application source, package manifest, tests and desktop installers have not yet been added. Do not treat the concept preview as a working app.
+This repository now includes an Electron app shell, the app modules, the shared visual design layer, Rust engine integration, build scripts and automated UI tests. The preview artwork remains concept art rather than a screenshot of the running application.
+
+**Standalone source committed to main.** This repository now includes an Electron app shell, the app modules, the shared visual design layer, Rust engine integration, build scripts and automated UI tests. The preview artwork remains concept art rather than a screenshot of the running application.
 
 ## Design brief
 
