@@ -5,7 +5,9 @@
 
 <p align="center"><strong>Create structured lists to track projects, inventories and records.</strong></p>
 
-<p align="center"><img src="assets/previews/lists.svg" width="100%" alt="Brightdesk Lists workspace design preview"></p>
+<p align="center"><a href="https://raw.githubusercontent.com/connormolloy12/Brightdesk-Lists/main/assets/previews/lists.svg"><img src="assets/previews/lists.svg" width="100%" alt="Brightdesk Lists workspace design preview"></a></p>
+
+<p align="center"><sub>Select the preview to open the full-size artwork.</sub></p>
 
 > **Visual example:** This is the proposed Brightdesk Lists experience. It is a design concept, not a screenshot of a finished application.
 
