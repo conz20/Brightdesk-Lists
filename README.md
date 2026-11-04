@@ -9,6 +9,10 @@
 
 > **Visual example:** This is the proposed Brightdesk Lists experience. It is a design concept, not a screenshot of a finished application.
 
+## Shared Brightdesk design standard
+
+The planned product follows the [Brightdesk visual and interaction standard](https://github.com/connormolloy12/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md) for branding, icon usage, layout, responsive behaviour and accessibility.
+
 ## Product experience
 
 Brightdesk Lists is planned as a local-first place to organise projects, inventories, contacts and other records. Each list can have its own columns, filters and status values.
