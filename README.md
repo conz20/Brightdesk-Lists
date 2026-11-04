@@ -38,3 +38,26 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the planned screens, naviga
 ## Related project
 
 [Brightdesk Office Suite](https://github.com/connormolloy12/Brightdesk-suite)
+
+## Professional workspace examples and acceptance
+
+Lists should make everyday tracking feel organised and immediate. The main example should show a realistic inventory or project tracker with useful columns, status values, filters and a selected record.
+
+### Example workflow
+
+1. Create an inventory or project list.
+2. Add columns such as item, owner, status and due date.
+3. Add realistic records and update a status.
+4. Filter and sort the list to find a specific group of records.
+5. Export or otherwise verify the supported local data workflow.
+
+Use a strong table/list hierarchy, compact but readable rows, clear status treatment and consistent record actions. The three-dot menu must contain only implemented actions. Do not treat the repository scaffold or preview artwork as a working application.
+
+Follow the shared [Brightdesk visual and interaction standard](https://github.com/connormolloy12/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md).
+
+### Acceptance checks
+
+- The runnable product source, manifest and tests exist before the app is described as implemented.
+- Create/edit/search/filter/sort workflows are tested before being shown as functional.
+- Empty, populated and validation states are represented in examples.
+- Concept visuals are clearly distinguished from verified application screenshots.
