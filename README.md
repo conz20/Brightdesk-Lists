@@ -1,2 +1,36 @@
-# Brightdesk-Lists
-Brightdesk Lists – Task lists, organisation and list management.
+# Brightdesk Lists
+
+<p align="center"><img src="assets/branding/mark.svg" width="82" height="82" alt="Brightdesk brand mark"><br><strong>brightdesk</strong></p>
+<p align="center"><img src="assets/branding/icons/lists.svg" width="112" height="112" alt="Brightdesk Lists icon"></p>
+
+<p align="center"><strong>Create structured lists to track projects, inventories and records.</strong></p>
+
+<p align="center"><img src="assets/previews/lists.svg" width="100%" alt="Brightdesk Lists workspace design preview"></p>
+
+> **Visual example:** This is the proposed Brightdesk Lists experience. It is a design concept, not a screenshot of a finished application.
+
+## Product experience
+
+Brightdesk Lists is planned as a local-first place to organise projects, inventories, contacts and other records. Each list can have its own columns, filters and status values.
+
+## Planned capabilities
+
+- Create and manage multiple lists.
+- Add custom columns and records.
+- Search, filter and sort lists.
+- Export data and keep records on this device.
+- Use a consistent three-dot menu for list actions and settings.
+
+## Implementation status
+
+<badge>Repository scaffold</badge>
+
+This repository currently contains the product brief and visual assets only. The runnable application source, package manifest, tests and desktop installers have not yet been added. Do not treat the concept preview as a working app.
+
+## Design brief
+
+See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the planned screens, navigation and acceptance targets.
+
+## Related project
+
+[Brightdesk Office Suite](https://github.com/connormolloy12/Brightdesk-suite)
