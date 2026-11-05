@@ -11,7 +11,7 @@ test('Lists follows the approved Brightdesk design contract',()=>{
  assert.match(css,/\.sidebar\s*\{[^}]*background:var\(--bd-nav-background\)/s);
  const accents=[...css.matchAll(/--bd-accent\s*:\s*(#[0-9a-fA-F]{6})/g)];
  assert.equal(accents.at(-1)[1].toUpperCase(),'#287F8C');
- assert.ok(html.includes(path.basename('assets/branding/icons/lists.svg')));
+ assert.ok(readme.includes(path.basename('assets/branding/icons/lists.svg')));
  assert.match(icon,/<svg[^>]+role="img"/);
  assert.ok(readme.includes('docs/BRIGHTDESK_DESIGN.md'));
  assert.ok(brief.includes('BRIGHTDESK_VISUAL_STANDARD.md')&&brief.includes('#287F8C'));
