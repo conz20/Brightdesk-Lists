@@ -9,7 +9,7 @@
 
 <p align="center"><sub>Select the preview to open the full-size artwork.</sub></p>
 
-> **Concept preview:** This is original design artwork for Brightdesk Lists, not a screenshot captured from a running desktop build.
+> **Concept artwork — not a screenshot.** The preview above is original Brightdesk design artwork, not a capture from the running desktop build. A genuine screenshot will be added only after the current product window has been launched and its primary workflow checked.
 
 ## Desktop implementation
 
@@ -25,17 +25,15 @@ This repository contains the desktop source for Brightdesk Lists. Electron hosts
 
 The product follows the [Brightdesk visual and interaction standard](https://github.com/connormolloy12/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md) for branding, icon usage, layout, responsive behaviour and accessibility.
 
-## Product experience
+## Current first-use workflows
 
-Brightdesk Lists is designed as a local-first workspace for organising projects, inventories, contacts and other records. Each list can have its own columns, filters and status values.
+- Create, rename and delete separate lists.
+- Add, edit and delete records with a title, status, priority, due date and notes.
+- Add custom text, date and choice columns.
+- Search across records, filter by status and sort by a selected column.
+- Keep list data locally on the current device.
 
-## Planned capabilities
-
-- Create and manage multiple lists.
-- Add custom columns and records.
-- Search, filter and sort lists.
-- Export data and keep records on this device.
-- Use a consistent three-dot menu for list actions and settings.
+**Not included in this first version:** Shared editing, user permissions, attachments, automation, connected data sources and online forms.
 
 ## Implementation status
 
