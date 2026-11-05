@@ -25,7 +25,7 @@ test('final stylesheet tokens match the exact approved Lists palette', () => {
   };
 
   assert.equal(lastHex('--bd-accent'), '#287F8C');
-  assert.equal(lastHex('--bd-accent-strong'), '#1E6670');
+  assert.equal(lastHex('--bd-accent-strong'), '#1F626B');
   assert.equal(lastHex('--bd-accent-soft'), '#EDF6F7');
   assert.equal(lastHex('--bd-product-tint'), '#EDF6F7');
   assert.equal(lastHex('--bd-canvas'), '#F3F6FA');
