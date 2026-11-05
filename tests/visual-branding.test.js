@@ -16,3 +16,18 @@ test('Lists follows the approved Brightdesk design contract',()=>{
  assert.ok(readme.includes('docs/BRIGHTDESK_DESIGN.md'));
  assert.ok(brief.includes('BRIGHTDESK_VISUAL_STANDARD.md')&&brief.includes('#287F8C'));
 });
+
+test('final stylesheet tokens match the exact approved Lists palette', () => {
+  const css = fs.readFileSync(path.join(root, 'src', 'design-system.css'), 'utf8');
+  const lastHex = (token) => {
+    const values = [...css.matchAll(new RegExp(token + String.raw`\s*:\s*(#[0-9a-f]{6})`, 'gi'))];
+    return values.at(-1)?.[1].toUpperCase();
+  };
+
+  assert.equal(lastHex('--bd-accent'), '#287F8C');
+  assert.equal(lastHex('--bd-accent-strong'), '#1E6670');
+  assert.equal(lastHex('--bd-accent-soft'), '#EDF6F7');
+  assert.equal(lastHex('--bd-product-tint'), '#EDF6F7');
+  assert.equal(lastHex('--bd-canvas'), '#F3F6FA');
+  assert.equal(lastHex('--bd-ink'), '#202B3C');
+});
