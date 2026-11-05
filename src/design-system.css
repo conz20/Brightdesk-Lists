@@ -418,7 +418,7 @@ body,.main{background:var(--bd-canvas);color:var(--bd-ink)}
 /* Approved Brightdesk product palette v1.0.0 — final token values. */
 :root {
   --bd-accent: #287F8C;
-  --bd-accent-strong: #1E6670;
+  --bd-accent-strong: #1F626B;
   --bd-accent-soft: #EDF6F7;
   --bd-product-tint: #EDF6F7;
   --bd-focus: #287F8C;
