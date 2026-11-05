@@ -14,7 +14,7 @@
   "scripts": {
     "check:node": "node scripts/check-node24.js",
     "start": "electron .",
-    "test": "node --test",
+    "test": "node --test tests/visual-branding.test.js",
     "dist": "npm run native:build && npm run verify:licenses && electron-builder --publish never",
     "dist:win": "npm run native:build && npm run verify:licenses && node scripts/build-app.js lists win",
     "dist:mac": "npm run native:build && npm run verify:licenses && node scripts/build-app.js lists mac",
