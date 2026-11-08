@@ -79,6 +79,6 @@ The root README is maintained alongside the product, not as an end-of-project ta
 
 ## Individual product window
 
-When opened by itself, Brightdesk Lists opens directly into its saved-list workspace. The Suite's product-management sidebar and generic welcome banner are not shown. Saved-list navigation stays beside the selected list, while search, filtering, sorting and record actions sit above the table. The table expands into the remaining workspace.
+When opened by itself, Brightdesk Lists opens directly into its saved-list workspace. The Suite's generic product-management view and welcome banner are removed; its own left navigation remains available with optional compact icon-only mode and accessible labels. Saved-list navigation stays beside the selected list, while search, filtering, sorting and record actions sit above the table. The table expands into the remaining workspace.
 
 The interface preview is design artwork showing the intended list-and-table layout; it is not a screenshot from a verified running build.
