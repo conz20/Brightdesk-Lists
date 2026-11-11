@@ -25,6 +25,14 @@ This repository contains the desktop source for Brightdesk Lists. Electron hosts
 
 The product follows the [Brightdesk visual and interaction standard](https://github.com/connormolloy12/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md) for branding, icon usage, layout, responsive behaviour and accessibility.
 
+
+<p align="center"><img src="https://raw.githubusercontent.com/connormolloy12/Brightdesk-Design-System/design/product-window-system-2026-11-08/assets/navigation-states.svg" alt="Brightdesk navigation reference showing the fixed labelled Suite sidebar and optional compact product navigation" width="100%"></p>
+
+## Product navigation
+
+The left navigation is 232 px wide when expanded and collapses to a slim 76 px icon rail. The compact rail preserves each item's accessible name and tooltip. Individual product windows start compact at widths up to 1007 px and expanded at 1008 px and above. These are responsive desktop-window states, not a mobile edition or mobile build. Brightdesk supports desktop products for Windows, macOS and Linux only; no mobile application, mobile edition, mobile navigation mode or mobile installer is provided. Only individual product windows get collapsible navigation; the Suite keeps its fixed 192 px labelled sidebar.
+
+
 ## Cross-platform consistency
 
 The Windows, macOS and Linux editions use the same approved Brightdesk interface and supported product scope. Shared layout, typography, spacing, component states and navigation follow the [Brightdesk visual and interaction standard](https://github.com/connormolloy12/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md). This product's original icon and approved accent remain the same on every operating system. Only operating-system integrations such as window controls, native file dialogs, keyboard conventions and package formats may adapt to platform conventions.
@@ -66,3 +74,10 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 ## Documentation freshness
 
 The root README is maintained alongside the product, not as an end-of-project task. Every pull request that changes application code, tests, UI, design assets, screenshots, icons, configuration, dependencies, packaging, or build/release workflows must also update this README in the same pull request. Keep feature status, screenshots and visual references, application icons, setup/build instructions, platform compatibility, and repository links aligned with the latest verified implementation. Describe planned or untested functionality as planned, never as completed. The **README freshness** GitHub Actions check requires a root `README.md` update whenever a pull request or direct push to `main` changes a non-Markdown file; a passing check confirms inclusion, while reviewers remain responsible for checking factual accuracy and current visuals.
+
+
+## Individual product window
+
+When opened by itself, Brightdesk Lists opens directly into its saved-list workspace. The Suite's generic product-management view and welcome banner are removed; its own left navigation remains available with optional compact icon-only mode and accessible labels. Saved-list navigation stays beside the selected list, while search, filtering, sorting and record actions sit above the table. The table expands into the remaining workspace.
+
+The interface preview is design artwork showing the intended list-and-table layout; it is not a screenshot from a verified running build.

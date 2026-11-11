@@ -27,6 +27,7 @@ const configs = {
 const genericConfigs = Object.fromEntries((window.BrightdeskAppCatalog || []).filter(item => !['pages','sheets','slides','notes'].includes(item.id)).map(item => [item.id, { title: item.name, heading: item.name, desc: item.description }]));
 const fullCatalog = window.BrightdeskAppCatalog || [];
 const launchAppId = window.brightdesk.launchAppId || null;
+if (launchAppId) document.documentElement.classList.add('is-product-window');
 const catalog = fullCatalog;
 const installableCatalog = catalog.filter(item => item.availability === 'available');
 const state = {
@@ -771,8 +772,21 @@ function render() {
   const manager = state.view === 'manager';
   const languages = state.view === 'languages';
   $('app-manager').hidden = !manager; $('language-manager').hidden = !languages;
-  $('workspace').hidden = manager || languages; $('welcome').hidden = manager || languages || ['todo','lists','forms','planner','database','loop'].includes(state.app);
+  $('workspace').hidden = manager || languages; $('welcome').hidden = manager || languages || Boolean(launchAppId) || ['todo','lists','forms','planner','database','loop'].includes(state.app);
   $('app-title').textContent = manager ? t('sidebar.getApps') : (languages ? t('language.title') : (catalog.find(item => item.id === state.app)?.name || state.app));
+  if (launchAppId) {
+    const eyebrow = document.querySelector('.topbar .eyebrow');
+    if (eyebrow) eyebrow.textContent = 'PRODUCT WORKSPACE';
+    const heading = $('app-title');
+    const sourceIcon = document.querySelector(`.sidebar .nav[data-app="${launchAppId}"] .app-icon-image`);
+    if (heading && sourceIcon && !heading.querySelector('.product-title-icon')) {
+      const icon = sourceIcon.cloneNode();
+      icon.className = 'product-title-icon';
+      icon.alt = '';
+      icon.setAttribute('aria-hidden', 'true');
+      heading.prepend(icon);
+    }
+  }
   $('top-actions').hidden = manager || languages;
   if (manager) {
     $('save-status').textContent = t('manager.manageTitle'); renderAppManager();
@@ -892,6 +906,33 @@ $('lists-column-type').addEventListener('change',()=>{$('lists-column-options-wr
 $('export-button').addEventListener('click',exportCurrent);$('open-button').addEventListener('click',openFile);$('save-project').addEventListener('click',saveProject);
 $('updates-button').addEventListener('click',async()=>{const msg=$('update-message');msg.hidden=false;msg.textContent=t('common.updateChecking');try{const r=await window.brightdesk.checkForUpdates();if(!r?.ok)msg.textContent=r?.message||'Update checks are not configured yet.';}catch(e){msg.textContent=`Update check failed: ${e.message}`;}});
 window.brightdesk.onUpdateState?.(updateState=>{const msg=$('update-message');msg.hidden=false;msg.textContent=updateState.message;if(updateState.status==='available'){msg.textContent=updateState.message;}if(updateState.status==='downloaded'){const button=document.createElement('button');button.className='text-button';button.textContent=t('common.restartInstall');button.onclick=()=>window.brightdesk.installUpdate();msg.append(' ',button);}});
+
+
+const productSidebar = document.querySelector('.sidebar');
+const productSidebarToggle = $('sidebar-toggle');
+let sidebarPreference = null;
+function setSidebarState(state) {
+  if (!productSidebar || !productSidebarToggle) return;
+  const compact = state === 'compact';
+  productSidebar.classList.toggle('is-compact', compact);
+  const label = compact ? 'Expand navigation' : 'Collapse navigation';
+  productSidebarToggle.setAttribute('aria-expanded', String(!compact));
+  productSidebarToggle.setAttribute('aria-label', label);
+  productSidebarToggle.title = label;
+}
+function syncSidebarDensity() {
+  if (!launchAppId) return;
+  if (sidebarPreference) setSidebarState(sidebarPreference);
+  else setSidebarState(window.innerWidth <= 1007 ? 'compact' : 'expanded');
+}
+productSidebarToggle?.addEventListener('click', () => {
+  if (!launchAppId) return;
+  sidebarPreference = productSidebar.classList.contains('is-compact') ? 'expanded' : 'compact';
+  syncSidebarDensity();
+});
+window.addEventListener('resize', syncSidebarDensity);
+syncSidebarDensity();
+
 loadLocal();$('platform').textContent=`Desktop app · ${window.brightdesk.platform}`;
 (async()=>{
   try {
