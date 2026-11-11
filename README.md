@@ -68,6 +68,10 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 The root README is maintained alongside the product, not as an end-of-project task. Every pull request that changes application code, tests, UI, design assets, screenshots, icons, configuration, dependencies, packaging, or build/release workflows must also update this README in the same pull request. Keep feature status, screenshots and visual references, application icons, setup/build instructions, platform compatibility, and repository links aligned with the latest verified implementation. Describe planned or untested functionality as planned, never as completed. The **README freshness** GitHub Actions check requires a root `README.md` update whenever a pull request or direct push to `main` changes a non-Markdown file; a passing check confirms inclusion, while reviewers remain responsible for checking factual accuracy and current visuals.
 
 
+## Private CI runner
+
+Lists pull-request tests and README checks run on Brightdesk's repository-scoped private macOS ARM64 runner. Routine verification does not use GitHub-hosted paid runners. Installer matrix builds remain separate; native Windows, macOS and Linux runner availability and installer acceptance must be verified before describing those builds as ready.
+
 ## Installer and platform verification
 
 The product build configuration defines desktop packages for all three supported operating systems:
