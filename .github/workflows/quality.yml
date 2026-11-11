@@ -28,6 +28,9 @@ jobs:
         with:
           node-version: 24.22.2
 
+      - name: Add the existing Cargo bin directory to PATH
+        run: echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
       - name: Set up the pinned Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
