@@ -528,3 +528,13 @@ test('macOS installer diagnostics expose only safe bundle and receipt messages',
   assert.match(runner, /A Brightdesk installer receipt already exists; refusing to modify or forget it/);
   assert.doesNotMatch(runner, /Brightdesk\\.app/);
 });
+
+
+test('Lists quality and README checks use the private Mac runner instead of hosted runners', () => {
+  const quality = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'quality.yml'), 'utf8');
+  const readme = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'readme-freshness.yml'), 'utf8');
+
+  assert.match(quality, /runs-on: \[self-hosted, macOS, ARM64, brightdesk-product-ci\]/);
+  assert.match(readme, /runs-on: \[self-hosted, macOS, ARM64, brightdesk-product-ci\]/);
+  assert.doesNotMatch(quality + readme, /ubuntu-latest|windows-latest|macos-latest/);
+});
