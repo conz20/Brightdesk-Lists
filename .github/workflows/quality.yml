@@ -29,6 +29,9 @@ jobs:
           node-version: 24.22.2
           cache: npm
 
+      - name: Add preinstalled Cargo tools to PATH
+        run: echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
       - name: Set up the pinned Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
