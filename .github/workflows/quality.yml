@@ -28,14 +28,14 @@ jobs:
         with:
           node-version: 24.22.2
 
-      - name: Add preinstalled Cargo tools to PATH
-        run: echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
-
       - name: Set up the pinned Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.99.1
           components: rustfmt, clippy
+
+      - name: Ensure Cargo tools are available
+        run: echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
 
       - name: Cache Rust build
         uses: Swatinem/rust-cache@v2
