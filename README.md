@@ -67,6 +67,12 @@ These are configured build targets, not confirmation that a package has passed i
 
 **Desktop source is committed to `main`.** This repository includes an Electron desktop shell, product modules, the shared visual system, Rust engine integration, build scripts and automated interface tests. The interface design image is not a screenshot from a running build. A platform desktop installer should only be described as ready after its build and verification checks pass.
 
+## Printing
+
+Brightdesk Lists uses the shared local-first Printing adapter. The **Print** action lists configured operating-system printer queues and opens the visible system print dialog. **Printer settings** opens the operating system's own printer setup screen. Brightdesk does not silently create printer queues, install drivers or upload document content. A successful submission means the operating system accepted the job; it does not confirm that a physical page printed.
+
+The dependency-free adapter snapshot is kept in `src/printing-package/` and records its canonical source commit in `UPSTREAM.json`. Native macOS and Windows network-discovery helpers are not yet built and bundled by this product's packaging workflow; Linux discovery depends on the host's `ippfind` utility. Configured system queues and the visible print dialog are the current supported integration path.
+
 ## Design brief
 
 See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigation and acceptance targets.
