@@ -78,3 +78,9 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 ## Documentation freshness
 
 The root README is maintained alongside the product, not as an end-of-project task. Every pull request that changes application code, tests, UI, design assets, screenshots, icons, configuration, dependencies, packaging, or build/release workflows must also update this README in the same pull request. Keep feature status, screenshots and visual references, application icons, setup/build instructions, platform compatibility, and repository links aligned with the latest verified implementation. Describe planned or untested functionality as planned, never as completed. The **README freshness** GitHub Actions check requires a root `README.md` update whenever a pull request or direct push to `main` changes a non-Markdown file; a passing check confirms inclusion, while reviewers remain responsible for checking factual accuracy and current visuals.
+
+## Shared local JSON storage
+
+The shared-storage integration uses the Brightdesk-owned JSON helper from the private [Brightdesk-Common-Libs](https://github.com/conz20/Brightdesk-Common-Libs) repository. The exact source revision and Git blob are recorded in `src/vendor/brightdesk-common-libs/UPSTREAM.json`, and the product contract test checks the vendored bytes against that source.
+
+The helper is bundled locally and loaded before the renderer. It does not download code or access GitHub at runtime. Existing local document keys remain unchanged: `brightdesk-docs-v3`, the legacy `brightdesk-docs-v2` read fallback, and `brightdesk-app-setup-v1`. Reading legacy data does not remove or rewrite the legacy key; a later document save uses v3. Malformed stored JSON is surfaced for recovery rather than silently overwritten.
