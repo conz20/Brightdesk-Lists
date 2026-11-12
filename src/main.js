@@ -7,6 +7,7 @@ const fs = require('node:fs/promises');
 const { openOfficeFile, exportOfficeFile, cleanFileName, ensureExtension } = require('./file-service');
 const { BUILTIN_LANGUAGES, validateLanguagePack, getBuiltinLanguage } = require('./language-service');
 const { DictionaryService } = require('./dictionary-service');
+const { registerPrintingIpcHandlers } = require('./printing-ipc.cjs');
 const { PRODUCT_SLUGS, createDesktopDownload } = require('./desktop-downloads');
 let mainWindow;
 let agreementWindow;
@@ -40,6 +41,19 @@ function createWindow() {
   mainWindow.on('focus', () => { if (autoUpdater) checkForUpdates({ quiet: true }); });
 }
 function senderIsMain(event) { return mainWindow && event.sender === mainWindow.webContents; }
+
+const printingAdapters = new WeakMap();
+async function getPrintingAdapter(webContents) {
+  let adapterPromise = printingAdapters.get(webContents);
+  if (!adapterPromise) {
+    adapterPromise = import('./printing-package/index.mjs').then(({ createElectronPrintAdapter }) => (
+      createElectronPrintAdapter(webContents, { platform: process.platform, shell })
+    ));
+    printingAdapters.set(webContents, adapterPromise);
+  }
+  return adapterPromise;
+}
+registerPrintingIpcHandlers(ipcMain, { isAuthorizedSender: senderIsMain, getAdapter: getPrintingAdapter });
 ipcMain.handle('native:engine-info', event => {
   if (!senderIsMain(event)) throw new Error('Unauthorized native engine request.');
   return nativeEngine.engineInfo();
