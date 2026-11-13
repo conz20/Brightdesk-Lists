@@ -75,9 +75,10 @@ test("macOS printer discovery helper is a universal Apple Silicon and Intel exec
 
 });
 
-test("Lists quality checks use the approved runner and save Rust cache only on main",()=>{
+test("Lists quality checks isolate PR commits and save Rust cache only on main",()=>{
  const quality=read(".github/workflows/quality.yml"),freshness=read(".github/workflows/readme-freshness.yml");
  for(const workflow of [quality,freshness])assert.ok(workflow.includes("runs-on: [self-hosted, macOS, ARM64, brightdesk-product-ci]"));
+ assert.ok(quality.includes("group: app-quality-${{ github.workflow }}-${{ github.event.pull_request.head.sha || github.sha }}"));
  assert.ok(quality.includes("save-if: ${{ github.ref == 'refs/heads/main' }}"));
 });
 
