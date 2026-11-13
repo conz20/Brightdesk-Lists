@@ -32,6 +32,7 @@ test("built-in languages contain the Print and Printer settings labels",()=>{
 
 test("native discovery helpers are built and packaged on their matching host OS",()=>{
  const nativeBuild=read("scripts/build-native.js");
+ const macBuild=read("src/printing-package/tools/build-macos-printer-discovery.sh");
  for(const file of [
   "src/printing-package/native/macos/ipp-printer-discovery.swift",
   "src/printing-package/native/windows/ipp-printer-discovery.cpp",
@@ -39,6 +40,7 @@ test("native discovery helpers are built and packaged on their matching host OS"
   "src/printing-package/tools/build-windows-printer-discovery.ps1"
  ]) assert.ok(fs.statSync(path.join(process.cwd(),file)).isFile(),file);
  assert.ok(nativeBuild.includes("build-printing-native.js"));
+ assert.match(macBuild,/arm64-apple-macosx/);assert.match(macBuild,/x86_64-apple-macosx/);assert.match(macBuild,/lipo -create/);assert.match(macBuild,/-verify_arch arm64 x86_64/);
  const pkg=JSON.parse(read("package.json"));
  const nativePaths=[
   "src/printing-package/native/macos/brightdesk-ipp-discovery",
