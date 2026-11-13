@@ -66,3 +66,8 @@ test("macOS printer discovery helper is a universal Apple Silicon and Intel exec
  assert.ok(macBuild.includes('lipo "$OUTPUT" -verify_arch arm64 x86_64'));
  assert.equal(upstream.localPatches.macOSBuildScript.sourceCommit,"1b1d7264413520885b400884103095196377a659");
 });
+
+test("Lists quality and README checks use the existing approved self-hosted runner",()=>{
+ const quality=read(".github/workflows/quality.yml"),freshness=read(".github/workflows/readme-freshness.yml");
+ for(const workflow of [quality,freshness])assert.match(workflow,/runs-on: \\[self-hosted, macOS, ARM64, brightdesk-product-ci\\]/);
+});
