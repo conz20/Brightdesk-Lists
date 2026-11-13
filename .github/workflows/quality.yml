@@ -13,7 +13,8 @@ permissions:
 concurrency:
   # Keep each PR commit isolated so an older retry cannot cancel newer verification.
   group: app-quality-${{ github.workflow }}-${{ github.event.pull_request.head.sha || github.sha }}
-  cancel-in-progress: true
+  queue: max
+  cancel-in-progress: false
 
 jobs:
   quality:
