@@ -120,5 +120,5 @@ test("Brightdesk Forms exposes its existing question editor for content-only pri
 test("README freshness workflow remains compatible with the macOS system Bash", () => {
   const workflow = read(".github/workflows/readme-freshness.yml");
   assert.match(workflow, /while IFS= read -r -d '' file/);
-  assert.doesNotMatch(workflow, /\\bmapfile\\b/);
+  assert.ok(!workflow.includes("mapfile"));
 });
