@@ -82,4 +82,4 @@ The root README is maintained alongside the product, not as an end-of-project ta
 
 ## Customer Help
 
-The desktop header includes a **Help** link. It opens the Brightdesk Lists customer guide in the customer's normal browser. The desktop shell permits only the Brightdesk Help host and Wiki path for this external link; other new-window requests remain blocked. The customer help website is not yet published, so this link is not ready for customer release. Brightdesk remains usable offline; no document or product data is sent when Help is opened.
+The left sidebar includes a discreet **Help** link near the bottom. It opens the Brightdesk Lists customer guide in the customer's normal browser. The desktop shell permits only the Brightdesk Help host and Wiki path for this external link; other new-window requests remain blocked. The customer help website is not yet published, so this link is not ready for customer release. Brightdesk remains usable offline; no document or product data is sent when Help is opened.
