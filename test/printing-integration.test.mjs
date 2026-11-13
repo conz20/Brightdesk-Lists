@@ -39,3 +39,14 @@ test("all built-in language packs include printing action labels", () => {
     assert.ok(pack.translations["top.printerSettings"].length > 0);
   }
 });
+
+test("private self-hosted pull-request jobs do not execute fork-controlled code", () => {
+  const guard = "if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository";
+  const workflows = [
+    ".github/workflows/quality.yml",
+    ".github/workflows/readme-freshness.yml",
+  ];
+  for (const file of workflows) {
+    assert.ok(read(file).includes(guard), file + " must restrict self-hosted PR execution to this repository");
+  }
+});
