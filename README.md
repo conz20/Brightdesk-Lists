@@ -69,6 +69,8 @@ These are configured build targets, not confirmation that a package has passed i
 
 ## Printing
 
+Microsoft workflow comparison and known gaps: [Brightdesk Printing Compatibility Matrix](https://github.com/conz20/Brightdesk-suite/blob/feat/printing-suite-integration-2026-11-13/docs/PRINTING-COMPATIBILITY.md).
+
 Brightdesk Lists uses the shared local-first Printing adapter. The **Print** action lists configured operating-system printer queues and opens the visible system print dialog. **Printer settings** opens the operating system's own printer setup screen. Brightdesk does not silently create printer queues, install drivers or upload document content. A successful submission means the operating system accepted the job; it does not confirm that a physical page printed.
 
 The dependency-free adapter snapshot is kept in `src/printing-package/` and records its canonical source commit in `UPSTREAM.json`. Lists' quality and README checks use the existing private `brightdesk-product-ci` Mac runner rather than GitHub-hosted runners. The native build step compiles a universal macOS Bonjour/IPP helper for Apple Silicon and Intel, or the Windows IPP/WSD helper using the Windows SDK; both executables are unpacked outside ASAR. Linux network discovery depends on the host's `ippfind` utility. Native builds and physical printing still require platform-specific verification.
