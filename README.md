@@ -82,4 +82,5 @@ The root README is maintained alongside the product, not as an end-of-project ta
 
 ## Customer Help
 
-The left sidebar includes a discreet **Help** link near the bottom. It opens the Brightdesk Lists customer guide in the customer's normal browser. The desktop shell permits only the Brightdesk Help host and Wiki path for this external link; other new-window requests remain blocked. The customer help website is not yet published, so this link is not ready for customer release. Brightdesk remains usable offline; no document or product data is sent when Help is opened.
+The left sidebar includes a small, discreet **Help** link near the bottom. It opens the Brightdesk Lists guide at the reserved address `https://help.brightdesk.com/products/lists.html` in the customer's normal browser. The website is not live or verified yet, so this draft must not be released until the production address and all customer pages have been verified. The Wiki is updated independently: approved guide changes appear the next time a customer opens Help and do not require a Brightdesk installer update. Opening Help sends no document or product data.
+
