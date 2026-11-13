@@ -177,3 +177,9 @@ test("keeps friendly DNS-SD printer names without exposing their service URI", a
   assert.equal(Object.hasOwn(printers[0], "uri"), false);
   assert.equal(JSON.stringify(printers).includes(serviceUri), false);
 });
+
+test("Lists quality workflow queues verification attempts instead of cancelling them", () => {
+  const quality = read(".github/workflows/quality.yml");
+  assert.ok(quality.includes("queue: max"));
+  assert.ok(quality.includes("cancel-in-progress: false"));
+});
