@@ -73,6 +73,9 @@ Brightdesk Lists uses the shared local-first Printing adapter. The **Print** act
 
 The dependency-free adapter snapshot is kept in `src/printing-package/` and records its canonical source commit in `UPSTREAM.json`. Lists' quality and README checks use the existing private `brightdesk-product-ci` Mac runner rather than GitHub-hosted runners. The native build step compiles a universal macOS Bonjour/IPP helper for Apple Silicon and Intel, or the Windows IPP/WSD helper using the Windows SDK; both executables are unpacked outside ASAR. Linux network discovery depends on the host's `ippfind` utility. Native builds and physical printing still require platform-specific verification.
 
+
+**Customer-facing UI boundary:** the renderer currently connects only queue listing, Print and Printer settings. Network discovery, user-approved WSD pairing and capability lookup are exposed through protected IPC/preload APIs but are not wired to a customer-facing screen. Users must add the printer through operating-system settings before it becomes a usable queue.
+
 ## Design brief
 
 See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigation and acceptance targets.
