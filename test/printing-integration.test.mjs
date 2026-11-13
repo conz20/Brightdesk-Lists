@@ -80,6 +80,7 @@ test("Lists quality checks isolate PR commits and save Rust cache only on main",
  for(const workflow of [quality,freshness])assert.ok(workflow.includes("runs-on: [self-hosted, macOS, ARM64, brightdesk-product-ci]"));
  assert.ok(quality.includes("group: app-quality-${{ github.workflow }}-${{ github.event.pull_request.head.sha || github.sha }}"));
  assert.ok(quality.includes("save-if: ${{ github.ref == 'refs/heads/main' }}"));
+ assert.doesNotMatch(quality, /^\s+cache:\s+npm\s*$/m, "Avoid the setup-node npm cache post-job cleanup on the self-hosted runner");
 });
 
 
