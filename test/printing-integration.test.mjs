@@ -25,7 +25,7 @@ test("Lists exposes Print actions through protected main-process IPC and preload
 
 test("built-in languages contain the Print and Printer settings labels",()=>{
  for(const locale of ["en-AU","de-DE","es-ES","fr-FR"]){
-  const p=JSON.parse(read(\`src/languages/\${locale}.json\`));
+  const p=JSON.parse(read("src/languages/"+locale+".json"));
   assert.ok(p.translations["top.print"]);assert.ok(p.translations["top.printerSettings"]);
  }
 });
