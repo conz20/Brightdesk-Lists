@@ -46,7 +46,13 @@ jobs:
             exit 1
           fi
 
-          mapfile -t changed_files < <(git diff --name-only "$DIFF_RANGE")
+          changed_files_file="$(mktemp)"
+          trap 'rm -f "$changed_files_file"' EXIT
+          git diff --name-only -z "$DIFF_RANGE" > "$changed_files_file"
+          changed_files=()
+          while IFS= read -r -d '' file; do
+            changed_files+=("$file")
+          done < "$changed_files_file"
 
           if (( ${#changed_files[@]} == 0 )); then
             echo "No changed files were found. README freshness check passed."
