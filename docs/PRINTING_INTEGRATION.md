@@ -6,6 +6,8 @@ The Electron main process registers sender-authorized IPC for configured queue l
 
 Print uses Electron's visible operating-system print dialog. Brightdesk does not silently create queues, install drivers, pair printers or upload document contents.
 
+
+**Customer-facing UI boundary:** the renderer currently connects only queue listing, Print and Printer settings. Network discovery, user-approved WSD pairing and capability lookup are exposed through protected IPC/preload APIs but are not wired to a customer-facing screen. Users must add the printer through operating-system settings before it becomes a usable queue.
 ## Native integration
 
 - macOS builds a universal Bonjour/IPP discovery helper for Apple Silicon and Intel.
