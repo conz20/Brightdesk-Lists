@@ -84,3 +84,7 @@ The root README is maintained alongside the product, not as an end-of-project ta
 Brightdesk Lists uses the shared local-first Printing adapter. The **Print** action lists configured operating-system printer queues and opens the visible system print dialog. **Printer settings** opens the operating system's own printer setup screen. Brightdesk does not silently create printer queues, install drivers or upload document content. A successful submission means the operating system accepted the job; it does not confirm that a physical page printed.
 
 The dependency-free adapter snapshot is kept in `src/printing-package/` and records its canonical source commit in `UPSTREAM.json`. Virtual-printer tests cover queue listing, capability reporting, accepted submissions, removed queues and spooler rejection without a physical printer. Native macOS and Windows network-discovery helpers are not yet built and bundled by this product's packaging workflow; Linux discovery depends on the host's `ippfind` utility. Configured system queues and the visible print dialog are the current supported integration path.
+
+## Private self-hosted CI
+
+Pull-request workflows that use owner-operated runners run only for changes made in this repository. Pull requests from forks are not executed on these private computers.
