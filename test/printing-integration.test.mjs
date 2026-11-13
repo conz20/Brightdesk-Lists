@@ -79,3 +79,21 @@ test("Lists quality and README checks use the existing approved self-hosted runn
  const quality=read(".github/workflows/quality.yml"),freshness=read(".github/workflows/readme-freshness.yml");
  for(const workflow of [quality,freshness])assert.ok(workflow.includes("runs-on: [self-hosted, macOS, ARM64, brightdesk-product-ci]"));
 });
+
+
+test("prepares a content-only print document for every Brightdesk product", () => {
+  const app = read("src/app.js");
+  const css = read("src/styles.css");
+  assert.match(app, /const PRINTABLE_APP_TARGETS/);
+  assert.match(app, /createBrightdeskPrintDocument/);
+  assert.match(app, /activeDoc\(\)\.slides/);
+  for (const appId of [
+    "pages", "sheets", "slides", "notes", "database",
+    "forms", "lists", "planner", "todo", "loop"
+  ]) {
+    assert.ok(app.includes(appId), `Missing print support for ${appId}`);
+  }
+  assert.match(app, /brightdesk-print-root/);
+  assert.match(css, /#brightdesk-print-root/);
+  assert.match(css, /data-app=["']slides["']/);
+});
