@@ -58,7 +58,7 @@ jobs:
             exit 0
           fi
 
-          printf 'Changed files:\\n%s\\n' "$changed_files"
+          printf 'Changed files:\n%s\n' "$changed_files"
 
           readme_changed=false
           non_markdown_changed=false
