@@ -58,7 +58,7 @@ These are configured build targets, not confirmation that a package has passed i
 - Create, rename and delete separate lists.
 - Add, edit and delete records with a title, status, priority, due date and notes.
 - Add custom text, date and choice columns.
-- Search across records, filter by status and sort by a selected column. **Active** includes Not started and In progress; **Done** shows completed records.
+- Search across records, filter by status and sort by a selected column. **Active** includes Not started and In progress; **Done** shows completed records. **Active** includes Not started and In progress; **Done** shows completed records.
 - Keep list data locally on the current device.
 
 **Not included in this first version:** Shared editing, user permissions, attachments, automation, connected data sources and online forms.
@@ -74,6 +74,8 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 ## Related project
 
 [Brightdesk Office Suite](https://github.com/connormolloy12/Brightdesk-suite)
+
+Routine app-quality and README-freshness checks run on the private macOS ARM64 runner, not GitHub-hosted runners. Workflow actions are pinned to immutable commit SHAs; platform-specific installer packaging remains a separate verification activity.
 
 ## Documentation freshness
 
