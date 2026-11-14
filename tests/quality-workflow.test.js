@@ -10,6 +10,7 @@ const workflowPath = path.resolve(__dirname, '..', '.github', 'workflows', 'qual
 test('routine product quality checks use the private macOS runner, not hosted billing', () => {
   const workflow = fs.readFileSync(workflowPath, 'utf8');
   assert.match(workflow, /runs-on: self-hosted/);
+  assert.match(workflow, /github.event_name != 'pull_request'.*github.event.pull_request.head.repo.full_name == github.repository/);
   assert.doesNotMatch(workflow, /ubuntu-latest|windows-latest|macos-latest/);
 });
 
