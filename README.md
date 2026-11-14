@@ -75,7 +75,7 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 
 [Brightdesk Office Suite](https://github.com/connormolloy12/Brightdesk-suite)
 
-Routine app-quality and README-freshness checks run on the private macOS ARM64 runner, not GitHub-hosted runners. Workflow actions are pinned to immutable commit SHAs; platform-specific installer packaging remains a separate verification activity.
+Routine app-quality and README-freshness checks run on the private macOS runner, not GitHub-hosted runners. Workflow actions are pinned to immutable commit SHAs; platform-specific installer packaging remains a separate verification activity.
 
 ## Documentation freshness
 
