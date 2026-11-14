@@ -25,4 +25,5 @@ test('quality workflow actions are pinned to immutable commit SHAs', () => {
   assert.match(workflow, /npm run rust:check/);
   assert.match(workflow, /BRIGHTDESK_REQUIRE_NATIVE_ENGINE: "1"/);
   assert.match(workflow, /npm test/);
+  assert.match(workflow, /uses: \.\/\.github\/actions\/runner-workspace-cleanup/);
 });
