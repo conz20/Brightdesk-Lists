@@ -17,4 +17,5 @@ test('README freshness checkout is SHA-pinned and shell is compatible with macOS
   assert.match(checkout || '', /@[0-9a-f]{40}$/);
   assert.match(workflow, /while IFS= read -r file; do/);
   assert.doesNotMatch(workflow, /mapfile|readarray/);
+  assert.match(workflow, /uses: \.\/\.github\/actions\/runner-workspace-cleanup/);
 });
