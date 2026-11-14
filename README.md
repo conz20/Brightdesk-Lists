@@ -58,7 +58,7 @@ These are configured build targets, not confirmation that a package has passed i
 - Create, rename and delete separate lists.
 - Add, edit and delete records with a title, status, priority, due date and notes.
 - Add custom text, date and choice columns.
-- Search across records, filter by status and sort by a selected column.
+- Search across records, filter by status and sort by a selected column. **Active** includes Not started and In progress; **Done** shows completed records.
 - Keep list data locally on the current device.
 
 **Not included in this first version:** Shared editing, user permissions, attachments, automation, connected data sources and online forms.
