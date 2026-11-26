@@ -75,6 +75,12 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 
 [Brightdesk Office Suite](https://github.com/conz20/Brightdesk-suite)
 
+## Customer network and dictionary status
+
+Normal customer operation must remain local and offline. The only permitted customer-facing internet activity is official Brightdesk product updates and official Brightdesk-controlled language-resource discovery, download and update. No third-party runtime dictionary downloads or remote spelling checks are approved, and document text must never be uploaded. The shared language catalogue currently has 92 entries but zero available dictionary packs.
+
+**Current main-branch blocker:** `src/dictionary-service.js` still contains an upstream dictionary-fetch path. Draft [PR #8](https://github.com/conz20/Brightdesk-Lists/pull/8) proposes removing third-party downloads, but its current checks are cancelled and its branch is two commits behind `main`. Do not describe the current main branch as compliant or release-ready until that change is reconciled, verified on the current head and integrated through the normal review process.
+
 ## Documentation freshness
 
 The root README is maintained alongside the product, not as an end-of-project task. Every pull request that changes application code, tests, UI, design assets, screenshots, icons, configuration, dependencies, packaging, or build/release workflows must also update this README in the same pull request. Keep feature status, screenshots and visual references, application icons, setup/build instructions, platform compatibility, and repository links aligned with the latest verified implementation. Describe planned or untested functionality as planned, never as completed. The **README freshness** GitHub Actions check requires a root `README.md` update whenever a pull request or direct push to `main` changes a non-Markdown file; a passing check confirms inclusion, while reviewers remain responsible for checking factual accuracy and current visuals.
