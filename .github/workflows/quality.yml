@@ -11,13 +11,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: app-quality-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Keep each PR commit isolated so an older retry cannot cancel newer verification.
+  group: app-quality-${{ github.workflow }}-${{ github.event.pull_request.head.sha || github.sha }}
+  queue: max
+  cancel-in-progress: false
 
 jobs:
   quality:
     name: App tests and Rust engine checks
-    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, macOS, ARM64, brightdesk-product-ci]
     timeout-minutes: 30
     steps:
       - name: Check out source
@@ -27,7 +30,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24.22.2
-          cache: npm
 
       - name: Set up the pinned Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -40,6 +42,8 @@ jobs:
         with:
           workspaces: |
             rust -> rust/target
+          # PRs reuse the main cache without running the expensive save/cleanup phase.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Install locked dependencies
         run: npm ci
