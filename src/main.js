@@ -28,6 +28,16 @@ if (selectedProductId && !supportedProducts.has(selectedProductId)) {
 }
 
 function sendUpdateState(state) { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('updates:state', state); }
+const allowedBrightdeskHelpPaths = new Set(['/products/lists.html']);
+
+function openBrightdeskHelp(url) {
+  try {
+    const target = new URL(url);
+    if (target.origin !== 'https://help.brightdesk.com' || target.search || target.hash || !allowedBrightdeskHelpPaths.has(target.pathname)) return;
+    void shell.openExternal(target.href).catch(() => {});
+  } catch {}
+}
+
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1440, height: 920, minWidth: 980, minHeight: 680,
@@ -35,7 +45,7 @@ function createWindow() {
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, additionalArguments: selectedProductId ? [`--brightdesk-app=${selectedProductId}`] : [] }
   });
   mainWindow.loadFile(path.join(__dirname, 'index.html'));
-  mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => { openBrightdeskHelp(url); return { action: 'deny' }; });
   mainWindow.webContents.on('will-navigate', event => event.preventDefault());
   mainWindow.on('focus', () => { if (autoUpdater) checkForUpdates({ quiet: true }); });
 }
