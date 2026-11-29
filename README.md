@@ -95,3 +95,7 @@ The desktop renderer uses `src/assets/brand/brightdesk-mark.svg` for the sidebar
 The App Centre and product navigation use the original Brightdesk SVG icons bundled under `src/assets/product-icons/`. The shared lookup in `src/app-icons.js` maps all ten customer products to their artwork, including the Decks and Workspace icons used by the internal `slides` and `loop` app IDs. Icons load from the installed application; no remote icon requests or external asset service are required.
 
 The icon files are covered by the product-icon regression tests and included by the existing `src/**/*` desktop packaging rule.
+
+## CI and runner policy
+
+The automated product-quality and README freshness checks run on GitHub-hosted Ubuntu runners. Self-hosted runners and an owner's personal computer are not authorised. If this private repository's included GitHub Actions capacity is unavailable, validation must wait until included capacity returns; paid overages must not be enabled.
