@@ -95,3 +95,7 @@ The desktop renderer uses `src/assets/brand/brightdesk-mark.svg` for the sidebar
 The App Centre and product navigation use the original Brightdesk SVG icons bundled under `src/assets/product-icons/`. The shared lookup in `src/app-icons.js` maps all ten customer products to their artwork, including the Decks and Workspace icons used by the internal `slides` and `loop` app IDs. Icons load from the installed application; no remote icon requests or external asset service are required.
 
 The icon files are covered by the product-icon regression tests and included by the existing `src/**/*` desktop packaging rule.
+
+## Individual product window navigation
+
+When Lists is launched in its own product window, it uses the shared 232 px expanded / 76 px compact navigation shell with an accessible collapse/expand control. The six contextual workspace panes (To Do, Lists, Forms, Planner, Database and Workspace) use separate 192 px desktop navigation columns and stack above their content at 760 px and below. Long work areas remain vertically reachable inside the fixed-height product window. Compact navigation preserves the customer Help link as an icon-only item when the separate Help link is integrated.
