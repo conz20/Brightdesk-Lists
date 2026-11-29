@@ -157,3 +157,25 @@
 /* Product icons are local, original Brightdesk SVG assets. */
 .app-icon-image{display:block;width:34px;height:34px;flex:0 0 34px;object-fit:contain}
 .app-card-header .app-icon-image{width:40px;height:40px;flex-basis:40px}
+
+
+/* Inner workspace navigation uses a separate 192 px desktop column. */
+@media (min-width: 761px) {
+  .todo-app { grid-template-columns: 192px minmax(0, 1fr); }
+  .todo-sidebar { width: 192px; min-width: 192px; }
+  .lists-app { grid-template-columns: 192px minmax(0, 1fr); }
+  .lists-sidebar { width: 192px; min-width: 192px; }
+  .forms-app { grid-template-columns: 192px minmax(0, 1fr); }
+  .forms-sidebar { width: 192px; min-width: 192px; }
+  .planner-app { grid-template-columns: 192px minmax(0, 1fr); }
+  .planner-sidebar { width: 192px; min-width: 192px; }
+  .database-app { grid-template-columns: 192px minmax(0, 1fr); }
+  .database-sidebar { width: 192px; min-width: 192px; }
+  .workspace-app { grid-template-columns: 192px minmax(0, 1fr); }
+  .workspace-sidebar { width: 192px; min-width: 192px; }
+  .todo-sidebar h2 { display: block; }
+}
+@media (max-width: 760px) {
+  .todo-app, .lists-app, .forms-app, .planner-app, .database-app, .workspace-app { grid-template-columns: 1fr; }
+  .todo-sidebar, .lists-sidebar, .forms-sidebar, .planner-sidebar, .database-sidebar, .workspace-sidebar { width: auto; min-width: 0; }
+}
