@@ -99,3 +99,6 @@ The icon files are covered by the product-icon regression tests and included by 
 ## Individual product window navigation
 
 When Lists is launched in its own product window, it uses the shared 232 px expanded / 76 px compact navigation shell with an accessible collapse/expand control. The six contextual workspace panes (To Do, Lists, Forms, Planner, Database and Workspace) use separate 192 px desktop navigation columns and stack above their content at 760 px and below. Long work areas remain vertically reachable inside the fixed-height product window. Compact navigation preserves the customer Help link as an icon-only item when the separate Help link is integrated.
+## CI and runner policy
+
+The automated product-quality and README freshness checks run on GitHub-hosted Ubuntu runners. Self-hosted runners and an owner's personal computer are not authorised. If this private repository's included GitHub Actions capacity is unavailable, validation must wait until included capacity returns; paid overages must not be enabled.
