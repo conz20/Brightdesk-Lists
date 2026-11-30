@@ -10,12 +10,12 @@ const workflowDir = path.join(root, '.github', 'workflows');
 const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
 
 test('Lists CI policy requires included GitHub-hosted runners only', () => {
-  const files = fs.readdirSync(workflowDir).filter(file => /\\.ya?ml$/i.test(file));
+  const files = fs.readdirSync(workflowDir).filter(file => /\.ya?ml$/i.test(file));
   assert.ok(files.length > 0, 'workflow definitions must exist');
   for (const file of files) {
     const source = fs.readFileSync(path.join(workflowDir, file), 'utf8');
     assert.doesNotMatch(source, /self-hosted/i, file);
-    assert.match(source, /runs-on:\\s*ubuntu-latest/, file);
+    assert.match(source, /runs-on:\s*ubuntu-latest/, file);
   }
 });
 
