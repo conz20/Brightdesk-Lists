@@ -23,16 +23,16 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 24.22.3
+      - name: Set up Node.js 26.14.0
         uses: actions/setup-node@v4
         with:
-          node-version: 24.22.3
+          node-version: 26.14.0
           cache: npm
 
       - name: Set up the pinned Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: 1.99.1
+          toolchain: 1.100.1
           components: rustfmt, clippy
 
       - name: Cache Rust build
