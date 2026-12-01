@@ -84,3 +84,21 @@ The root README is maintained alongside the product, not as an end-of-project ta
 Brightdesk Lists source code is licensed under the standard MIT License in [LICENSE](LICENSE). MIT permits use, modification and redistribution of covered code, including commercial use and sale, provided the required notices are retained. Official Brightdesk downloads remain free of charge; that distribution policy does not narrow the MIT rights already granted.
 
 MIT does not grant a general right to present a modified build as an official Brightdesk release or to use Brightdesk branding misleadingly. Third-party dependencies, fonts and other bundled resources retain their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The portfolio-wide [licensing and brand standard](https://github.com/conz20/Brightdesk-suite/blob/main/docs/LICENSING_AND_BRAND_STANDARD.md) and [official release identity policy](https://github.com/conz20/Brightdesk-suite/blob/main/BRAND-AND-RELEASE-IDENTITY.md) explain those boundaries.
+
+## Renderer brand asset
+
+The desktop renderer uses `src/assets/brand/brightdesk-mark.svg` for the sidebar brand image and SVG favicon. This local copy is taken from the existing `assets/branding/mark.svg` and is included in the packaged application by the existing `src/**/*` file rule. App Centre product preview artwork remains in `src/assets/apps/`. No remote image host or runtime asset download is used.
+
+
+## Local product icon assets
+
+The App Centre and product navigation use the original Brightdesk SVG icons bundled under `src/assets/product-icons/`. The shared lookup in `src/app-icons.js` maps all ten customer products to their artwork, including the Decks and Workspace icons used by the internal `slides` and `loop` app IDs. Icons load from the installed application; no remote icon requests or external asset service are required.
+
+The icon files are covered by the product-icon regression tests and included by the existing `src/**/*` desktop packaging rule.
+
+## Individual product window navigation
+
+When Lists is launched in its own product window, it uses the shared 232 px expanded / 76 px compact navigation shell with an accessible collapse/expand control. The six contextual workspace panes (To Do, Lists, Forms, Planner, Database and Workspace) use separate 192 px desktop navigation columns and stack above their content at 760 px and below. Long work areas remain vertically reachable inside the fixed-height product window. Compact navigation preserves the customer Help link as an icon-only item when the separate Help link is integrated.
+## CI and runner policy
+
+The automated product-quality and README freshness checks run on GitHub-hosted Ubuntu runners. Self-hosted runners and an owner's personal computer are not authorised. If this private repository's included GitHub Actions capacity is unavailable, validation must wait until included capacity returns; paid overages must not be enabled.
