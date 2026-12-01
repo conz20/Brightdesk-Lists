@@ -17,14 +17,14 @@ test('Node.js LTS is pinned consistently across manifests, setup files and CI', 
   assert.equal(lock.packages[''].engines.node, '26.14.0');
   assert.equal(read('.node-version').trim(), '26.14.0');
   assert.equal(read('.nvmrc').trim(), '26.14.0');
-  assert.match(read('.devcontainer/Dockerfile'), /^FROM node:26\\.14\\.0-bookworm/m);
-  assert.match(workflow, /node-version: 26\\.14\\.0/);
+  assert.match(read('.devcontainer/Dockerfile'), /^FROM node:26\.14\.0-bookworm/m);
+  assert.match(workflow, /node-version: 26\.14\.0/);
 });
 
 test('Rust and GitHub Actions pins use the reviewed current versions', () => {
-  assert.match(read('rust-toolchain.toml'), /channel=\"1\\.100\\.1\"/);
-  assert.match(workflow, /toolchain: 1\\.100\\.1/);
+  assert.match(read('rust-toolchain.toml'), /channel=\"1\.100\.1\"/);
+  assert.match(workflow, /toolchain: 1\.100\.1/);
   assert.match(workflow, /actions\\/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1/);
   assert.match(workflow, /actions\\/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1/);
-  assert.doesNotMatch(workflow, /self-hosted|actions\\/checkout@v4|actions\\/setup-node@v4|toolchain: 1\\.99\\.1/);
+  assert.doesNotMatch(workflow, /self-hosted|actions\\/checkout@v4|actions\\/setup-node@v4|toolchain: 1\.99\.1/);
 });
