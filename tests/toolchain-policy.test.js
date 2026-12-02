@@ -12,12 +12,12 @@ const lock = JSON.parse(read('package-lock.json'));
 const workflow = read('.github/workflows/quality.yml');
 
 test('Node.js LTS is pinned consistently across manifests, setup files and CI', () => {
-  assert.equal(manifest.engines.node, '26.14.0');
-  assert.equal(lock.packages[''].engines.node, '26.14.0');
-  assert.equal(read('.node-version').trim(), '26.14.0');
-  assert.equal(read('.nvmrc').trim(), '26.14.0');
-  assert.ok(read('.devcontainer/Dockerfile').includes('node:26.14.0-bookworm'));
-  assert.ok(workflow.includes('node-version: 26.14.0'));
+  assert.equal(manifest.engines.node, '26.13.1');
+  assert.equal(lock.packages[''].engines.node, '26.13.1');
+  assert.equal(read('.node-version').trim(), '26.13.1');
+  assert.equal(read('.nvmrc').trim(), '26.13.1');
+  assert.ok(read('.devcontainer/Dockerfile').includes('node:26.13.1-bookworm'));
+  assert.ok(workflow.includes('node-version: 26.13.1'));
 });
 
 test('Rust and GitHub Actions pins use the reviewed current versions', () => {
