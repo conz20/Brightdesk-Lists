@@ -23,7 +23,7 @@ test('manifest, lockfile and CI use the current stable and security-fixed depend
   const lockedRoot = packages[''];
 
   assert.equal(manifest.engines.node, '26.14.0');
-  assert.equal(manifest.devDependencies.electron, '45.6.0');
+  assert.equal(manifest.devDependencies.electron, '45.6.1');
   assert.equal(manifest.devDependencies['electron-builder'], '26.18.1');
   assert.equal(manifest.dependencies['fast-xml-parser'], '5.12.1');
   assert.equal(manifest.dependencies.mammoth, '1.13.0');
@@ -37,7 +37,7 @@ test('manifest, lockfile and CI use the current stable and security-fixed depend
   assert.equal(lockedRoot.engines.node, manifest.engines.node);
   assert.equal(lockedRoot.devDependencies.electron, manifest.devDependencies.electron);
   assert.equal(lockedRoot.devDependencies['electron-builder'], manifest.devDependencies['electron-builder']);
-  assert.equal(packages['node_modules/electron'].version, '45.6.0');
+  assert.equal(packages['node_modules/electron'].version, '45.6.1');
   assert.equal(packages['node_modules/electron-builder'].version, '26.18.1');
   assert.equal(packages['node_modules/cross-spawn'].version, '7.1.2');
   assert.equal(packages['node_modules/fast-xml-parser'].version, '5.12.1');
@@ -65,11 +65,11 @@ test('all Node.js setup helpers and installation guidance use the exact current 
   const files = [
     '.node-version',
     '.nvmrc',
-    'scripts/activate-node24.sh',
-    'scripts/use-node24.sh',
-    'scripts/install-node24.sh',
-    'scripts/install-node24.ps1',
-    'scripts/check-node24.js',
+    'scripts/activate-node26.sh',
+    'scripts/use-node26.sh',
+    'scripts/install-node26.sh',
+    'scripts/install-node26.ps1',
+    'scripts/check-node26.js',
     'scripts/release-preflight.js',
     'scripts/verify-lockfile.js',
     'scripts/setup/bootstrap-dev.js',
