@@ -79,6 +79,14 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 
 [Brightdesk Office Suite](https://github.com/conz20/Brightdesk-suite)
 
+## Desktop installer workflow
+
+The repository contains a product-specific desktop installer workflow for Brightdesk Lists. It is configured to run quality checks on GitHub-hosted Ubuntu and to build installers only after an explicit request on GitHub-hosted Windows, macOS and Linux runners. Installer files are retained as GitHub Actions artifacts and are not automatically published as customer downloads. Release publishing is separately gated to an owner-approved run from `main` after all platform builds and verification checks pass.
+
+See [the desktop installer guide](docs/DESKTOP-INSTALLERS.md) for the build and verification commands. Build configuration does not prove that installers have already been built, installed, upgraded or removed successfully.
+
+The workflow does not request a self-hosted runner or personal computer. It uses GitHub-hosted runners within the repository's available Actions allowance; installer builds and release publishing are explicitly gated.
+
 ## Documentation freshness
 
 The root README is maintained alongside the product, not as an end-of-project task. Every pull request that changes application code, tests, UI, design assets, screenshots, icons, configuration, dependencies, packaging, or build/release workflows must also update this README in the same pull request. Keep feature status, screenshots and visual references, application icons, setup/build instructions, platform compatibility, and repository links aligned with the latest verified implementation. Describe planned or untested functionality as planned, never as completed. The **README freshness** GitHub Actions check requires a root `README.md` update whenever a pull request or direct push to `main` changes a non-Markdown file; a passing check confirms inclusion, while reviewers remain responsible for checking factual accuracy and current visuals.
