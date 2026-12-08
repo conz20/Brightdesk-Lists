@@ -81,11 +81,12 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 
 ## Desktop installer workflow
 
-The repository contains a product-specific desktop installer workflow for Brightdesk Lists. It is configured to run quality checks on GitHub-hosted Ubuntu and to build installers only after an explicit request on GitHub-hosted Windows, macOS and Linux runners. Installer files are retained as GitHub Actions artifacts and are not automatically published as customer downloads. Release publishing is separately gated to an owner-approved run from `main` after all platform builds and verification checks pass.
+The repository has a separate, owner-requested installer workflow for Brightdesk Lists. The normal product quality workflow remains responsible for pull-request and main-branch quality checks. The installer workflow runs only when explicitly started from GitHub Actions; it first runs its quality checks on GitHub-hosted Ubuntu, then can build on GitHub-hosted Windows, macOS and Linux runners when the build option is selected.
 
-See [the desktop installer guide](docs/DESKTOP-INSTALLERS.md) for the build and verification commands. Build configuration does not prove that installers have already been built, installed, upgraded or removed successfully.
+Installer files are retained as GitHub Actions artifacts for review. They are not automatically published as customer downloads. Publishing is a separate owner-only action, restricted to an explicit approval from the `main` branch after all platform builds and verification checks pass.
 
-The workflow does not request a self-hosted runner or personal computer. It uses GitHub-hosted runners within the repository's available Actions allowance; installer builds and release publishing are explicitly gated.
+See [the desktop installer guide](docs/DESKTOP-INSTALLERS.md) for product-specific build and verification commands. Build configuration does not prove that installers have already been built, installed, upgraded or removed successfully. The workflow does not request a self-hosted runner or personal computer.
+
 
 ## Documentation freshness
 
