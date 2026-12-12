@@ -67,6 +67,14 @@ These are configured build targets, not confirmation that a package has passed i
 
 **Not included in this first version:** Shared editing, user permissions, attachments, automation, connected data sources and online forms.
 
+## Shared local JSON storage
+
+Lists now vendors the framework-neutral JSON storage helper from [Brightdesk Common Libraries](https://github.com/conz20/Brightdesk-Common-Libs) at a pinned upstream commit. The checked-in copy is loaded locally before the renderer and does not use a package registry or network service at runtime.
+
+The shared helper is used for JSON cloning and the existing local document/app-setup storage records. Existing storage keys are retained, including the legacy `brightdesk-docs-v2` read fallback. The source commit and Git blob SHA are recorded in `src/vendor/brightdesk-common-libs/UPSTREAM.json`; `tests/common-libs-storage.test.js` verifies source integrity, provenance, script load order, compatibility and malformed-data handling.
+
+This integration reuses shared infrastructure only. Lists retains ownership of its product data model and user-facing behaviour.
+
 ## Implementation status
 
 **Desktop source is committed to `main`.** This repository includes an Electron desktop shell, product modules, the shared visual system, Rust engine integration, build scripts and automated interface tests. The interface design image is not a screenshot from a running build. A platform desktop installer should only be described as ready after its build and verification checks pass.
