@@ -37,7 +37,7 @@ test('local renderer loads the vendored helper before app.js', () => {
   const appIndex = html.indexOf('<script src="app.js"></script>');
   assert.ok(vendorIndex >= 0, 'vendored helper script must be present');
   assert.ok(appIndex > vendorIndex, 'helper must load before app.js');
-  assert.doesNotMatch(vendorTag, /https?:\\/\\//, 'helper must be loaded locally');
+  assert.equal(vendorTag.includes('http://') || vendorTag.includes('https://'), false, 'helper must be loaded locally');
 });
 
 test('renderer uses the shared adapter without changing established storage keys', () => {
