@@ -111,3 +111,9 @@ ExcelJS workbook support is pinned to the patched `unzipper` **0.12.5** release.
 The Microsoft Fluent UI Web Components and selected Power Fx source snapshots are committed on this repository's `main` branch under `src/vendor/microsoft/` for engineering review. They are not loaded by the Brightdesk Lists runtime. Fluent UI needs its complete local FAST dependency set, Brightdesk theming, accessibility review and tests before use. Power Fx is C#/.NET source and is not integrated. See [the Microsoft source import map](docs/MICROSOFT_SOURCE_IMPORT_MAP.md) and [the calculated-column integration plan](docs/POWER_FX_CALCULATED_COLUMNS_INTEGRATION_PLAN.md). The existing list schema remains unchanged.
 
 Brightdesk is an independent product; these source imports do not imply Microsoft affiliation.
+
+## Project #4 activity notifications
+
+This repository's GitHub Actions workflow can send a minimal activity notification to the Brightdesk Project #4 monitor in `Brightdesk-Assets`. It covers approved repository activity events, including issues, pull requests, reviews, checks, releases and completed workflows. The sender runs on GitHub-hosted runners with read-only `GITHUB_TOKEN` permissions and uses the separate `BRIGHTDESK_PROJECT4_DISPATCH_TOKEN` secret only to notify `Brightdesk-Assets`. Payloads contain the approved repository name and activity category, not issue or pull-request text, commit messages, file paths, check output, artifacts or customer content.
+
+This is maintainer-only automation, not a customer-facing feature or runtime dependency. Delivery remains inactive until the owner configures the dispatch secret and verifies an end-to-end event.
