@@ -10,7 +10,15 @@
     'Aptos', 'Aptos Display', 'Aptos Mono', 'Aptos Narrow', 'Aptos Serif'
   ]);
   const ALLOWED_FAMILIES = new Set(FONT_FAMILIES);
+  const SYSTEM_ONLY_FAMILIES = new Set([
+    'Aptos', 'Aptos Display', 'Aptos Mono', 'Aptos Narrow', 'Aptos Serif'
+  ]);
   function normalizeFontFamily(value) { return typeof value === 'string' && ALLOWED_FAMILIES.has(value) ? value : null; }
+  function fontFamilyLabel(value) {
+    const family = normalizeFontFamily(value);
+    if (!family) return '';
+    return SYSTEM_ONLY_FAMILIES.has(family) ? family + ' (local system only)' : family;
+  }
   function fontFamilyStack(value) {
     const family = normalizeFontFamily(value);
     if (!family || family === 'Inter') return '"Inter", system-ui, sans-serif';
@@ -22,5 +30,5 @@
     return { ...list, fontFamily: normalizeFontFamily(value) };
   }
   function getListFontFamily(list) { return isRecord(list) ? normalizeFontFamily(list.fontFamily) : null; }
-  return Object.freeze({ FONT_FAMILIES, normalizeFontFamily, fontFamilyStack, setListFontFamily, getListFontFamily });
+  return Object.freeze({ FONT_FAMILIES, normalizeFontFamily, fontFamilyLabel, fontFamilyStack, setListFontFamily, getListFontFamily });
 });
