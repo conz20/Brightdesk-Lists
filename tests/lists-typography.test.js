@@ -7,6 +7,7 @@ const service = require('../src/lists-service');
 const {
   FONT_FAMILIES,
   normalizeFontFamily,
+  fontFamilyLabel,
   fontFamilyStack,
   setListFontFamily,
   getListFontFamily
@@ -30,6 +31,14 @@ test('rejects unsafe and unapproved CSS font-family values', () => {
   for (const value of ['Unknown Font', 'url(javascript:alert(1))', 'Inter; background:url(x)', '', null, 42]) {
     assert.equal(normalizeFontFamily(value), null);
   }
+});
+
+test('labels proprietary Aptos families as local-system-only choices', () => {
+  for (const family of ['Aptos', 'Aptos Display', 'Aptos Mono', 'Aptos Narrow', 'Aptos Serif']) {
+    assert.equal(fontFamilyLabel(family), family + ' (local system only)');
+  }
+  assert.equal(fontFamilyLabel('Inter'), 'Inter');
+  assert.equal(fontFamilyLabel('Unknown Font'), '');
 });
 
 test('builds a local font stack with Inter fallback', () => {
