@@ -1,17 +1,24 @@
 # Brightdesk Lists
 
-<p align="center"><img src="assets/branding/mark.svg" width="82" height="82" alt="Brightdesk brand mark"><br><strong>brightdesk</strong></p>
+<p align="center"><img src="assets/branding/mark.svg" width="82" height="82" alt="Brightdesk brand mark"><br><strong>Brightdesk</strong></p>
 <p align="center"><img src="assets/branding/icons/lists.svg" width="112" height="112" alt="Brightdesk Lists product icon"></p>
 
 <p align="center"><strong>Create structured lists to track projects, inventories and records.</strong></p>
 
-<p align="center"><a href="https://raw.githubusercontent.com/connormolloy12/Brightdesk-Lists/main/assets/previews/lists.svg"><img src="assets/previews/lists.svg" width="100%" alt="Brightdesk Lists interface design"></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/conz20/Brightdesk-Lists/main/assets/previews/lists.svg"><img src="assets/previews/lists.svg" width="100%" alt="Brightdesk Lists interface design"></a></p>
 
 <p align="center"><sub>Select the interface image to open the full-size design.</sub></p>
 
 > **Interface design artwork — not a screenshot.** This image shows the intended Brightdesk interface. It is not a capture from the running desktop build. A genuine product screenshot will be added after the current desktop build has been launched and its primary workflow verified.
 
-## Desktop implementation
+## Development toolchain
+
+The project development and validation runtime is **Node.js 26.14.0 LTS**. The Rust native-engine toolchain is **Rust 1.100.1**. The checked-in runtime files, package lock metadata, development container and GitHub Actions quality workflow use these same versions. Routine quality checks run on GitHub-hosted Linux and do not depend on the owner's Mac.
+
+## Offline dictionary delivery
+
+The customer product does not download spelling dictionaries from third-party hosts. Existing dictionaries are accepted only when their local files and integrity metadata verify, and they remain available offline. Legacy dictionaries without integrity records fail closed. Additional dictionary packs may be added only through a verified official Brightdesk update; the internal upstream source catalogue is not exposed as an installable customer catalogue.
+
 
 This repository contains the desktop source for Brightdesk Lists. Electron hosts the desktop interface, the product module is maintained in `src/lists-service.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is interface design artwork rather than a captured product screenshot.
 
@@ -19,15 +26,27 @@ This repository contains the desktop source for Brightdesk Lists. Electron hosts
 - [Brightdesk Lists feature module](src/lists-service.js)
 - [Brightdesk visual system](src/design-system.css)
 - [Interface integration tests](tests/lists-ui-integration.test.js)
-- [Shared Brightdesk Suite](https://github.com/connormolloy12/Brightdesk-suite)
+- [Shared Brightdesk Suite](https://github.com/conz20/Brightdesk-suite)
 
 ## Shared Brightdesk design standard
 
-The product follows the [Brightdesk visual and interaction standard](https://github.com/connormolloy12/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md) for branding, icon usage, layout, responsive behaviour and accessibility.
+The product follows the [Brightdesk visual and interaction standard](https://github.com/conz20/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md) for branding, icon usage, layout, responsive behaviour and accessibility.
+
+
+
+### Live interaction motion
+
+The shared motion stylesheet now animates the entry of the document and product workspaces, the Get apps and Languages views, and native disclosure-panel content. Product buttons use the shared timing and easing scale while preserving the existing horizontal navigation hover treatment. Update checks and downloads show a decorative loading spinner beside the live status text; presentation mode uses the shared open/close overlay and closes immediately when reduced motion is requested.
+
+## Shared motion foundation
+
+This product bundles the canonical Brightdesk motion stylesheet locally at `src/motion.css`, loaded after `src/design-system.css`. Existing product controls use the shared fast timing and standard easing tokens (120 ms); the shared scale also defines 180 ms and 260 ms transitions. Reusable surface, interactive-control, overlay, progress and loading-indicator primitives are available for product-owned components.
+
+The stylesheet is packaged with the desktop product and does not load from GitHub or another network service at runtime. The `prefers-reduced-motion: reduce` setting disables the shared transitions and spinner animation. Motion does not replace keyboard focus, accessibility semantics or component-specific state handling.
 
 ## Cross-platform consistency
 
-The Windows, macOS and Linux editions use the same approved Brightdesk interface and supported product scope. Shared layout, typography, spacing, component states and navigation follow the [Brightdesk visual and interaction standard](https://github.com/connormolloy12/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md). This product's original icon and approved accent remain the same on every operating system. Only operating-system integrations such as window controls, native file dialogs, keyboard conventions and package formats may adapt to platform conventions.
+The Windows, macOS and Linux editions use the same approved Brightdesk interface and supported product scope. Shared layout, typography, spacing, component states and navigation follow the [Brightdesk visual and interaction standard](https://github.com/conz20/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md). This product's original icon and approved accent remain the same on every operating system. Only operating-system integrations such as window controls, native file dialogs, keyboard conventions and package formats may adapt to platform conventions.
 
 | Operating system | Configured package targets |
 | --- | --- |
@@ -61,17 +80,37 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 
 ## Related project
 
-[Brightdesk Office Suite](https://github.com/connormolloy12/Brightdesk-suite)
+[Brightdesk Office Suite](https://github.com/conz20/Brightdesk-suite)
+
+## Desktop installer workflow
+
+The repository has a separate, owner-requested installer workflow for Brightdesk Lists. The normal product quality workflow remains responsible for pull-request and main-branch quality checks. The installer workflow starts only when the repository owner dispatches it from `main` with `build_installers=true`. The default is `false` and skips every job. It runs quality checks on GitHub-hosted Ubuntu before any explicitly requested Windows, macOS and Linux build.
+
+Installer files are retained as GitHub Actions artifacts for review. They are not automatically published as customer downloads. Publishing is a separate owner-only action, restricted to an explicit approval from the `main` branch after all platform builds and verification checks pass.
+
+See [the desktop installer guide](docs/DESKTOP-INSTALLERS.md) for product-specific build and verification commands. Build configuration does not prove that installers have already been built, installed, upgraded or removed successfully. The workflow does not request a self-hosted runner or personal computer.
+
 
 ## Documentation freshness
 
 The root README is maintained alongside the product, not as an end-of-project task. Every pull request that changes application code, tests, UI, design assets, screenshots, icons, configuration, dependencies, packaging, or build/release workflows must also update this README in the same pull request. Keep feature status, screenshots and visual references, application icons, setup/build instructions, platform compatibility, and repository links aligned with the latest verified implementation. Describe planned or untested functionality as planned, never as completed. The **README freshness** GitHub Actions check requires a root `README.md` update whenever a pull request or direct push to `main` changes a non-Markdown file; a passing check confirms inclusion, while reviewers remain responsible for checking factual accuracy and current visuals.
 
+## Licence and project identity
 
-## Customer network policy
+Brightdesk Lists source code is licensed under the standard MIT License in [LICENSE](LICENSE). MIT permits use, modification and redistribution of covered code, including commercial use and sale, provided the required notices are retained. Official Brightdesk downloads remain free of charge; that distribution policy does not narrow the MIT rights already granted.
 
-Once installed, this product uses the internet only to check for, download and install official Brightdesk updates. The product does not provide separate in-product installer downloads, customer accounts, passwords, profiles, subscriptions, cloud storage or online services. Normal product work remains local and available offline. Initial installer distribution takes place outside the running product. Spelling checks run locally. Already-installed, integrity-verified dictionaries remain available offline. Entries that are not included in this build are catalogue information only and cannot be downloaded in-product. Future dictionary pack discovery, download and updates must use verified official Brightdesk resources; automatic hybrid fallback and the complete pack catalogue are still pending for this product.
+MIT does not grant a general right to present a modified build as an official Brightdesk release or to use Brightdesk branding misleadingly. Third-party dependencies, fonts and other bundled resources retain their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The portfolio-wide [licensing and brand standard](https://github.com/conz20/Brightdesk-suite/blob/main/docs/LICENSING_AND_BRAND_STANDARD.md) and [official release identity policy](https://github.com/conz20/Brightdesk-suite/blob/main/BRAND-AND-RELEASE-IDENTITY.md) explain those boundaries.
 
-## Private CI runner
+## Current desktop runtime
 
-Pull-request product tests and README checks run on Brightdesk's private macOS ARM64 runner. Routine pull-request verification does not use GitHub-hosted paid runners. Installer matrix builds and release publishing are separate manual workflow actions and are not run by pull-request checks.
+The desktop application uses Electron **45.6.1** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.14.0 LTS**; repositories with the shared native engine also use Rust **1.100.1**. Electron bundles Node.js **24.23.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application.
+
+## Dependency security
+
+ExcelJS workbook support is pinned to the patched `unzipper` **0.12.5** release. The lockfile and regression tests check the resolved dependency and its required packages; CI also runs the dependency security audit.
+
+## Imported Microsoft source code
+
+The Microsoft Fluent UI Web Components and selected Power Fx source snapshots are committed on this repository's `main` branch under `src/vendor/microsoft/` for engineering review. They are not loaded by the Brightdesk Lists runtime. Fluent UI needs its complete local FAST dependency set, Brightdesk theming, accessibility review and tests before use. Power Fx is C#/.NET source and is not integrated. See [the Microsoft source import map](docs/MICROSOFT_SOURCE_IMPORT_MAP.md) and [the calculated-column integration plan](docs/POWER_FX_CALCULATED_COLUMNS_INTEGRATION_PLAN.md). The existing list schema remains unchanged.
+
+Brightdesk is an independent product; these source imports do not imply Microsoft affiliation.

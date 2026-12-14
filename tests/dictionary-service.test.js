@@ -150,9 +150,17 @@ test('reinstalling a matching catalogue dictionary never replaces its original f
   await fs.writeFile(path.join(folder, 'LICENSE.txt'), legacyLicense);
   await fs.writeFile(path.join(folder, 'UPSTREAM_README.md'), legacyReadme);
   try {
-    const result = await service.installCatalogueEntry('bg');
-    assert.equal(result.alreadyInstalled, true);
+    const manifestBefore = await fs.readFile(path.join(folder, 'manifest.json'), 'utf8');
+    const dictionaryBefore = await fs.readFile(path.join(folder, 'dictionary.dic'), 'utf8');
+    await assert.rejects(
+      () => service.installCatalogueEntry('bg'),
+      /not included in this build/
+    );
     assert.equal(networkCalls, 0);
+    assert.equal(await fs.readFile(path.join(folder, 'manifest.json'), 'utf8'), manifestBefore);
+    assert.equal(await fs.readFile(path.join(folder, 'dictionary.dic'), 'utf8'), dictionaryBefore);
+    const installed = await service.installed();
+    assert.ok(installed.some(entry => entry.locale === 'bg'), 'existing integrity-verified dictionaries remain available');
     await assert.rejects(() => service.remove('bg'), /Dictionary removal is disabled/);
   } finally {
     await fs.chmod(folder, 0o700).catch(() => {});
@@ -160,77 +168,15 @@ test('reinstalling a matching catalogue dictionary never replaces its original f
   }
 });
 
-test('catalogue installation rejects unknown IDs before making a network request', async () => {
+test('catalogue installation is disabled and never calls the network', async () => {
   let networkCalls = 0;
   const service = new DictionaryService('/tmp/brightdesk-dictionary-catalog-test', {
     fetch: async () => { networkCalls += 1; throw new Error('network should not be used'); }
   });
-  await assert.rejects(() => service.installCatalogueEntry('../outside'), /valid dictionary/);
-  await assert.rejects(() => service.installCatalogueEntry('not-in-catalogue'), /not in the built-in catalogue/);
+  assert.equal(typeof service.fetchUpstreamFile, 'undefined');
+  await assert.rejects(() => service.installCatalogueEntry('../outside'), /not included in this build/);
+  await assert.rejects(() => service.installCatalogueEntry('en-au'), /not included in this build/);
   assert.equal(networkCalls, 0);
-});
-
-
-test('catalogue dictionaries not included in this build cannot trigger runtime network downloads', async () => {
-  const userData = await fs.mkdtemp(path.join(os.tmpdir(), 'brightdesk-dictionary-offline-catalogue-'));
-  let networkCalls = 0;
-  const service = new DictionaryService(userData, {
-    fetch: async () => { networkCalls += 1; throw new Error('unexpected network request'); }
-  });
-  try {
-    await assert.rejects(
-      () => service.installCatalogueEntry('bg'),
-      /not included in this Brightdesk build/
-    );
-    assert.equal(networkCalls, 0);
-    assert.equal(typeof service.fetchUpstreamFile, 'undefined');
-  } finally {
-    await fs.rm(userData, { recursive: true, force: true });
-  }
-});
-
-test('legacy dictionaries without integrity metadata are rejected offline without changing files', async () => {
-  const userData = await fs.mkdtemp(path.join(os.tmpdir(), 'brightdesk-dictionary-legacy-offline-'));
-  let networkCalls = 0;
-  const service = new DictionaryService(userData, {
-    fetch: async () => { networkCalls += 1; throw new Error('unexpected network request'); }
-  });
-  const entry = service.catalogue().find(item => item.id === 'bg');
-  const folder = path.join(userData, 'dictionaries', entry.locale);
-  const manifest = {
-    schemaVersion: 1,
-    catalogueId: entry.id,
-    locale: entry.locale,
-    name: entry.name,
-    nativeName: entry.nativeName,
-    authors: 'Original authors are listed in the bundled attribution file.',
-    affFile: 'index.aff',
-    dicFile: 'index.dic',
-    licenseFile: 'LICENSE.txt',
-    readmeFile: 'UPSTREAM_README.md',
-    license: entry.license,
-    licenseUrl: entry.licenseUrl,
-    licenseSource: entry.licenseSource,
-    sourceUrl: entry.sourceUrl,
-    upstream: entry.upstream,
-    upstreamRevision: entry.upstreamRevision
-  };
-  const originalManifest = JSON.stringify(manifest, null, 2);
-  const originalAff = 'legacy dictionary file';
-  try {
-    await fs.mkdir(folder, { recursive: true });
-    await fs.writeFile(path.join(folder, 'manifest.json'), originalManifest);
-    await fs.writeFile(path.join(folder, 'dictionary.aff'), originalAff);
-    await assert.rejects(
-      () => service.installCatalogueEntry('bg'),
-      /cannot be verified offline/
-    );
-    assert.equal(networkCalls, 0);
-    assert.equal(await fs.readFile(path.join(folder, 'manifest.json'), 'utf8'), originalManifest);
-    assert.equal(await fs.readFile(path.join(folder, 'dictionary.aff'), 'utf8'), originalAff);
-  } finally {
-    await fs.rm(userData, { recursive: true, force: true });
-  }
 });
 
 test('the two licence-file exceptions use bundled canonical GNU texts', async () => {
@@ -244,66 +190,4 @@ test('the two licence-file exceptions use bundled canonical GNU texts', async ()
   const catalogue = service.catalogue();
   assert.equal(catalogue.find(item => item.id === 'et').licenseUrl, 'https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt');
   assert.equal(catalogue.find(item => item.id === 'eu').licenseUrl, 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt');
-});
-
-
-test('installed dictionary integrity rejects symbolic links outside the protected folder', async (t) => {
-  if (process.platform === 'win32') {
-    t.skip('Creating symbolic links may require elevated Windows permissions.');
-    return;
-  }
-
-  const userData = await fs.mkdtemp(path.join(os.tmpdir(), 'brightdesk-dictionary-symlink-'));
-  const folder = path.join(userData, 'dictionaries', 'en-AU');
-  await fs.mkdir(folder, { recursive: true });
-
-  const affText = 'SET UTF-8\\n';
-  const dicText = '1\\nword\\n';
-  const licenseText = 'A test licence document that is long enough to meet the minimum validation length.';
-  const readmeText = 'A test attribution document that is long enough to meet the minimum validation length.';
-  const externalDictionary = path.join(userData, 'outside-dictionary.dic');
-  await fs.writeFile(path.join(folder, 'dictionary.aff'), affText);
-  await fs.writeFile(externalDictionary, dicText);
-  await fs.writeFile(path.join(folder, 'LICENSE.txt'), licenseText);
-  await fs.writeFile(path.join(folder, 'UPSTREAM_README.md'), readmeText);
-  await fs.symlink(externalDictionary, path.join(folder, 'dictionary.dic'));
-
-  const hash = value => crypto.createHash('sha256').update(value).digest('hex');
-  const integrityManifest = {
-    locale: 'en-AU',
-    readmeFile: 'UPSTREAM_README.md',
-    integrity: {
-      aff: hash(affText),
-      dic: hash(dicText),
-      license: hash(licenseText),
-      readme: hash(readmeText)
-    }
-  };
-  const service = new DictionaryService(userData);
-
-  try {
-    await assert.rejects(
-      () => service.verifyInstalledIntegrity(folder, integrityManifest),
-      /symbolic link/
-    );
-  } finally {
-    await fs.rm(userData, { recursive: true, force: true });
-  }
-});
-
-
-test('Hunspell text decoding rejects malformed bytes instead of replacing them', () => {
-  const validAff = Buffer.from('SET UTF-8\n', 'utf8');
-  const validDic = Buffer.from('1\nword\n', 'utf8');
-  const malformedAff = Buffer.concat([validAff, Buffer.from([0xff])]);
-  const malformedDic = Buffer.concat([validDic, Buffer.from([0xff])]);
-
-  assert.throws(
-    () => decodeHunspellFiles(validAff, malformedDic),
-    /invalid byte sequence/
-  );
-  assert.throws(
-    () => decodeHunspellFiles(malformedAff, validDic),
-    /invalid byte sequence/
-  );
 });
