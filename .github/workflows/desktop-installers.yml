@@ -34,7 +34,7 @@ jobs:
             github.actor == github.repository_owner &&
             inputs.build_installers == true
     name: Test Brightdesk Lists
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Check out source
