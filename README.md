@@ -29,8 +29,6 @@ This repository contains the desktop source for Brightdesk Lists. Electron hosts
 
 The product follows the [Brightdesk visual and interaction standard](https://github.com/conz20/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md) for branding, icon usage, layout, responsive behaviour and accessibility.
 
-
-
 ### Live interaction motion
 
 The shared motion stylesheet now animates the entry of the document and product workspaces, the Get apps and Languages views, and native disclosure-panel content. Product buttons use the shared timing and easing scale while preserving the existing horizontal navigation hover treatment. Update checks and downloads show a decorative loading spinner beside the live status text; presentation mode uses the shared open/close overlay and closes immediately when reduced motion is requested.
@@ -67,6 +65,10 @@ These are configured build targets, not confirmation that a package has passed i
 
 **Not included in this first version:** Shared editing, user permissions, attachments, automation, connected data sources and online forms.
 
+## Local data handling
+
+List project data and application setup preferences remain on the current device. The application uses the pinned Brightdesk Common-Libs JSON storage helper for local JSON reads and writes, while retaining a compatibility fallback for existing project data during the current storage-key migration. This shared helper does not add cloud sync, remote storage or customer-text uploads. Malformed stored JSON is surfaced to the application's existing error-handling path rather than silently replacing the stored value.
+
 ## Implementation status
 
 **Desktop source is committed to `main`.** This repository includes an Electron desktop shell, product modules, the shared visual system, Rust engine integration, build scripts and automated interface tests. The interface design image is not a screenshot from a running build. A platform desktop installer should only be described as ready after its build and verification checks pass.
@@ -86,7 +88,6 @@ The repository has a separate, owner-requested installer workflow for Brightdesk
 Installer files are retained as GitHub Actions artifacts for review. They are not automatically published as customer downloads. Publishing is a separate owner-only action, restricted to an explicit approval from the `main` branch after all platform builds and verification checks pass.
 
 See [the desktop installer guide](docs/DESKTOP-INSTALLERS.md) for product-specific build and verification commands. Build configuration does not prove that installers have already been built, installed, upgraded or removed successfully. The workflow does not request a self-hosted runner or personal computer.
-
 
 ## Documentation freshness
 
