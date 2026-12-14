@@ -1,5 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const t = (key) => window.BrightdeskI18n.t(key);
+const listsTypography = window.BrightdeskListsTypography;
+if (!listsTypography) throw new Error('Brightdesk Lists typography helper was not loaded.');
 const defaults = {
   pages: { title: 'Untitled document', html: '' },
   sheets: { title: 'Untitled spreadsheet', cells: Array.from({ length: 20 }, () => Array(12).fill('')) },
@@ -458,6 +460,10 @@ function renderListsWorkspace() {
   $('lists-empty').hidden = Boolean(list);
   $('lists-detail').hidden = !list;
   if (!list) { $('lists-title').textContent = 'Your lists'; $('lists-record-count').textContent = '0 records'; return; }
+  const main=document.querySelector('#lists-wrap .lists-main');
+  main.style.fontFamily=listsTypography.fontFamilyStack(list.fontFamily);
+  const fontSelect=$('lists-font-family');
+  if(fontSelect)fontSelect.value=listsTypography.getListFontFamily(list)||'';
   $('lists-title').textContent = list.title;
   $('lists-description').textContent = list.description || 'Keep your records organised in one place.';
   const filtered = window.BrightdeskListsService.filterItems(list, { query: listQuery, status: listStatusFilter });
@@ -995,6 +1001,25 @@ window.brightdesk.onUpdateState?.(updateState => {
     $('update-message').append(' ', button);
   }
 });
+function setupListsFontSelector(){
+  const select=$('lists-font-family');
+  if(!select)return;
+  listsTypography.FONT_FAMILIES.forEach(family=>{
+    const option=document.createElement('option');
+    option.value=family;
+    option.textContent=['Aptos','Aptos Display','Aptos Mono','Aptos Narrow','Aptos Serif'].includes(family)
+      ? family+' (local system only)'
+      : family;
+    select.append(option);
+  });
+  select.addEventListener('change',()=>{
+    const list=currentList();
+    if(!list)return;
+    replaceCurrentList(listsTypography.setListFontFamily(list,select.value));
+  });
+}
+
+setupListsFontSelector();
 loadLocal();$('platform').textContent=`Desktop app · ${window.brightdesk.platform}`;
 (async()=>{
   try {

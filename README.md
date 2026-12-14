@@ -64,6 +64,8 @@ These are configured build targets, not confirmation that a package has passed i
 - Add custom text, date and choice columns.
 - Search across records, filter by status and sort by a selected column.
 - Keep list data locally on the current device.
+- Choose a font family for each list; the preference is saved with the list and applied to its title, columns, records and editing controls.
+- Aptos is local-system only. Brightdesk does not bundle or install Aptos font files.
 
 **Not included in this first version:** Shared editing, user permissions, attachments, automation, connected data sources and online forms.
 
