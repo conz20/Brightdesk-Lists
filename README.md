@@ -64,6 +64,8 @@ These are configured build targets, not confirmation that a package has passed i
 - Add custom text, date and choice columns.
 - Search across records, filter by status and sort by a selected column.
 - Keep list data locally on the current device.
+- Choose a font family for each list; the preference is saved with the list and applied to its title, columns, records and editing controls.
+- Aptos is local-system only. Brightdesk does not bundle or install Aptos font files.
 
 **Not included in this first version:** Shared editing, user permissions, attachments, automation, connected data sources and online forms.
 
@@ -111,3 +113,7 @@ ExcelJS workbook support is pinned to the patched `unzipper` **0.12.5** release.
 The Microsoft Fluent UI Web Components and selected Power Fx source snapshots are committed on this repository's `main` branch under `src/vendor/microsoft/` for engineering review. They are not loaded by the Brightdesk Lists runtime. Fluent UI needs its complete local FAST dependency set, Brightdesk theming, accessibility review and tests before use. Power Fx is C#/.NET source and is not integrated. See [the Microsoft source import map](docs/MICROSOFT_SOURCE_IMPORT_MAP.md) and [the calculated-column integration plan](docs/POWER_FX_CALCULATED_COLUMNS_INTEGRATION_PLAN.md). The existing list schema remains unchanged.
 
 Brightdesk is an independent product; these source imports do not imply Microsoft affiliation.
+
+## Offline font families
+
+Brightdesk Lists includes eight font families for offline typography: Inter, Roboto, Open Sans, IBM Plex Sans, Playfair Display, Carter One, Archivo and Geist Mono. Original font files and full OFL 1.1 notices are stored under `src/assets/fonts/` and `src/licenses/fonts/`. Shared `src/fonts.css` exposes local family variables and utility classes. Aptos is a local-system reference only; Brightdesk does not redistribute or bundle Aptos font files.
