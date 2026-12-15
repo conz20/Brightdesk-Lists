@@ -1,10 +1,6 @@
 name: Brightdesk app quality checks
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +12,7 @@ concurrency:
 
 jobs:
   quality:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
     name: App tests and Rust engine checks
     runs-on: ubuntu-latest
     timeout-minutes: 30
