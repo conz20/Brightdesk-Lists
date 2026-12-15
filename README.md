@@ -70,6 +70,10 @@ These are configured build targets, not confirmation that a package has passed i
 
 **Not included in this first version:** Shared editing, user permissions, attachments, automation, connected data sources and online forms.
 
+### Window start-up repair (16 December 2026)
+
+The shared page scripts no longer clash in the global scope, so the Forms, Planner, Database and Workspace modules load, and language settings are no longer nested inside a hidden workspace. `tests/page-startup.test.js` covers both cases.
+
 ## Implementation status
 
 **Desktop source is committed to `main`.** This repository includes an Electron desktop shell, product modules, the shared visual system, Rust engine integration, build scripts and automated interface tests. The interface design image is not a screenshot from a running build. A platform desktop installer should only be described as ready after its build and verification checks pass.
