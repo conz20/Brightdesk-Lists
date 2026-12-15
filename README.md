@@ -114,3 +114,7 @@ ExcelJS workbook support is pinned to the patched `unzipper` **0.12.5** release.
 The Microsoft Fluent UI Web Components and selected Power Fx source snapshots are committed on this repository's `main` branch under `src/vendor/microsoft/` for engineering review. They are not loaded by the Brightdesk Lists runtime. Fluent UI needs its complete local FAST dependency set, Brightdesk theming, accessibility review and tests before use. Power Fx is C#/.NET source and is not integrated. See [the Microsoft source import map](docs/MICROSOFT_SOURCE_IMPORT_MAP.md) and [the calculated-column integration plan](docs/POWER_FX_CALCULATED_COLUMNS_INTEGRATION_PLAN.md). The existing list schema remains unchanged.
 
 Brightdesk is an independent product; these source imports do not imply Microsoft affiliation.
+
+## Installer build script
+
+`scripts/build-app.js` starts electron-builder's own CLI with the running Node.js binary rather than `npx` through a shell, so installer builds on Windows also work from folders whose paths contain spaces or shell characters. `tests/build-app-invocation.test.js` covers this.
