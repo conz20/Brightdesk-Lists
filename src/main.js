@@ -1,4 +1,7 @@
 const { app, BrowserWindow, Menu, ipcMain, dialog, shell } = require('electron');
+const { blockSpellCheckDownloads } = require('./spellcheck-network');
+
+blockSpellCheckDownloads(app);
 const packageConfig = require('../package.json');
 const nativeEngine = require('./rust-engine');
 const path = require('node:path');
