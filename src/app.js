@@ -565,22 +565,6 @@ function renderAppManager() {
       const stateTag = document.createElement('span'); stateTag.className = isInstalled ? 'app-state installed' : 'app-state'; stateTag.textContent = isInstalled ? t('manager.inWorkspace') : t('manager.notInstalled');
       footer.append(stateTag);
     }
-    const downloadButton = document.createElement('button');
-    downloadButton.className = 'text-button small-action';
-    downloadButton.textContent = 'Download desktop installer';
-    downloadButton.setAttribute('aria-label', `Download the ${item.name} desktop installer`);
-    downloadButton.title = 'Open the latest verified desktop installer for this operating system.';
-    downloadButton.addEventListener('click', async () => {
-      downloadButton.disabled = true;
-      try {
-        await window.brightdesk.downloadDesktopInstaller(item.id);
-      } catch (error) {
-        alert(`Could not open the ${item.name} download: ${error.message}`);
-      } finally {
-        downloadButton.disabled = false;
-      }
-    });
-    footer.append(downloadButton);
     card.append(preview, header, description, footer); grid.append(card);
   });
 }
@@ -723,56 +707,14 @@ function renderDictionaryManager() {
 
 function renderAvailableDictionaryCatalogue() {
   const grid = $('available-dictionary-grid');
-  const search = $('dictionary-search');
   const count = $('dictionary-catalogue-count');
-  if (!grid || !search || !count) return;
-  const query = search.value.trim().toLocaleLowerCase();
-  const matching = state.dictionaryCatalogue.filter(item =>
-    `${item.name} ${item.nativeName} ${item.locale} ${item.license}`.toLocaleLowerCase().includes(query)
-  );
-  const visible = query ? matching.slice(0, 30) : matching.slice(0, 18);
+  if (!grid || !count) return;
   grid.innerHTML = '';
-  count.textContent = query
-    ? `${matching.length} matching dictionaries${matching.length > visible.length ? ` · showing first ${visible.length}` : ''}`
-    : `Showing ${visible.length} of ${matching.length} dictionaries. Search to find more.`;
-
-  for (const item of visible) {
-    const card = document.createElement('article'); card.className = 'app-card language-card';
-    const header = document.createElement('div'); header.className = 'app-card-header';
-    const mark = document.createElement('span'); mark.className = 'language-code-mark'; mark.textContent = item.locale.split('-')[0].toUpperCase();
-    const heading = document.createElement('div'); heading.className = 'app-card-heading';
-    const name = document.createElement('b'); name.textContent = item.name;
-    const subtitle = document.createElement('small'); subtitle.textContent = `${item.nativeName} · ${item.locale}`;
-    heading.append(name, subtitle); header.append(mark, heading);
-    const description = document.createElement('p'); description.textContent = `Licence: ${item.license} · Compatibility: Hunspell subset; advanced rules may need review`;
-    const source = document.createElement('small'); source.className = 'dictionary-source'; source.textContent = `Source: ${item.upstream} · revision ${item.upstreamRevision.slice(0, 8)}`;
-    const footer = document.createElement('div'); footer.className = 'app-card-footer';
-    const status = document.createElement('span'); status.className = item.installed ? 'app-state installed' : 'app-state';
-    status.textContent = item.installed ? 'Installed' : 'Available'; footer.append(status);
-    const install = document.createElement('button'); install.className = item.installed ? 'secondary small-action' : 'primary small-action';
-    install.textContent = item.installed ? 'Installed' : 'Install'; install.disabled = item.installed; install.dataset.dictionaryId = item.id;
-    install.addEventListener('click', () => installCatalogueDictionary(item.id)); footer.append(install);
-    card.append(header, description, source, footer); grid.append(card);
-  }
-  if (!visible.length) {
-    const empty = document.createElement('p'); empty.className = 'language-empty'; empty.textContent = 'No dictionaries match that search.'; grid.append(empty);
-  }
-}
-
-async function installCatalogueDictionary(id) {
-  const item = state.dictionaryCatalogue.find(entry => entry.id === id);
-  if (!item) { $('dictionary-status').textContent = 'That dictionary is not available in the catalogue.'; return; }
-  const button = [...document.querySelectorAll('#available-dictionary-grid button')].find(element => element.dataset.dictionaryId === id);
-  if (button) { button.disabled = true; button.textContent = 'Installing…'; }
-  $('dictionary-status').textContent = `Downloading ${item.name} (${item.locale}) from its pinned open-source source…`;
-  try {
-    const result = await window.brightdesk.installCatalogueDictionary(id);
-    await refreshDictionaries(); render();
-    $('dictionary-status').textContent = `${result.name} (${result.locale}) installed. Original licence retained: ${result.license}.`;
-  } catch (error) {
-    if (button) { button.disabled = false; button.textContent = 'Install'; }
-    $('dictionary-status').textContent = `Could not install ${item.locale}: ${error.message}`;
-  }
+  count.textContent = 'Third-party dictionary downloads are disabled.';
+  const message = document.createElement('p');
+  message.className = 'language-empty';
+  message.textContent = 'Additional dictionary packs are not included in this build. New packs can be added only through a verified official Brightdesk update. Existing integrity-verified dictionaries remain available offline.';
+  grid.append(message);
 }
 function currentDocumentText() {
   if (state.app === 'pages') return editor.innerText || '';
@@ -783,7 +725,7 @@ function currentDocumentText() {
 }
 async function checkCurrentDocumentSpelling() {
   const locale = state.selectedDictionary;
-  if (!locale) { $('dictionary-status').textContent = 'Choose or install a spelling dictionary first.'; return; }
+  if (!locale) { $('dictionary-status').textContent = 'Choose an installed spelling dictionary first.'; return; }
   try {
     const result = await window.brightdesk.checkSpelling({ locale, text: currentDocumentText() });
     const issues = result.misspellings || [];
@@ -936,7 +878,6 @@ $('manage-apps').addEventListener('click',()=>{if (launchAppId) return; state.vi
 $('manage-languages').addEventListener('click',openLanguageManager);
 $('display-language').addEventListener('change',event=>changeDisplayLanguage(event.target.value));
 $('proofing-language').addEventListener('change',event=>changeProofingLanguage(event.target.value));
-$('dictionary-search').addEventListener('input',renderAvailableDictionaryCatalogue);
 $('proofing-dictionary').addEventListener('change',event=>{state.selectedDictionary=event.target.value;localStorage.setItem('brightdesk-selected-dictionary',state.selectedDictionary);renderToolbar();});
 $('check-current-document').addEventListener('click',checkCurrentDocumentSpelling);
 $('back-to-apps').addEventListener('click',()=>{state.view=state.setupComplete?'workspace':'manager';render();});

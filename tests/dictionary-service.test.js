@@ -150,9 +150,17 @@ test('reinstalling a matching catalogue dictionary never replaces its original f
   await fs.writeFile(path.join(folder, 'LICENSE.txt'), legacyLicense);
   await fs.writeFile(path.join(folder, 'UPSTREAM_README.md'), legacyReadme);
   try {
-    const result = await service.installCatalogueEntry('bg');
-    assert.equal(result.alreadyInstalled, true);
+    const manifestBefore = await fs.readFile(path.join(folder, 'manifest.json'), 'utf8');
+    const dictionaryBefore = await fs.readFile(path.join(folder, 'dictionary.dic'), 'utf8');
+    await assert.rejects(
+      () => service.installCatalogueEntry('bg'),
+      /not included in this build/
+    );
     assert.equal(networkCalls, 0);
+    assert.equal(await fs.readFile(path.join(folder, 'manifest.json'), 'utf8'), manifestBefore);
+    assert.equal(await fs.readFile(path.join(folder, 'dictionary.dic'), 'utf8'), dictionaryBefore);
+    const installed = await service.installed();
+    assert.ok(installed.some(entry => entry.locale === 'bg'), 'existing integrity-verified dictionaries remain available');
     await assert.rejects(() => service.remove('bg'), /Dictionary removal is disabled/);
   } finally {
     await fs.chmod(folder, 0o700).catch(() => {});
@@ -160,36 +168,16 @@ test('reinstalling a matching catalogue dictionary never replaces its original f
   }
 });
 
-test('catalogue installation rejects unknown IDs before making a network request', async () => {
+test('catalogue installation is disabled and never calls the network', async () => {
   let networkCalls = 0;
   const service = new DictionaryService('/tmp/brightdesk-dictionary-catalog-test', {
     fetch: async () => { networkCalls += 1; throw new Error('network should not be used'); }
   });
-  await assert.rejects(() => service.installCatalogueEntry('../outside'), /valid dictionary/);
-  await assert.rejects(() => service.installCatalogueEntry('not-in-catalogue'), /not in the built-in catalogue/);
+  assert.equal(typeof service.fetchUpstreamFile, 'undefined');
+  await assert.rejects(() => service.installCatalogueEntry('../outside'), /not included in this build/);
+  await assert.rejects(() => service.installCatalogueEntry('en-au'), /not included in this build/);
   assert.equal(networkCalls, 0);
 });
-
-
-test('pinned catalogue downloader rejects URLs outside its fixed upstream repository', async () => {
-  let networkCalls = 0;
-  const service = new DictionaryService('/tmp/brightdesk-dictionary-url-test', {
-    fetch: async () => { networkCalls += 1; return new Response('ok'); }
-  });
-  await assert.rejects(() => service.fetchUpstreamFile('https://example.com/dictionaries/bg/index.aff', 100), /pinned, approved upstream sources/);
-  await assert.rejects(() => service.fetchUpstreamFile('https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/bg/index.aff', 100), /pinned, approved upstream sources/);
-  await assert.rejects(() => service.fetchUpstreamFile('https://raw.githubusercontent.com/spdx/license-list-data/main/text/GPL-2.0-only.txt', 100), /pinned, approved upstream sources/);
-  assert.equal(networkCalls, 0);
-});
-
-test('pinned catalogue downloader accepts a bounded file from an approved source', async () => {
-  const service = new DictionaryService('/tmp/brightdesk-dictionary-download-test', {
-    fetch: async () => new Response('SET UTF-8\n')
-  });
-  const bytes = await service.fetchUpstreamFile('https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/bg/index.aff', 100);
-  assert.equal(bytes.toString('utf8'), 'SET UTF-8\n');
-});
-
 
 test('the two licence-file exceptions use bundled canonical GNU texts', async () => {
   const gpl = await fs.readFile(path.join(__dirname, '..', 'src', 'licenses', 'GPL-2.0.txt'), 'utf8');
