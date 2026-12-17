@@ -45,6 +45,7 @@ module.exports = {
   directories: { output: path.join('release', 'apps', appId) },
   publish: [],
   win: {
+    icon: 'assets/branding/icons/lists.svg',
     target: ['nsis'],
     artifactName: 'Brightdesk-' + appSlug + '-${version}-${arch}.${ext}'
   },
@@ -56,6 +57,7 @@ module.exports = {
     license: 'TERMS_AND_CONDITIONS.txt'
   },
   mac: {
+    icon: 'assets/branding/icons/lists.svg',
     target: ['dmg', 'pkg', 'zip'],
     category: 'public.app-category.productivity',
     artifactName: 'Brightdesk-' + appSlug + '-${version}-${arch}.${ext}'
@@ -67,6 +69,7 @@ module.exports = {
     installLocation: '/Applications'
   },
   linux: {
+    icon: 'assets/branding/icons/lists.svg',
     target: ['AppImage', 'deb'],
     category: 'Office',
     artifactName: 'brightdesk-' + appSlug.toLowerCase() + '-${version}-${arch}.${ext}'
