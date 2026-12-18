@@ -7,6 +7,9 @@
   const $ = id => document.getElementById(id);
   let pane = null;
   let view = 'items';
+  let month = '';
+  let groupBy = '';
+  let editing = false;
 
   const TONES = {
     done: 'green',
@@ -103,25 +106,132 @@
     return board;
   }
 
+  const keepValue = (item, columnId, value) => {
+    const list = currentList();
+    try {
+      const now = list.items.find(other => other.id === item.id);
+      replaceCurrentList(window.BrightdeskListsService.updateItem(list, item.id, { values: { ...now.values, [columnId]: value } }));
+    } catch (error) {
+      frame.showMessage(error.message);
+      renderListsWorkspace();
+    }
+  };
+
+  function openOther(list) {
+    const views = window.BrightdeskListsViews;
+    const shared = { list, items: shownItems(list), make, readDate, openItem: openListRecordForm };
+    if (view === 'board') return openBoard(list);
+    if (view === 'gallery') return views.drawGallery({ ...shared, pill });
+    month ||= new Date().toLocaleDateString('en-CA').slice(0, 7);
+    return views.drawCalendar({
+      ...shared,
+      month,
+      today: new Date().toLocaleDateString('en-CA'),
+      newItem: (columnId, date) => {
+        openListRecordForm();
+        $('lists-record-form').elements.namedItem(columnId).value = date;
+      },
+      moveItem: (id, columnId, date) => {
+        const item = list.items.find(other => other.id === id);
+        if (item) keepValue(item, columnId, date);
+      },
+      showMonth: value => {
+        month = value;
+        renderListsWorkspace();
+      }
+    });
+  }
+
+  function openColumnMenu(heading, column) {
+    const sort = direction => {
+      $('lists-sort-column').value = column.id;
+      $('lists-sort-direction').value = direction;
+      $('lists-sort-direction').dispatchEvent(new Event('change'));
+    };
+    const dates = column.type === 'date';
+    frame.menu(heading, column.name, [
+      { caption: dates ? 'Older to newer' : 'A to Z', pick: () => sort('asc') },
+      { caption: dates ? 'Newer to older' : 'Z to A', pick: () => sort('desc') },
+      {
+        caption: groupBy === column.id ? `Stop grouping by ${column.name}` : `Group by ${column.name}`,
+        current: groupBy === column.id,
+        pick: () => {
+          groupBy = groupBy === column.id ? '' : column.id;
+          renderListsWorkspace();
+        }
+      }
+    ]);
+  }
+
+  // The cells become boxes, so many items can be changed without opening each one.
+  function editCell(cell, item, column) {
+    const value = item.values[column.id] || '';
+    const field =
+      column.type === 'choice'
+        ? make(
+            'select',
+            {},
+            ['', ...column.options].filter(option => option || !column.required).map(option => make('option', { value: option, text: option }))
+          )
+        : make('input', { type: column.type === 'date' ? 'date' : 'text' });
+    field.value = value;
+    field.className = 'lists-cell';
+    field.setAttribute('aria-label', `${column.name}: ${item.values[currentList().columns[0].id]}`);
+    field.addEventListener('change', () => {
+      const place = [cell.parentElement.rowIndex, cell.cellIndex];
+      keepValue(item, column.id, field.value);
+      $('lists-table').rows[place[0]]?.cells[place[1]]?.querySelector('.lists-cell')?.focus();
+    });
+    cell.replaceChildren(field);
+  }
+
+  function arrangeTable(list, items) {
+    const table = $('lists-table');
+    [...table.tHead.rows[0].cells].slice(0, list.columns.length).forEach((heading, at) => {
+      const column = list.columns[at];
+      const button = make('button', { type: 'button', className: 'lists-heading', text: column.name, title: `Sort or group by ${column.name}` });
+      button.setAttribute('aria-haspopup', 'true');
+      button.addEventListener('click', () => openColumnMenu(button, column));
+      heading.replaceChildren(button);
+    });
+    const column = list.columns.find(other => other.id === groupBy);
+    if (!column || !items.length) return;
+    const body = table.tBodies[0];
+    const rows = new Map(items.map((item, index) => [item.id, body.rows[index]]));
+    window.BrightdeskListsViews.groupItems(items, column).forEach(group => {
+      const name = column.type === 'date' && group.items[0].values[column.id] ? readDate(group.name) : group.name;
+      const cell = make('th', {
+        className: 'lists-group',
+        colSpan: list.columns.length + 1,
+        text: `${column.name}: ${name} (${group.items.length})`,
+        scope: 'rowgroup'
+      });
+      body.append(make('tr', {}, [cell]), ...group.items.map(item => rows.get(item.id)));
+    });
+  }
+
   function arrange() {
+    window.BrightdeskListsViews.addStyles();
     document.querySelectorAll('#lists-wrap .lists-side-item').forEach(item => item.classList.add('bd-side-item'));
-    document.querySelector('.lists-board')?.remove();
+    document.querySelector(':is(.lists-board, .lists-gallery, .lists-calendar)')?.remove();
     const list = currentList();
     const scroll = document.querySelector('.lists-table-scroll');
-    scroll.hidden = view === 'board' && Boolean(list);
+    scroll.hidden = view !== 'items' && Boolean(list);
     document.querySelectorAll('[data-lists-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.listsView === view)));
     if (!list) return;
-    if (view === 'board') scroll.after(openBoard(list));
+    if (view !== 'items') scroll.after(openOther(list));
     const items = shownItems(list);
     document.querySelectorAll('#lists-table tbody tr:not(:has(.lists-no-records))').forEach((row, index) => {
       list.columns.forEach((column, at) => {
         const value = items[index]?.values[column.id];
-        if (value && column.type === 'choice') row.cells[at].replaceChildren(pill(value, column.options));
+        if (editing) editCell(row.cells[at], items[index], column);
+        else if (value && column.type === 'choice') row.cells[at].replaceChildren(pill(value, column.options));
         else if (value && column.type === 'date') row.cells[at].textContent = readDate(value);
         else if (!value) row.cells[at].textContent = '';
       });
-      row.addEventListener('dblclick', () => openListRecordForm(items[index]));
+      if (!editing) row.addEventListener('dblclick', () => openListRecordForm(items[index]));
     });
+    arrangeTable(list, items);
     const none = document.querySelector('#lists-table .lists-no-records');
     if (none && !listQuery && !listStatusFilter) none.textContent = 'No items yet. Choose Add new item to start.';
   }
@@ -168,7 +278,9 @@
     const views = make('div', { className: 'lists-views' });
     [
       ['items', 'list', 'All items'],
-      ['board', 'board', 'Board']
+      ['board', 'board', 'Board'],
+      ['calendar', 'calendar', 'Calendar'],
+      ['gallery', 'grid', 'Gallery']
     ].forEach(([id, icon, caption]) => {
       const button = make('button', { type: 'button' }, [frame.icon(icon, 16), caption]);
       button.dataset.listsView = id;
@@ -214,11 +326,23 @@
     tabs: [['home', 'Home']],
     renderRibbon(toolbar) {
       bar(toolbar, 'plus', 'Add new item', newItem).classList.add('is-main');
+      bar(
+        toolbar,
+        'table',
+        editing ? 'Exit grid view' : 'Edit in grid view',
+        () => {
+          editing = !editing;
+          view = 'items';
+          renderListsWorkspace();
+          renderToolbar();
+        },
+        { pressed: editing }
+      );
       bar(toolbar, 'list', 'New list', () => void newList());
       bar(toolbar, 'columnAdd', 'Add column', () => (currentList() ? pane.show('column', 'Add a column') : void newList()));
       bar(toolbar, 'rename', 'Rename', () => void renameCurrentList());
       bar(toolbar, 'trash', 'Delete list', deleteCurrentList);
-      bar(toolbar, 'table', 'Export', () => frame.saveCsv(currentList()?.title || 'List', [headings(), ...rows()]), {
+      bar(toolbar, 'share', 'Export', () => frame.saveCsv(currentList()?.title || 'List', [headings(), ...rows()]), {
         hint: 'Save this list as a file that spreadsheets can open'
       });
       window.BrightdeskDictation.addTool(toolbar, undefined, 'small');
