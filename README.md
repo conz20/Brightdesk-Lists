@@ -7,6 +7,8 @@
 <p align="center"><img src="assets/branding/icons/lists.svg" width="112" height="112" alt="Brightdesk Lists product icon"></p>
 <p align="center"><sub>This original Brightdesk product icon is used by the standalone desktop application and its Windows, macOS and Linux installers. The application can be opened directly or launched from Brightdesk Office Suite.</sub></p>
 
+> The Suite launcher remains unchanged. It is an optional way to open or focus the separately installed Brightdesk Lists application; it does not host the Lists interface.
+
 <p align="center"><strong>Create structured lists to track projects, inventories and records.</strong></p>
 
 <p align="center"><a href="https://raw.githubusercontent.com/conz20/Brightdesk-Lists/main/assets/previews/lists.svg"><img src="assets/previews/lists.svg" width="100%" alt="Brightdesk Lists interface design"></a></p>
