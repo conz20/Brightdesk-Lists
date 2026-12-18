@@ -72,6 +72,9 @@ These are configured build targets, not confirmation that a package has passed i
 - Dictate in English into any text box. Speech becomes text on this computer, with no internet, and no sound is kept.
 - Email your work as text, or save a PDF to attach. Lists opens your own email program; you choose who it goes to and press Send.
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
+- See items in a Calendar by their first date column, or in a Gallery of cards. Drag an item to another day to change its date, or double-click a day to add an item.
+- Choose a column heading to sort by it or to group items by it.
+- Choose Edit in grid view to change many items in place, then Exit grid view when you have finished.
 
 `src/frame/` holds the window shared by the Brightdesk products, and `src/lists-window.js` holds the parts that belong to Lists. Dictation uses `sherpa-onnx` 2.0.4 and the Moonshine Tiny English model, which `scripts/prepare-speech-model.js` fetches and checks when Lists is packaged; Lists itself never downloads it. Dictation has been checked on Linux only, with a recording played through a pretend microphone. Real microphones, Windows, macOS and Australian accents are still to be tested.
 
