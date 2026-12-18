@@ -44,10 +44,21 @@ const pageLayout = window.BrightdeskPageLayout;
 
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
 function activeDoc() { return state.docs[state.app]; }
-function setStatus(message) { $('save-status').textContent = message; }
+function setStatus(message) {
+  if (window.BrightdeskFrame?.isStarted()) window.BrightdeskFrame.showMessage(message);
+  else $('save-status').textContent = message;
+}
 function persist() {
-  try { localStorage.setItem('brightdesk-docs-v3', JSON.stringify(state.docs)); setStatus('Saved on this device'); }
-  catch (error) { setStatus('Could not save locally'); console.error(error); }
+  // The separate Brightdesk Lists window has the AutoSave switch. Everywhere else changes are always saved.
+  if (window.BrightdeskFrame?.isStarted()) return window.BrightdeskFrame.changed();
+  return storeDocuments();
+}
+function storeDocuments() {
+  try {
+    localStorage.setItem('brightdesk-docs-v3', JSON.stringify(state.docs));
+    setStatus('Saved on this device');
+    return true;
+  } catch (error) { setStatus('Could not save locally'); console.error(error); return false; }
 }
 function loadLocal() {
   try {
@@ -113,8 +124,8 @@ function ribbonGroup(toolbar, label) {
 }
 function renderRibbonTabs() {
   const tabs = $('ribbon-tabs'); tabs.innerHTML = '';
-  (ribbonTabs[state.app] || ['home']).forEach(tabKey => {
-    const tab = t(`ribbon.${tabKey}`);
+  const productTabs = window.BrightdeskFrame?.isStarted() ? window.BrightdeskProductWindow.tabs : (ribbonTabs[state.app] || ['home']).map(tabKey => [tabKey, t(`ribbon.${tabKey}`)]);
+  productTabs.forEach(([tabKey, tab]) => {
     const button = document.createElement('button'); button.className = 'ribbon-tab'; button.textContent = tab;
     button.setAttribute('role', 'tab'); button.setAttribute('aria-selected', String(state.ribbonTab === tabKey));
     button.classList.toggle('active', state.ribbonTab === tabKey);
@@ -123,6 +134,12 @@ function renderRibbonTabs() {
 }
 function renderToolbar() {
   const toolbar = $('toolbar'); toolbar.innerHTML = ''; renderRibbonTabs();
+  if (window.BrightdeskFrame?.isStarted()) {
+    toolbar.hidden = false;
+    $('ribbon-tabs').hidden = false;
+    window.BrightdeskProductWindow.renderRibbon(toolbar, state.ribbonTab);
+    return;
+  }
   const label = (key) => t(`common.${key}`);
   const group = (key) => ribbonGroup(toolbar, label(key));
   const addButton = (container, label, action, title = label) => {
@@ -457,7 +474,7 @@ function renderListsWorkspace() {
   const list = currentList();
   $('lists-empty').hidden = Boolean(list);
   $('lists-detail').hidden = !list;
-  if (!list) { $('lists-title').textContent = 'Your lists'; $('lists-record-count').textContent = '0 records'; return; }
+  if (!list) { $('lists-title').textContent = 'Your lists'; $('lists-record-count').textContent = '0 records'; if (window.BrightdeskFrame?.isStarted()) window.BrightdeskProductWindow.arrange(); return; }
   $('lists-title').textContent = list.title;
   $('lists-description').textContent = list.description || 'Keep your records organised in one place.';
   const filtered = window.BrightdeskListsService.filterItems(list, { query: listQuery, status: listStatusFilter });
@@ -479,6 +496,7 @@ function renderListsWorkspace() {
   table.append(body);
   const columnSelect=$('lists-sort-column'); columnSelect.innerHTML='';
   list.columns.forEach(column=>{const option=document.createElement('option');option.value=column.id;option.textContent=column.name;columnSelect.append(option);});
+  if (window.BrightdeskFrame?.isStarted()) window.BrightdeskProductWindow.arrange();
 }
 function replaceCurrentList(next) { const lists=allLists(),i=lists.findIndex(item=>item.id===next.id); if(i>=0)lists[i]=next; saveLists(); renderListsWorkspace(); }
 function createBrightdeskList(event) {
@@ -514,7 +532,7 @@ function addBrightdeskListColumn(event) {
     const next=window.BrightdeskListsService.addColumn(list,{name,type,options});$('lists-column-form').reset();replaceCurrentList(next);
   } catch(error) {$('lists-status').textContent=error.message;}
 }
-function renameCurrentList() { const list=currentList();if(!list)return;const title=prompt('List name',list.title);if(title===null)return;try{replaceCurrentList(window.BrightdeskListsService.renameList(list,title));}catch(error){$('lists-status').textContent=error.message;} }
+async function renameCurrentList() { const list=currentList();if(!list)return;const title=window.BrightdeskFrame?.isStarted()?await window.BrightdeskFrame.ask('List name',list.title):prompt('List name',list.title);if(title===null)return;try{replaceCurrentList(window.BrightdeskListsService.renameList(list,title));}catch(error){$('lists-status').textContent=error.message;} }
 function deleteCurrentList() { const list=currentList();if(!list||!confirm(`Delete the list “${list.title}” and all its records?`))return;const lists=allLists();activeDoc().lists=lists.filter(item=>item.id!==list.id);selectedListId=null;saveLists();renderListsWorkspace(); }
 
 function renderGenericWorkspace() {
@@ -995,7 +1013,9 @@ window.brightdesk.onUpdateState?.(updateState => {
     $('update-message').append(' ', button);
   }
 });
-loadLocal();$('platform').textContent=`Desktop app · ${window.brightdesk.platform}`;
+loadLocal();
+if (launchAppId === 'lists') window.BrightdeskProductWindow.start();
+$('platform').textContent=`Desktop app · ${window.brightdesk.platform}`;
 (async()=>{
   try {
     const version = await window.brightdesk.getVersion();
