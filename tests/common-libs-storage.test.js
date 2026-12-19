@@ -86,6 +86,17 @@ test('shared storage rejects malformed JSON instead of silently replacing user d
   );
 });
 
+test('shared clone returns a detached JSON-compatible copy', () => {
+  const api = require(path.join(root, vendorPath));
+  const original = { documents: [{ title: 'Original' }] };
+  const copy = api.cloneJsonValue(original);
+
+  assert.notEqual(copy, original);
+  assert.deepEqual(copy, original);
+  copy.documents[0].title = 'Changed copy';
+  assert.equal(original.documents[0].title, 'Original');
+});
+
 test('Lists loads the local helper before app.js and uses it for document and app-setup JSON', () => {
   const html = readText('src/index.html');
   const app = readText('src/app.js');
@@ -95,6 +106,7 @@ test('Lists loads the local helper before app.js and uses it for document and ap
   assert.ok(helperIndex >= 0, 'the local Common-Libs helper must be included');
   assert.ok(appIndex > helperIndex, 'the helper must load before the Lists application');
   assert.match(app, /const commonJsonStorage = window\.BrightdeskCommonLibs;/);
+  assert.match(app, /function clone\(value\) \{\s*return commonJsonStorage\.cloneJsonValue\(value\);\s*\}/);
   assert.match(app, /commonJsonStorage\.readJsonValue\(localStorage, 'brightdesk-docs-v3'/);
   assert.match(app, /fallbackKeys:\s*\['brightdesk-docs-v2'\]/);
   assert.match(app, /commonJsonStorage\.writeJsonValue\(localStorage, 'brightdesk-docs-v3', state\.docs\)/);
