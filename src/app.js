@@ -460,9 +460,11 @@ function createTodoTask(event) {
 let selectedListId = null;
 let listQuery = '';
 let listStatusFilter = '';
+let nativeListSearchCache=null,nativeListSearchPending=null,nativeListSearchToken=0;
 function allLists() { const doc = activeDoc(); if (!Array.isArray(doc.lists)) doc.lists = []; return doc.lists; }
 function currentList() { return allLists().find(list => list.id === selectedListId) || null; }
-function saveLists() { persist(); const status = $('lists-status'); if (status) status.textContent = 'Saved on this device'; }
+function invalidateNativeListSearch(){nativeListSearchToken++;nativeListSearchCache=null;nativeListSearchPending=null;}
+function saveLists() { invalidateNativeListSearch(); persist(); const status = $('lists-status'); if (status) status.textContent = 'Saved on this device'; }
 function renderListsWorkspace() {
   const lists = allLists();
   if (!selectedListId || !lists.some(list => list.id === selectedListId)) selectedListId = lists[0]?.id || null;
@@ -477,8 +479,16 @@ function renderListsWorkspace() {
   if (!list) { $('lists-title').textContent = 'Your lists'; $('lists-record-count').textContent = '0 records'; if (window.BrightdeskFrame?.isStarted()) window.BrightdeskProductWindow.arrange(); return; }
   $('lists-title').textContent = list.title;
   $('lists-description').textContent = list.description || 'Keep your records organised in one place.';
-  const filtered = window.BrightdeskListsService.filterItems(list, { query: listQuery, status: listStatusFilter });
-  $('lists-record-count').textContent = `${filtered.length} of ${list.items.length} records`;
+  const cacheMatches=nativeListSearchCache&&nativeListSearchCache.listId===list.id&&nativeListSearchCache.query===listQuery;
+  const pendingMatches=nativeListSearchPending&&nativeListSearchPending.listId===list.id&&nativeListSearchPending.query===listQuery;
+  const filtered = window.BrightdeskListsService.filterItems(
+    list,
+    { query: listQuery, status: listStatusFilter },
+    cacheMatches ? nativeListSearchCache.itemIds : undefined
+  ).filter(()=>!pendingMatches);
+  $('lists-record-count').textContent = pendingMatches
+    ? 'Searching locally…'
+    : `${filtered.length} of ${list.items.length} records`;
   const table = $('lists-table'); table.innerHTML = '';
   const head = document.createElement('thead'), headRow = document.createElement('tr');
   list.columns.forEach(column => { const th = document.createElement('th'); th.textContent = column.name; headRow.append(th); });
@@ -969,7 +979,54 @@ $('lists-new-list-form').addEventListener('submit', createBrightdeskList);
 $('lists-record-form').addEventListener('submit', saveListRecord);
 $('lists-add-record').addEventListener('click',()=>openListRecordForm());
 $('lists-column-form').addEventListener('submit',addBrightdeskListColumn);
-$('lists-search').addEventListener('input',event=>{listQuery=event.target.value;renderListsWorkspace();});
+async function runNativeListsSearch(token,list,query) {
+  const fallback=()=>{
+    if(token===nativeListSearchToken&&nativeListSearchPending?.listId===list.id){
+      nativeListSearchPending=null;
+      renderListsWorkspace();
+    }
+  };
+  try {
+    const info=await window.brightdesk.getNativeEngineInfo();
+    if(token!==nativeListSearchToken||currentList()?.id!==list.id||listQuery!==nativeListSearchPending?.query)return;
+    if(info?.native!==true||Array.from(query).some(character=>character.charCodeAt(0)>127)||query.length>256){fallback();return;}
+    const candidateTexts=[],candidateItemIds=[];
+    let totalBytes=0;
+    for(const item of list.items){
+      const fields=window.BrightdeskListsService.searchFields(list,item);
+      for(const raw of fields){
+        const value=String(raw??'');
+        if(Array.from(value).some(character=>character.charCodeAt(0)>127)){fallback();return;}
+        totalBytes+=value.length;
+        if(candidateTexts.length>=10_000||totalBytes>8*1024*1024){fallback();return;}
+        candidateTexts.push(value);
+        candidateItemIds.push(item.id);
+      }
+    }
+    if(totalBytes<64*1024||candidateTexts.length<100){fallback();return;}
+    const matches=await window.brightdesk.searchTextMatches(query.trim(),candidateTexts);
+    if(token!==nativeListSearchToken||currentList()?.id!==list.id||listQuery!==nativeListSearchPending?.query)return;
+    const itemIds=[...new Set(matches.map(index=>candidateItemIds[index]).filter(Boolean))];
+    nativeListSearchCache={listId:list.id,query:listQuery,itemIds};
+    nativeListSearchPending=null;
+    renderListsWorkspace();
+  } catch {
+    fallback();
+  }
+}
+$('lists-search').addEventListener('input',event=>{
+  listQuery=event.target.value;
+  invalidateNativeListSearch();
+  const list=currentList(),query=listQuery.trim();
+  if(!list||!query||list.items.length<100||Array.from(query).some(character=>character.charCodeAt(0)>127)||query.length>256){
+    renderListsWorkspace();
+    return;
+  }
+  const token=++nativeListSearchToken;
+  nativeListSearchPending={listId:list.id,query:listQuery};
+  renderListsWorkspace();
+  void runNativeListsSearch(token,list,query);
+});
 $('lists-status-filter').addEventListener('change',event=>{listStatusFilter=event.target.value;renderListsWorkspace();});
 $('lists-sort-button').addEventListener('click',()=>{const list=currentList();if(!list)return;const sorted=window.BrightdeskListsService.sortItems(list.items,$('lists-sort-column').value,$('lists-sort-direction').value);list.items=sorted;saveLists();renderListsWorkspace();});
 $('lists-rename').addEventListener('click',renameCurrentList);
