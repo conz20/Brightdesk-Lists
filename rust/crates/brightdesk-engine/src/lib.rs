@@ -185,7 +185,6 @@ pub fn analyze_source(source: String) -> Result<SourceStats> {
     })
 }
 
-
 #[napi(js_name = "searchTextMatches")]
 pub fn search_text_matches(query: String, candidates: Vec<String>) -> Result<Vec<u32>> {
     if query.len() > 256 || !query.is_ascii() {
