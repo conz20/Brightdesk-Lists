@@ -26,7 +26,7 @@ test('Lists UI is connected to the validated local data service', () => {
   const look = fs.readFileSync(path.join(root, 'src', 'lists-look.js'), 'utf8');
   assert.match(look, /service\.sortItems\(/);
   assert.match(renderer, /BrightdeskListsLook\.items\(list/);
-  assert.match(renderer, /function saveLists\(\) \{ persist\(\)/);
+  assert.match(renderer, /function saveLists\(\) \{ invalidateNativeListSearch\(\); persist\(\)/);
   assert.match(renderer, /function addBrightdeskListColumn/);
   assert.match(renderer, /function saveListRecord/);
 });
