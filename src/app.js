@@ -482,9 +482,9 @@ function renderListsWorkspace() {
   const columns = window.BrightdeskListsLook.columns(list);
   const cacheMatches=nativeListSearchCache&&nativeListSearchCache.listId===list.id&&nativeListSearchCache.query===listQuery;
   const pendingMatches=nativeListSearchPending&&nativeListSearchPending.listId===list.id&&nativeListSearchPending.query===listQuery;
-  const matchedItemIds=cacheMatches?nativeListSearchCache.itemIds:undefined;
+  const matchedItemIds=pendingMatches?[]:(cacheMatches?nativeListSearchCache.itemIds:undefined);
   const matchingItems=window.BrightdeskListsService.filterItems(list,{query:listQuery,status:listStatusFilter},matchedItemIds);
-  const filtered=window.BrightdeskListsLook.items(list,pendingMatches?[]:matchingItems);
+  const filtered=window.BrightdeskListsLook.items(list,matchingItems);
   $('lists-record-count').textContent = pendingMatches ? 'Searching locally…' : `${filtered.length} of ${list.items.length} records`;
   const table = $('lists-table'); table.innerHTML = '';
   const head = document.createElement('thead'), headRow = document.createElement('tr');
