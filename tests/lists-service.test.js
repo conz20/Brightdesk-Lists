@@ -58,6 +58,23 @@ test('filters records by text and status and sorts by supported fields', () => {
   assert.deepEqual(lists.sortItems(list.items, 'priority', 'asc').map(item => item.id), ['2', '3', '1']);
 });
 
+test('uses precomputed local-search item ids without changing status filtering', () => {
+  let list = lists.createList({ title: 'Contacts' }, fixed);
+  list = lists.addColumn(list, { name: 'Email', type: 'text' }, { id: 'email' });
+  list = lists.addItem(list, { values: { title: 'Taylor', email: 'taylor@example.com', status: 'In progress' } }, { id: 'contact-1' });
+  list = lists.addItem(list, { values: { title: 'Jordan', email: 'jordan@example.com', status: 'Done' } }, { id: 'contact-2' });
+  const fields = lists.searchFields(list, list.items[0]);
+  assert.deepEqual(fields, ['Taylor', 'taylor@example.com', 'In progress']);
+  assert.deepEqual(
+    lists.filterItems(list, { query: 'example.com' }, ['contact-1']).map(item => item.id),
+    ['contact-1']
+  );
+  assert.deepEqual(
+    lists.filterItems(list, { query: 'example.com', status: 'Done' }, ['contact-1']).map(item => item.id),
+    []
+  );
+});
+
 test('deletes individual records and custom columns without corrupting other data', () => {
   let list = lists.createList({ title: 'Contacts' }, fixed);
   list = lists.addColumn(list, { name: 'Email', type: 'text' }, { id: 'email' });
