@@ -1,0 +1,53 @@
+/* Brightdesk Lists: filters, saved views, colour rules, people, files and comments */
+html.bd-lists .lists-views { flex-wrap: wrap; justify-content: flex-end; }
+html.bd-lists .lists-table .is-number { text-align: right; font-variant-numeric: tabular-nums; }
+html.bd-lists .lists-person { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+html.bd-lists .lists-person i { display: grid; place-items: center; width: 24px; height: 24px; color: #fff; background: var(--bd-fill); border-radius: 50%; font-size: 10.5px; font-style: normal; font-weight: 600; }
+html.bd-lists .lists-yes { display: inline-flex; align-items: center; gap: 5px; }
+html.bd-lists .lists-mark { display: inline-flex; align-items: center; gap: 3px; margin-left: 10px; color: var(--bd-quiet); font-size: 12px; font-weight: 400; vertical-align: middle; }
+html.bd-lists .lists-table input.lists-cell[type="checkbox"], html.bd-lists .lists-field input[type="checkbox"] { width: 17px; min-width: 0; height: 17px; min-height: 0; accent-color: var(--bd-accent2); }
+html.bd-lists .lists-look { display: flex; flex-direction: column; align-items: stretch; gap: 9px; }
+html.bd-lists .lists-look h3, html.bd-lists .lists-details h3 { margin: 12px 0 2px; font-size: 13.5px; font-weight: 600; }
+html.bd-lists .lists-look h3:first-child { margin-top: 0; }
+html.bd-lists .lists-look p { margin: 0; font-size: 12.5px; }
+html.bd-lists .lists-look .secondary, html.bd-lists .lists-details .secondary { align-self: flex-start; }
+html.bd-lists .bd-pane .lists-tick { display: flex; align-items: center; gap: 8px; min-height: 26px; margin: 0; font-size: 13px; }
+html.bd-lists .lists-test { position: relative; display: grid; gap: 6px; padding: 10px 34px 10px 10px; background: var(--bd-bar); border: 1px solid var(--bd-rule); border-radius: 5px; }
+html.bd-lists .lists-x { display: inline-grid; flex: 0 0 auto; place-items: center; width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; color: var(--bd-quiet); background: none; border: 0; border-radius: 4px; cursor: pointer; }
+html.bd-lists .lists-x:hover { color: var(--bd-ink2); background: var(--bd-hover); }
+html.bd-lists .lists-test > .lists-x { position: absolute; top: 12px; right: 5px; }
+html.bd-lists .lists-rule { display: grid; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--bd-rule); }
+html.bd-lists .lists-tones { display: flex; flex-wrap: wrap; gap: 6px; }
+html.bd-lists .bd-pane .lists-tone { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%; cursor: pointer; }
+html.bd-lists .lists-tone input { position: absolute; opacity: 0; }
+html.bd-lists .lists-tone:has(:checked) { outline: 2px solid var(--bd-accent2); outline-offset: 2px; }
+html.bd-lists .lists-tone:has(:focus-visible) { outline: 2px dashed var(--bd-accent2); outline-offset: 2px; }
+html.bd-lists .lists-details:not([hidden]) { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; padding-top: 6px; border-top: 1px solid var(--bd-rule); }
+html.bd-lists .lists-line { display: flex; align-items: center; gap: 5px; }
+html.bd-lists .lists-file { display: flex; flex: 1; align-items: center; gap: 7px; min-width: 0; height: 32px; min-height: 0; margin: 0; padding: 0 9px; color: var(--bd-ink2); background: var(--bd-field); border: 1px solid var(--bd-rule); border-radius: 4px; font: inherit; font-size: 12.5px; cursor: pointer; }
+html.bd-lists .lists-file:hover { background: var(--bd-hover); }
+html.bd-lists .lists-file span { flex: 1; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+html.bd-lists .lists-comment { position: relative; padding: 9px 32px 9px 11px; background: var(--bd-bar); border-radius: 6px; }
+html.bd-lists .lists-comment p { margin: 0 0 3px; color: var(--bd-ink2); font-size: 13px; overflow-wrap: anywhere; white-space: pre-line; }
+html.bd-lists .lists-comment .lists-x { position: absolute; top: 5px; right: 5px; }
+html.bd-lists [data-tone="red"] { --tone: #fde9e7; }
+html.bd-lists.bd-dark [data-tone="red"] { --tone: #4a2522; }
+html.bd-lists [data-tone="amber"] { --tone: #fdf2d8; }
+html.bd-lists.bd-dark [data-tone="amber"] { --tone: #453616; }
+html.bd-lists [data-tone="green"] { --tone: #e3f6e8; }
+html.bd-lists.bd-dark [data-tone="green"] { --tone: #1f3d29; }
+html.bd-lists [data-tone="teal"] { --tone: #def4f2; }
+html.bd-lists.bd-dark [data-tone="teal"] { --tone: #1a3a37; }
+html.bd-lists [data-tone="blue"] { --tone: #e6eefd; }
+html.bd-lists.bd-dark [data-tone="blue"] { --tone: #24325a; }
+html.bd-lists [data-tone="violet"] { --tone: #f0e8fc; }
+html.bd-lists.bd-dark [data-tone="violet"] { --tone: #3a2c50; }
+html.bd-lists [data-tone="pink"] { --tone: #fce6f1; }
+html.bd-lists.bd-dark [data-tone="pink"] { --tone: #4a2438; }
+html.bd-lists [data-tone="grey"] { --tone: #ececef; }
+html.bd-lists.bd-dark [data-tone="grey"] { --tone: #38383f; }
+html.bd-lists .lists-table :is(tr, td)[data-tone]:not([data-tone=""]), html.bd-lists :is(.lists-card, .lists-tile, .lists-chip)[data-tone]:not([data-tone=""]) { background: var(--tone); }
+html.bd-lists .lists-table td { white-space: nowrap; }
+html.bd-lists .lists-table td:not(:last-child) { max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+html.bd-lists .lists-field:has(> input[type="checkbox"]) { display: flex; align-items: center; justify-content: space-between; }
+html.bd-lists .bd-pane .lists-field > input[type="checkbox"] { margin: 0; }
