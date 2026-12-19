@@ -471,7 +471,7 @@ function renderListsWorkspace() {
   const sidebar = $('lists-sidebar-items'); sidebar.innerHTML = '';
   lists.forEach(list => {
     const button = document.createElement('button'); button.type = 'button'; button.className = 'lists-side-item' + (list.id === selectedListId ? ' active' : '');
-    button.textContent = list.title; button.addEventListener('click', () => { selectedListId = list.id; renderListsWorkspace(); }); sidebar.append(button);
+    button.textContent = list.title; button.addEventListener('click', () => { invalidateNativeListSearch(); selectedListId = list.id; renderListsWorkspace(); }); sidebar.append(button);
   });
   const list = currentList();
   $('lists-empty').hidden = Boolean(list);
