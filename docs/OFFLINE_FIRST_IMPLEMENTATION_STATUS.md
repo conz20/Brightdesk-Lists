@@ -19,6 +19,8 @@ A Rust Cargo workspace and N-API 8 `brightdesk-engine` already existed in this r
 - Added Rust unit tests, JavaScript fallback tests, service/UI integration tests and a parity-checked 3,000-record benchmark.
 - Added PR-triggered Rust checks and Windows/macOS/Linux installer builds.
 
+**Latest CI blocker:** The native validation job failed in run [50502627414](https://github.com/conz20/Brightdesk-Lists/actions/runs/50502627414) at commit `b768cff573ba13d55c4b23d1e34e6b24314bb21a`. GitHub returned no job steps or downloadable logs, so the failure cause is not yet established and no Rust compilation/test result can be claimed.
+
 **Required verification still outstanding:**
 - Run Rust formatting, Clippy, Cargo tests, native-required Node tests and the benchmark on this branch.
 - Confirm the benchmark shows a meaningful benefit; keep the JavaScript path as the fallback regardless.
