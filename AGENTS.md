@@ -20,3 +20,7 @@ Keep product data local by default. Preserve existing tests and licence notices.
 Build Windows, macOS and Linux desktop installers with the product-specific commands in package.json. Keep publishing disabled in ordinary build jobs. Never claim a platform is ready until its build, native engine, checksums and verification tests pass.
 
 Do not publish a GitHub Release without explicit owner approval.
+
+## Font downloads
+
+Everyday work must not need the internet. A free font may be downloaded only after a customer picks it, and new fonts checked for only when they ask. Use only the addresses in the Brightdesk-Fonts catalogue, check every file before installing it, and never send customer content or supply Microsoft's proprietary fonts. The project owner approved this on 20 December 2026.
