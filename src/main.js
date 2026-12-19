@@ -86,7 +86,7 @@ ipcMain.handle('native:search-text-matches', (event, query, candidates) => {
   if (
     typeof query !== 'string' ||
     Buffer.byteLength(query, 'utf8') > 256 ||
-    !/^[\\x00-\\x7f]*$/.test(query) ||
+    Array.from(query).some(character => character.charCodeAt(0) > 127) ||
     !Array.isArray(candidates) ||
     candidates.length > 10_000
   ) {
@@ -94,7 +94,7 @@ ipcMain.handle('native:search-text-matches', (event, query, candidates) => {
   }
   let totalBytes = 0;
   for (const candidate of candidates) {
-    if (typeof candidate !== 'string' || !/^[\\x00-\\x7f]*$/.test(candidate)) {
+    if (typeof candidate !== 'string' || Array.from(candidate).some(character => character.charCodeAt(0) > 127)) {
       throw new TypeError('Local-search fields must contain ASCII text.');
     }
     totalBytes += Buffer.byteLength(candidate, 'utf8');
