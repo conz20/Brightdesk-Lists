@@ -177,22 +177,7 @@
       return searchFields(list, item).some(text => text.toLocaleLowerCase().includes(query));
     });
   }
-    const query = String(options.query || '')
-      .trim()
-      .toLocaleLowerCase();
-    const status = options.status || '';
-    return list.items.filter(item => {
-      if (status && item.values.status !== status) return false;
-      if (!query) return true;
-      const words = [
-        ...list.columns.filter(column => column.type !== 'yesno').map(column => show(column, item.values[column.id])),
-        ...(item.comments || []).map(comment => comment.text),
-        ...(item.files || []).map(file => file.name)
-      ];
-      return words.some(text => text.toLocaleLowerCase().includes(query));
-    });
-  }
-  function sortItems(items, columnId, direction = 'asc') {
+    function sortItems(items, columnId, direction = 'asc') {
     const sign = direction === 'desc' ? -1 : 1;
     const priorityOrder = { low: 0, normal: 1, high: 2 };
     return items.slice().sort((a, b) => {
