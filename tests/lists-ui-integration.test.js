@@ -45,3 +45,14 @@ test('Lists is registered under the approved Brightdesk app name', () => {
   assert.equal(item.name, 'Brightdesk Lists');
   assert.equal(item.microsoftReference, 'Lists');
 });
+
+test('large Lists searches use bounded native Rust and preserve JavaScript fallback', () => {
+  assert.ok(renderer.includes('window.brightdesk.getNativeEngineInfo()'));
+  assert.ok(renderer.includes('window.brightdesk.searchTextMatches(query.trim(), candidateTexts)'));
+  assert.ok(renderer.includes('nativeListSearchCache'));
+  assert.ok(renderer.includes('nativeListSearchPending'));
+  assert.ok(renderer.includes('searchFields(list, item)'));
+  assert.ok(renderer.includes('list.items.length < 100'));
+  assert.ok(renderer.includes('totalBytes < 64 * 1024'));
+  assert.ok(renderer.includes('Searching locally…'));
+});
