@@ -17,7 +17,7 @@ test('creates a named list with standard tracking columns', () => {
 
 test('rejects blank list names and invalid column types', () => {
   assert.throws(() => lists.createList({ title: '  ' }, fixed), /list name is required/i);
-  assert.throws(() => lists.addColumn(lists.createList({ title: 'Stock' }, fixed), { name: 'Cost', type: 'made-up' }), /column type/i);
+  assert.throws(() => lists.addColumn(lists.createList({ title: 'Stock' }, fixed), { name: 'Cost', type: 'currency' }), /column type/i);
 });
 
 test('adds and renames custom columns without losing existing values', () => {
@@ -56,6 +56,23 @@ test('filters records by text and status and sorts by supported fields', () => {
   assert.deepEqual(lists.filterItems(list, { query: 'REPORT' }).map(item => item.id), ['1', '3']);
   assert.deepEqual(lists.filterItems(list, { status: 'In progress' }).map(item => item.id), ['1']);
   assert.deepEqual(lists.sortItems(list.items, 'priority', 'asc').map(item => item.id), ['2', '3', '1']);
+});
+
+test('uses precomputed local-search item ids without changing status filtering', () => {
+  let list = lists.createList({ title: 'Contacts' }, fixed);
+  list = lists.addColumn(list, { name: 'Email', type: 'text' }, { id: 'email' });
+  list = lists.addItem(list, { values: { title: 'Taylor', email: 'taylor@example.com', status: 'In progress' } }, { id: 'contact-1' });
+  list = lists.addItem(list, { values: { title: 'Jordan', email: 'jordan@example.com', status: 'Done' } }, { id: 'contact-2' });
+  const fields = lists.searchFields(list, list.items[0]);
+  assert.deepEqual(fields, ['Taylor', 'taylor@example.com', 'In progress']);
+  assert.deepEqual(
+    lists.filterItems(list, { query: 'example.com' }, ['contact-1']).map(item => item.id),
+    ['contact-1']
+  );
+  assert.deepEqual(
+    lists.filterItems(list, { query: 'example.com', status: 'Done' }, ['contact-1']).map(item => item.id),
+    []
+  );
 });
 
 test('deletes individual records and custom columns without corrupting other data', () => {
