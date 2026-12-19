@@ -47,6 +47,17 @@ This product bundles the canonical Brightdesk motion stylesheet locally at `src/
 
 The stylesheet is packaged with the desktop product and does not load from GitHub or another network service at runtime. The `prefers-reduced-motion: reduce` setting disables the shared transitions and spinner animation. Motion does not replace keyboard focus, accessibility semantics or component-specific state handling.
 
+## Fonts and text sizes
+
+The Font and Font size boxes are drop-down lists you can scroll through or type in. Choose a font and size for each list. They are saved with the list and do not change its records.
+
+- The list holds about 2,070 free fonts: Google Fonts, Microsoft's open fonts, and fonts from SIL Global, Noto and other publishers. Fonts already on the computer appear too, including Aptos and other Microsoft fonts. Brightdesk never copies or supplies Microsoft's proprietary fonts.
+- Type the name of a language, in English or as its speakers write it, to see the fonts that suit it. More than 120 languages are listed.
+- Nine font families are included and always work offline. A font marked Download is fetched from its publisher only when you choose it, is checked, and then works offline in every Brightdesk product.
+- **More fonts…** opens a larger view to preview, compare and install fonts.
+
+The shared code in `src/vendor/brightdesk-fonts` and `src/vendor/brightdesk-type-preview` is copied from those repositories. `src/vendor/fonts-vendored.json` records the exact versions. Change it there, not here.
+
 ## Cross-platform consistency
 
 The Windows, macOS and Linux editions use the same approved Brightdesk interface and supported product scope. Shared layout, typography, spacing, component states and navigation follow the [Brightdesk visual and interaction standard](https://github.com/conz20/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md). This product's original icon and approved accent remain the same on every operating system. Only operating-system integrations such as window controls, native file dialogs, keyboard conventions and package formats may adapt to platform conventions.

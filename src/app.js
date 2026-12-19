@@ -475,6 +475,7 @@ function renderListsWorkspace() {
   $('lists-empty').hidden = Boolean(list);
   $('lists-detail').hidden = !list;
   if (!list) { $('lists-title').textContent = 'Your lists'; $('lists-record-count').textContent = '0 records'; if (window.BrightdeskFrame?.isStarted()) window.BrightdeskProductWindow.arrange(); return; }
+  window.BrightdeskDocumentText.paint($('lists-detail'), list, { font: 'Font', size: 'Font size' });
   $('lists-title').textContent = list.title;
   $('lists-description').textContent = list.description || 'Keep your records organised in one place.';
   const filtered = window.BrightdeskListsService.filterItems(list, { query: listQuery, status: listStatusFilter });

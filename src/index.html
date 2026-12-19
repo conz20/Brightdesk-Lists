@@ -2,7 +2,7 @@
 <html lang="en-AU">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self' brightdesk-font:; connect-src 'none'; object-src 'none'; base-uri 'self';">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
   <title>Brightdesk</title>
@@ -116,6 +116,7 @@
   <script src="page-layout.js"></script>
   <script src="app-catalog.js"></script>
   <script src="todo-service.js"></script>
+  <script src="vendor/brightdesk-type-preview/ui/document-text.js"></script>
   <script src="lists-service.js"></script>
   <script src="forms-service.js"></script>
   <script src="forms-workspace.js"></script>
@@ -140,5 +141,6 @@
   <script src="frame/shortcuts.js"></script>
   <script src="lists-shortcuts.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="vendor/brightdesk-type-preview/ui/font-menu.mjs" data-font-menus="select[aria-label='Font']" data-size-menus="select[aria-label='Font size']"></script>
 </body>
 </html>

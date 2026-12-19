@@ -343,6 +343,21 @@
       bar(toolbar, 'columnAdd', 'Add column', () => (currentList() ? pane.show('column', 'Add a column') : void newList()));
       bar(toolbar, 'rename', 'Rename', () => void renameCurrentList());
       bar(toolbar, 'trash', 'Delete list', deleteCurrentList);
+      const list = currentList();
+      const look = (caption, width, choices, value, change) =>
+        frame.choice(toolbar, {
+          caption,
+          width,
+          choices,
+          value: String(value ?? ''),
+          pick: chosen => {
+            const now = currentList();
+            if (now) replaceCurrentList({ ...now, ...change(chosen) });
+          }
+        });
+      const text = window.BrightdeskDocumentText;
+      look('Font', 150, text.fontChoices(list?.fontFamily), list?.fontFamily, name => ({ fontFamily: text.normalizeFont(name) }));
+      look('Font size', 62, text.sizeChoices(10), list?.fontSize, size => ({ fontSize: text.normalizeSize(size) }));
       bar(toolbar, 'share', 'Export', () => frame.saveCsv(currentList()?.title || 'List', [headings(), ...rows()]), {
         hint: 'Save this list as a file that spreadsheets can open'
       });
