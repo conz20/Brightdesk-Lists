@@ -19,3 +19,18 @@ Read `docs/OFFLINE_FIRST_OPTIONAL_ONLINE_REQUIREMENTS.md` and `docs/OFFLINE_FIRS
 - Verify Rust format, Clippy, Cargo tests, Node/N-API tests and actual Windows, macOS and Linux packaged native loading.
 - Record exact commit, OS/version/architecture, commands, results, benchmark and reports in the local status file.
 - Do not modify Brightdesk Suite or another application repository. Do not change unrelated features or toolchain pins.
+
+
+## App-local offline-first and Rust implementation
+
+This is the standalone Brightdesk Lists repository. Implement and verify only Brightdesk Lists. Brightdesk Suite is separate and is not a runtime dependency or status tracker for this task.
+
+Read `docs/OFFLINE_FIRST_OPTIONAL_ONLINE_REQUIREMENTS.md` and `docs/OFFLINE_FIRST_IMPLEMENTATION_STATUS.md` before changing code.
+
+- Keep list creation, editing, record search, filtering, sorting, saving, reopening and recovery on-device and usable with networking disabled.
+- Only official Brightdesk update checks and customer-directed official language-resource acquisition may use the network.
+- Preserve existing Rust/N-API engine, JavaScript fallback and packaging. Rust local record search must be bounded, deterministic, network-free and integrated into the real Lists UI.
+- Keep JS fallback behaviour equivalent for small lists, non-ASCII text, native-load failure, over-limit requests and errors.
+- Run Rust format, Clippy, Cargo tests, native-required Node tests, parity benchmark and packaged Windows/macOS/Linux checks.
+- Record exact commit, OS/version/architecture, commands, results, benchmark and reports in the local status file.
+- Do not modify Brightdesk Suite, other application repositories, unrelated features or toolchain pins.
