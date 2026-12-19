@@ -11,27 +11,19 @@
 
 <p align="center"><strong>Create structured lists to track projects, inventories and records.</strong></p>
 
-<p align="center"><a href="https://raw.githubusercontent.com/conz20/Brightdesk-Lists/main/assets/previews/lists.svg"><img src="assets/previews/lists.svg" width="100%" alt="Brightdesk Lists interface design"></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/conz20/Brightdesk-Lists/main/assets/previews/lists.svg"><img src="assets/previews/lists.svg" width="100%" alt="Brightdesk Lists window with sample content"></a></p>
 
-<p align="center"><sub>Select the interface image to open the full-size design.</sub></p>
+<p align="center"><sub>Select the picture to open it full size.</sub></p>
 
-> **Interface design artwork — not a screenshot.** This image shows the intended Brightdesk interface. It is not a capture from the running desktop build. A genuine product screenshot will be added after the current desktop build has been launched and its primary workflow verified.
+> **Drawn from the real product.** This is a vector drawing of the Brightdesk Lists window as it was on 20 December 2026, running from source on Linux with made-up sample content. It is not a verified screenshot of an installed copy.
 
 ## Development toolchain
 
 The project development and validation runtime is **Node.js 26.14.0 LTS**. The Rust native-engine toolchain is **Rust 1.100.1**. The checked-in runtime files, package lock metadata, development container and GitHub Actions quality workflow use these same versions. Routine quality checks run on GitHub-hosted Linux and do not depend on the owner's Mac.
 
-## Offline-first operation and local Rust record search
-
-Brightdesk Lists is intended to keep everyday list work on the device: create and edit lists, manage columns and records, search, filter, sort, save, close and reopen local data without internet. Online functions are optional and must not block local work when connectivity is unavailable.
-
-The local search implementation keeps the existing JavaScript search as its compatibility path. For sufficiently large lists (at least 100 records, with at least 64 KiB of searchable text), ASCII search queries can use the existing Rust N-API engine through the trusted Electron main process. Search fields are passed separately and bounded to 10,000 fields / 8 MiB. Small lists, non-ASCII values, over-limit content, native-module unavailability or native errors retain the JavaScript search path. The Rust search operation has no network or filesystem access.
-
-Native Rust integration, JavaScript parity, benchmark benefit and packaged Windows/macOS/Linux runtime acceptance remain subject to the checks recorded in `docs/OFFLINE_FIRST_IMPLEMENTATION_STATUS.md`; a code path or CI build alone is not a claim that every installed-platform workflow is verified.
-
 ## Desktop implementation
 
-This repository contains the desktop source for Brightdesk Lists. Electron hosts the desktop interface, the product module is maintained in `src/lists-service.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is interface design artwork rather than a captured product screenshot.
+This repository contains the desktop source for Brightdesk Lists. Electron hosts the desktop interface, the product module is maintained in `src/lists-service.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is a vector drawing of the real window.
 
 - [Desktop interface](src/index.html)
 - [Brightdesk Lists feature module](src/lists-service.js)
@@ -80,7 +72,13 @@ These are configured build targets, not confirmation that a package has passed i
 - Dictate in English into any text box. Speech becomes text on this computer, with no internet, and no sound is kept.
 - Use File for New, Info, Save, Print, Share, Export and Options.
 - Print from File or with Ctrl+P. Choose the printer, copies, pages, one or both sides, collating, direction, paper size, margins, pages per sheet and colour, with a preview of the real paper. Choose Save as PDF instead of a printer to keep a file.
+- **More kinds of column**: Number, Currency (15 currencies), Yes or No, and Person, next to Text, Date and Choice. Rename, hide or delete a column from its heading.
+- **Filters and saved views**: show only the items that fit, choose which columns to see, sort and group, then save it all under a name. Saved views stand next to All items, Board, Calendar and Gallery.
+- **Colour rules**: give a box or a whole item a colour when it fits a rule, such as a date that has passed or an amount that is low.
+- **Attachments and comments** on every item. Files stay on this device, up to 25 MB each, and search also looks in comments and file names.
+- Sorting changes only how a list is shown. The order in which items were added is kept.
 - **Keyboard shortcuts** to add items, move through the grid and copy from the item above, with the whole list under F1.
+- **More keyboard shortcuts**: email the list, F12 for Save as or export, Ctrl+W to close, and Alt+` to start dictation.
 - Email your work as text, or save a PDF to attach. Lists opens your own email program; you choose who it goes to and press Send.
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
 - See items in a Calendar by their first date column, or in a Gallery of cards. Drag an item to another day to change its date, or double-click a day to add an item.
@@ -95,11 +93,11 @@ The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in
 
 - Create, rename and delete separate lists.
 - Add, edit and delete records with a title, status, priority, due date and notes.
-- Add custom text, date and choice columns.
+- Add custom text, date, choice, number, currency, yes or no and person columns.
 - Search across records, filter by status and sort by a selected column.
 - Keep list data locally on the current device.
 
-**Not included in this first version:** Shared editing, user permissions, attachments, automation, connected data sources and online forms.
+**Not included in this first version:** Shared editing, user permissions, automation, connected data sources and online forms.
 
 ### Window start-up repair (16 December 2026)
 
@@ -179,3 +177,12 @@ The Windows, macOS and Linux installers use `assets/branding/icons/lists.svg`. B
 The Files page of the Brightdesk Suite lists what was worked on last. For that, `src/recent-work.js` keeps the title and the time of up to 20 changed pieces of work in the folder `Brightdesk Recent Work`, beside this program's own data folder. The work itself is not copied and nothing leaves the computer. Deleted work is taken off the list.
 
 Opening the program while it is already open now shows the open window. Two copies at once could not both save their work.
+
+
+### Offline-first local Rust record search
+
+Lists keeps record creation and editing, filtering, sorting, search, saving and reopening local. The ordinary list workflow must remain usable when the network is disconnected; online operations are optional and must not interrupt local data work.
+
+For large lists, this branch connects the existing Rust N-API engine to the local record-search path. The native search is used only for at least 100 records with at least 64 KiB of searchable ASCII text. Column values, comments and file names are passed as separate bounded fields. Small lists, non-ASCII values, oversized input, native-module unavailability and errors keep the existing JavaScript search behaviour. The Rust function has no filesystem or network access.
+
+Rust/JavaScript parity, benchmark benefit and packaged Windows/macOS/Linux runtime checks are tracked in `docs/OFFLINE_FIRST_IMPLEMENTATION_STATUS.md`. Code presence or a successful CI build alone is not a claim that all installed-platform workflows have been verified.
