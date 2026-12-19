@@ -142,8 +142,8 @@ ipcMain.handle('terms:decline', event => {
 });
 ipcMain.handle('app:version', event => { if (!senderIsMain(event)) throw new Error('Invalid sender.'); return app.getVersion(); });
 
-ipcMain.handle('downloads:desktop-installer', async (event, productId) => {
-  if (!sendege-packs');
+function languagePackDirectory() {
+  return path.join(app.getPath('userData'), 'language-packs');
 }
 
 async function readBundledLanguagePack(code) {
