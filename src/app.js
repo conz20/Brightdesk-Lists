@@ -997,8 +997,12 @@ async function runNativeListsSearch(token,list,query) {
         candidateItemIds.push(item.id);
       }
     }
-    if(totalBytes<64*1024||candidateTexts.length<100){fallback();return;}
-    const matches=await window.brightdesk.searchTextMatches(query.trim(),candidateTexts);
+    if(totalBytes<5*1024*1024||candidateTexts.length<100){fallback();return;}
+    const separator=String.fromCharCode(0);
+    if(candidateTexts.some(field=>field.includes(separator))){fallback();return;}
+    const packedCandidates=candidateTexts.join(separator);
+    if(new TextEncoder().encode(packedCandidates).length>8*1024*1024){fallback();return;}
+    const matches=await window.brightdesk.searchTextMatchesPacked(query.trim(),packedCandidates);
     if(token!==nativeListSearchToken||currentList()?.id!==list.id||listQuery!==nativeListSearchPending?.query)return;
     const itemIds=[...new Set(matches.map(index=>candidateItemIds[index]).filter(Boolean))];
     nativeListSearchCache={listId:list.id,query:listQuery,itemIds};
