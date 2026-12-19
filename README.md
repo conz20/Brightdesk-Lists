@@ -86,6 +86,11 @@ These are configured build targets, not confirmation that a package has passed i
 - Use File for New, Info, Save, Print, Share, Export and Options.
 - Print from File or with Ctrl+P. Choose the printer, copies, pages, one or both sides, collating, direction, paper size, margins, pages per sheet and colour, with a preview of the real paper. Choose Save as PDF instead of a printer to keep a file.
 - **More kinds of column**: Number, Currency (15 currencies), Yes or No, and Person, next to Text, Date and Choice. Rename, hide or delete a column from its heading.
+- **Bring in a CSV or Excel file** (Import, or Ctrl+Shift+O): each line becomes an item, and Lists works out which columns are numbers, money, dates, choices, people or ticks. Change any of them before the list is made. Files up to 50 MB can be read; a list that does not fit on the computer is refused and nothing is changed.
+- **Ready-made lists**: New list offers 12 to start from, such as Stock and supplies, Work progress, Costs and bills, Contacts and Trips. Each has its own columns, views, colours and reminders, and no items. You can also copy the columns of one of your own lists.
+- **Calculated columns**: work out a value from other columns, such as `[Price]*[Count]` or `IF([In stock]<5,"Order more","Enough")`, with more than 30 functions. The answer for your first item shows while you type, and a sum that cannot be done says why.
+- **Long text, Place and Picture columns**: pictures show in the list and on the cards of the Gallery, and stay on this computer.
+- **Reminders** (Ctrl+Shift+R): get a message on this computer some days before a date in the list. They come while Brightdesk Lists is open, and a missed one comes the next time you open it.
 - **Filters and saved views**: show only the items that fit, choose which columns to see, sort and group, then save it all under a name. Saved views stand next to All items, Board, Calendar and Gallery.
 - **Colour rules**: give a box or a whole item a colour when it fits a rule, such as a date that has passed or an amount that is low.
 - **Attachments and comments** on every item. Files stay on this device, up to 25 MB each, and search also looks in comments and file names.

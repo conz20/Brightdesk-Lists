@@ -9,6 +9,9 @@
   let month = '';
   let panels = null;
   let details = null;
+  let starter = null;
+  let extras = null;
+  let columnBoxes = null;
   const look = window.BrightdeskListsLook;
   const { now } = look;
   let editing = false;
@@ -45,18 +48,21 @@
   const inView = list => ({ ...list, columns: look.columns(list) });
   const groupColumn = list => list.columns.find(column => column.type === 'choice');
 
-  async function newList() {
-    const name = await frame.ask('Name of the new list', '', {
-      action: 'Create'
-    });
-    if (!name?.trim()) return;
-    $('lists-new-name').value = name;
-    $('lists-new-list-form').requestSubmit();
+  const newList = () => starter.open();
+  function openList(id) {
+    selectedListId = id;
+    renderListsWorkspace();
+  }
+  function addList(list) {
+    allLists().push(list);
+    selectedListId = list.id;
+    saveLists();
+    renderListsWorkspace();
   }
 
   function newItem() {
     if (currentList()) openListRecordForm();
-    else void newList();
+    else newList();
   }
 
   function openBoard(list) {
@@ -122,7 +128,7 @@
     const views = window.BrightdeskListsViews;
     const shared = { list, items: shownItems(list), make, shown, toneOf, openItem: openListRecordForm };
     if (now.kind === 'board') return openBoard(list);
-    if (now.kind === 'gallery') return views.drawGallery({ ...shared, list: inView(list) });
+    if (now.kind === 'gallery') return views.drawGallery({ ...shared, list: inView(list), drawPicture: window.BrightdeskListsPictures.draw });
     month ||= new Date().toLocaleDateString('en-CA').slice(0, 7);
     return views.drawCalendar({
       ...shared,
@@ -154,7 +160,7 @@
       number: ['Smaller to larger', 'Larger to smaller'],
       currency: ['Smaller to larger', 'Larger to smaller'],
       yesno: ['No first', 'Yes first']
-    }[column.type] || ['A to Z', 'Z to A'];
+    }[window.BrightdeskListsService.kindOf(column)] || ['A to Z', 'Z to A'];
     const change = action => {
       try {
         replaceCurrentList(action(window.BrightdeskListsService, currentList()));
@@ -176,6 +182,7 @@
             }
           ]
         : []),
+      ...(column.type === 'calculated' ? [{ caption: 'Change the calculation…', pick: () => extras.changeCalculation(column) }] : []),
       {
         caption: now.group === column.id ? `Stop grouping by ${column.name}` : `Group by ${column.name}`,
         current: now.group === column.id,
@@ -243,7 +250,7 @@
     const body = table.tBodies[0];
     const rows = new Map(items.map((item, index) => [item.id, body.rows[index]]));
     window.BrightdeskListsViews.groupItems(items, column, window.BrightdeskListsService.show).forEach(group => {
-      const name = column.type === 'date' && group.items[0].values[column.id] ? readDate(group.name) : group.name;
+      const name = window.BrightdeskListsService.kindOf(column) === 'date' && group.items[0].values[column.id] ? readDate(group.name) : group.name;
       const cell = make('th', {
         className: 'lists-group',
         colSpan: list.columns.length + 1,
@@ -265,6 +272,8 @@
     }
   }
 
+  const problem = words => make('span', { className: 'lists-problem', title: words, text: 'Cannot be worked out' });
+
   function arrange() {
     window.BrightdeskListsViews.addStyles();
     document.querySelectorAll('#lists-wrap .lists-side-item').forEach(item => item.classList.add('bd-side-item'));
@@ -273,9 +282,11 @@
     const scroll = document.querySelector('.lists-table-scroll');
     scroll.hidden = now.kind !== 'items' && Boolean(list);
     if (!list) return;
+    $('lists-status-filter').hidden = !list.columns.some(column => column.id === 'status');
     const seen = inView(list);
     panels?.drawStrip(document.querySelector('.lists-views'), list);
     panels?.refresh();
+    extras?.refresh();
     if (now.sort) {
       $('lists-sort-column').value = now.sort.column;
       $('lists-sort-direction').value = now.sort.direction;
@@ -289,7 +300,7 @@
       seen.columns.forEach((column, at) => {
         const cell = row.cells[at];
         if (editing) editCell(cell, item, column);
-        else cell.replaceChildren(shown(column, item.values[column.id]));
+        else cell.replaceChildren(item.problems?.[column.id] ? problem(item.problems[column.id]) : shown(column, item.values[column.id]));
         if (tones.cells[column.id]) cell.dataset.tone = tones.cells[column.id];
         cell.classList.toggle('is-number', window.BrightdeskListsService.isNumber(column));
       });
@@ -307,7 +318,11 @@
       ? shownItems(list).map(item =>
           look
             .columns(list)
-            .map(column => (column.type === 'date' ? item.values[column.id] || '' : window.BrightdeskListsService.show(column, item.values[column.id])))
+            .map(column =>
+              window.BrightdeskListsService.kindOf(column) === 'date'
+                ? item.values[column.id] || ''
+                : window.BrightdeskListsService.show(column, item.values[column.id])
+            )
         )
       : [];
   };
@@ -315,7 +330,11 @@
   const sheetRows = () => {
     const list = currentList();
     const read = (column, value) =>
-      window.BrightdeskListsService.isNumber(column) ? (value ?? '') : column.type === 'date' ? value || '' : window.BrightdeskListsService.show(column, value);
+      window.BrightdeskListsService.isNumber(column)
+        ? (value ?? '')
+        : window.BrightdeskListsService.kindOf(column) === 'date'
+          ? value || ''
+          : window.BrightdeskListsService.show(column, value);
     return list ? shownItems(list).map(item => look.columns(list).map(column => read(column, item.values[column.id]))) : [];
   };
   const headings = () => (currentList() ? look.columns(currentList()).map(column => column.name) : []);
@@ -343,6 +362,15 @@
     const holder = make('div', {}, [record, details.part]);
     pane.add('item', holder);
     pane.add('column', $('lists-column-form'));
+    extras = window.BrightdeskListsPanes.create({ frame, current: currentList, replace: replaceCurrentList, pane });
+    columnBoxes = extras.calculation();
+    $('lists-column-formula-wrap').append(columnBoxes.part);
+    $('lists-column-type').addEventListener('change', () => columnBoxes.refresh());
+    $('lists-column-form').addEventListener('reset', () => {
+      columnBoxes.clear();
+      setTimeout(() => $('lists-column-type').dispatchEvent(new Event('change')));
+    });
+    starter = window.BrightdeskListsNew.create({ frame, docs: () => state.docs, lists: allLists, add: addList });
     // The item form opens and closes itself, so the pane follows it.
     new MutationObserver(() => {
       if (!record.hidden) {
@@ -375,6 +403,27 @@
       }
     });
     tidyFiles();
+    // TODAY() gives another answer every day, so calculations are looked at again when the window opens.
+    allLists().forEach(list => window.BrightdeskListsService.workOut(list));
+    window.brightdesk.onOpenReminder(({ list, item }) => {
+      if (!allLists().some(other => other.id === list)) return;
+      openList(list);
+      const found = currentList().items.find(other => other.id === item);
+      if (found) openListRecordForm(found);
+    });
+    window.BrightdeskListsReminders.begin({
+      lists: allLists,
+      async show(note) {
+        let isShown = false;
+        try {
+          isShown = await window.brightdesk.showReminder(note);
+        } catch (error) {
+          console.warn('The computer could not show a reminder.', error);
+        }
+        // Some Linux desktops have no messages of their own. The window then shows it.
+        if (!isShown) frame.dialog({ title: note.title, content: [make('p', { text: note.body })] });
+      }
+    });
     $('lists-detail').querySelector('header').append(views);
     frame.start({
       id: 'lists',
@@ -383,7 +432,10 @@
       files: false,
       searchBox: 'lists-search',
       statusFrom: 'lists-status',
-      create: [{ caption: 'New list', drawing: 'outline', pick: newList }],
+      create: [
+        { caption: 'New list', drawing: 'outline', pick: () => newList() },
+        { caption: 'List from CSV or Excel', drawing: 'pages', pick: () => void starter.importFile() }
+      ],
       exportCaption: 'Save this list as CSV…',
       exportFile: () => frame.saveCsv(currentList()?.title || 'List', [headings(), ...sheetRows()]),
       read: () => JSON.stringify(state.docs),
@@ -409,6 +461,7 @@
   window.BrightdeskProductWindow = Object.freeze({
     start,
     arrange,
+    readCalculation: () => columnBoxes?.read(),
     tabs: [['home', 'Home']],
     renderRibbon(toolbar) {
       bar(toolbar, 'plus', 'Add new item', newItem).classList.add('is-main');
@@ -424,9 +477,14 @@
         },
         { pressed: editing }
       );
-      bar(toolbar, 'list', 'New list', () => void newList());
-      bar(toolbar, 'columnAdd', 'Add column', () => (currentList() ? pane.show('column', 'Add a column') : void newList()));
-      const need = action => () => (currentList() ? action() : void newList());
+      bar(toolbar, 'list', 'New list', () => newList());
+      bar(toolbar, 'inbox', 'Import', () => void starter.importFile(), { hint: 'Make a list from a CSV or Excel file' });
+      bar(toolbar, 'columnAdd', 'Add column', () => {
+        if (!currentList()) return newList();
+        columnBoxes.refresh();
+        return pane.show('column', 'Add a column');
+      });
+      const need = action => () => (currentList() ? action() : newList());
       bar(
         toolbar,
         'filter',
@@ -439,8 +497,14 @@
         'Colour rules',
         need(() => panels.showColours())
       );
-      bar(toolbar, 'rename', 'Rename', () => void renameCurrentList());
-      bar(toolbar, 'trash', 'Delete list', deleteCurrentList);
+      bar(
+        toolbar,
+        'bell',
+        'Reminders',
+        need(() => extras.showReminders())
+      );
+      bar(toolbar, 'rename', 'Rename', () => void renameCurrentList()).classList.add('is-short');
+      bar(toolbar, 'trash', 'Delete list', deleteCurrentList).classList.add('is-short');
       const list = currentList();
       // Beside the sort choices, where there is room for them.
       const row = document.querySelector('#lists-detail .lists-toolbar');
@@ -464,7 +528,7 @@
       addChoice('Font size', 62, text.sizeChoices(10), list?.fontSize, size => ({ fontSize: text.normalizeSize(size) }));
       bar(toolbar, 'share', 'Export', () => frame.saveCsv(currentList()?.title || 'List', [headings(), ...sheetRows()]), {
         hint: 'Save this list as a file that spreadsheets can open'
-      });
+      }).classList.add('is-short');
       window.BrightdeskDictation.addTool(toolbar, undefined, 'small');
       frame.addAppearanceMenu(toolbar);
     }
