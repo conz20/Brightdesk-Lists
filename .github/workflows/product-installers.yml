@@ -110,6 +110,8 @@ jobs:
         run: npm run check:node
       - name: Build Lists installer
         run: npm run dist:desktop:${{ matrix.platform }}
+      - name: Verify the Rust engine inside the packaged program
+        run: node scripts/verify-packaged-native-engine.js ${{ matrix.platform }}
       - name: Verify Lists installer
         run: npm run verify:desktop:${{ matrix.platform }}
       - name: Upload Lists installer artifact
