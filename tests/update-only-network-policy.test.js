@@ -18,7 +18,7 @@ test('product UI does not offer separate desktop installer downloads', () => {
 
 test('renderer bridge and main process do not expose external installer downloads', () => {
   assert.doesNotMatch(preload, /downloadDesktopInstaller|downloadStandaloneApp|downloads:(desktop-installer|standalone-app)/);
-  assert.doesNotMatch(main, /downloads:(desktop-installer|standalone-app)|shell\\.openExternal/);
+  assert.doesNotMatch(main, /downloads:(desktop-installer|standalone-app)|shell\.openExternal/);
 });
 
 test('official update checking remains available', () => {
