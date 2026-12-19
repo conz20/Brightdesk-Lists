@@ -479,30 +479,27 @@ function renderListsWorkspace() {
   if (!list) { $('lists-title').textContent = 'Your lists'; $('lists-record-count').textContent = '0 records'; if (window.BrightdeskFrame?.isStarted()) window.BrightdeskProductWindow.arrange(); return; }
   $('lists-title').textContent = list.title;
   $('lists-description').textContent = list.description || 'Keep your records organised in one place.';
+  const columns = window.BrightdeskListsLook.columns(list);
   const cacheMatches=nativeListSearchCache&&nativeListSearchCache.listId===list.id&&nativeListSearchCache.query===listQuery;
   const pendingMatches=nativeListSearchPending&&nativeListSearchPending.listId===list.id&&nativeListSearchPending.query===listQuery;
-  const filtered = window.BrightdeskListsService.filterItems(
-    list,
-    { query: listQuery, status: listStatusFilter },
-    cacheMatches ? nativeListSearchCache.itemIds : undefined
-  ).filter(()=>!pendingMatches);
-  $('lists-record-count').textContent = pendingMatches
-    ? 'Searching locally…'
-    : `${filtered.length} of ${list.items.length} records`;
+  const matchedItemIds=cacheMatches?nativeListSearchCache.itemIds:undefined;
+  const matchingItems=window.BrightdeskListsService.filterItems(list,{query:listQuery,status:listStatusFilter},matchedItemIds);
+  const filtered=window.BrightdeskListsLook.items(list,pendingMatches?[]:matchingItems);
+  $('lists-record-count').textContent = pendingMatches ? 'Searching locally…' : `${filtered.length} of ${list.items.length} records`;
   const table = $('lists-table'); table.innerHTML = '';
   const head = document.createElement('thead'), headRow = document.createElement('tr');
-  list.columns.forEach(column => { const th = document.createElement('th'); th.textContent = column.name; headRow.append(th); });
+  columns.forEach(column => { const th = document.createElement('th'); th.textContent = column.name; headRow.append(th); });
   const actionsHead = document.createElement('th'); actionsHead.textContent = 'Actions'; headRow.append(actionsHead); head.append(headRow); table.append(head);
   const body = document.createElement('tbody');
   filtered.forEach(item => {
     const tr = document.createElement('tr');
-    list.columns.forEach(column => { const td = document.createElement('td'); td.textContent = item.values[column.id] || '—'; tr.append(td); });
+    columns.forEach(column => { const td = document.createElement('td'); td.textContent = window.BrightdeskListsService.show(column, item.values[column.id]); tr.append(td); });
     const actions = document.createElement('td');
     const edit = document.createElement('button'); edit.type='button'; edit.className='lists-row-action'; edit.textContent='Edit'; edit.addEventListener('click',()=>openListRecordForm(item)); actions.append(edit);
     const remove = document.createElement('button'); remove.type='button'; remove.className='lists-row-action danger'; remove.textContent='Delete'; remove.addEventListener('click',()=>{if(!confirm('Delete this record?'))return;const next=window.BrightdeskListsService.deleteItem(list,item.id);replaceCurrentList(next);}); actions.append(remove);
     tr.append(actions); body.append(tr);
   });
-  if (!filtered.length) { const tr=document.createElement('tr'),td=document.createElement('td'); td.colSpan=list.columns.length+1; td.className='lists-no-records'; td.textContent=listQuery||listStatusFilter?'No records match these filters.':'No records yet. Add your first record above.'; tr.append(td); body.append(tr); }
+  if (!filtered.length) { const tr=document.createElement('tr'),td=document.createElement('td'); td.colSpan=columns.length+1; td.className='lists-no-records'; td.textContent=pendingMatches?'Searching locally…':(list.items.length?'No records match these filters.':'No records yet. Add your first record above.'); tr.append(td); body.append(tr); }
   table.append(body);
   const columnSelect=$('lists-sort-column'); columnSelect.innerHTML='';
   list.columns.forEach(column=>{const option=document.createElement('option');option.value=column.id;option.textContent=column.name;columnSelect.append(option);});
@@ -519,10 +516,7 @@ function openListRecordForm(item=null) {
   const form=$('lists-record-form'); form.innerHTML='';
   list.columns.forEach(column=>{
     const label=document.createElement('label'); label.className='lists-field'; label.textContent=column.name;
-    let input;
-    if(column.type==='choice'){input=document.createElement('select');(column.options||[]).forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;input.append(option);});}
-    else {input=document.createElement('input');input.type=column.type==='date'?'date':'text';}
-    input.name=column.id; input.value=item?.values?.[column.id]||''; if(column.required)input.required=true; label.append(input); form.append(label);
+    const parts=window.BrightdeskListsFields.make(column,item?item.values[column.id]??'':undefined,list); parts[0].name=column.id; label.append(...parts); form.append(label);
   });
   const save=document.createElement('button');save.type='submit';save.className='primary';save.textContent=item?'Save changes':'Add record';form.append(save);
   const cancel=document.createElement('button');cancel.type='button';cancel.className='secondary';cancel.textContent='Cancel';cancel.addEventListener('click',()=>{form.hidden=true;});form.append(cancel);
@@ -530,7 +524,7 @@ function openListRecordForm(item=null) {
 }
 function saveListRecord(event) {
   event.preventDefault();const list=currentList();if(!list)return;
-  try { const values={};list.columns.forEach(column=>{values[column.id]=$('lists-record-form').elements.namedItem(column.id)?.value||'';});
+  try { const values={};list.columns.forEach(column=>{values[column.id]=window.BrightdeskListsFields.read($('lists-record-form').elements.namedItem(column.id));});
     const itemId=$('lists-record-form').dataset.itemId;
     const next=itemId?window.BrightdeskListsService.updateItem(list,itemId,{values}):window.BrightdeskListsService.addItem(list,{values});
     $('lists-record-form').hidden=true;replaceCurrentList(next);
@@ -539,7 +533,7 @@ function saveListRecord(event) {
 function addBrightdeskListColumn(event) {
   event.preventDefault();const list=currentList();if(!list)return;
   try { const name=$('lists-column-name').value;const type=$('lists-column-type').value;const options=$('lists-column-options').value.split(',').map(v=>v.trim()).filter(Boolean);
-    const next=window.BrightdeskListsService.addColumn(list,{name,type,options});$('lists-column-form').reset();replaceCurrentList(next);
+    const next=window.BrightdeskListsService.addColumn(list,{name,type,options,currency:$('lists-column-currency').value,required:$('lists-column-required').checked});$('lists-column-form').reset();replaceCurrentList(next);
   } catch(error) {$('lists-status').textContent=error.message;}
 }
 async function renameCurrentList() { const list=currentList();if(!list)return;const title=window.BrightdeskFrame?.isStarted()?await window.BrightdeskFrame.ask('List name',list.title):prompt('List name',list.title);if(title===null)return;try{replaceCurrentList(window.BrightdeskListsService.renameList(list,title));}catch(error){$('lists-status').textContent=error.message;} }
@@ -1028,10 +1022,10 @@ $('lists-search').addEventListener('input',event=>{
   void runNativeListsSearch(token,list,query);
 });
 $('lists-status-filter').addEventListener('change',event=>{listStatusFilter=event.target.value;renderListsWorkspace();});
-$('lists-sort-button').addEventListener('click',()=>{const list=currentList();if(!list)return;const sorted=window.BrightdeskListsService.sortItems(list.items,$('lists-sort-column').value,$('lists-sort-direction').value);list.items=sorted;saveLists();renderListsWorkspace();});
+$('lists-sort-button').addEventListener('click',()=>{const list=currentList();if(!list)return;window.BrightdeskListsLook.now.sort={column:$('lists-sort-column').value,direction:$('lists-sort-direction').value};renderListsWorkspace();});
 $('lists-rename').addEventListener('click',renameCurrentList);
 $('lists-delete').addEventListener('click',deleteCurrentList);
-$('lists-column-type').addEventListener('change',()=>{$('lists-column-options-wrap').hidden=$('lists-column-type').value!=='choice';});
+$('lists-column-type').addEventListener('change',()=>{const type=$('lists-column-type').value;$('lists-column-options-wrap').hidden=type!=='choice';$('lists-column-currency-wrap').hidden=type!=='currency';});
 $('export-button').addEventListener('click',exportCurrent);$('open-button').addEventListener('click',openFile);$('save-project').addEventListener('click',saveProject);
 function setUpdateMessage(message, loading = false) {
   const msg = $('update-message');
