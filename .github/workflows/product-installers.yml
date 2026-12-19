@@ -72,10 +72,13 @@ jobs:
   build:
     name: Build ${{ matrix.platform }} installer
     if: >-
-      github.event_name == 'workflow_dispatch' &&
-      github.actor == github.repository_owner &&
-      github.ref == 'refs/heads/main' &&
-      inputs.build_installers == true
+      github.event_name == 'pull_request' ||
+      (
+        github.event_name == 'workflow_dispatch' &&
+        github.actor == github.repository_owner &&
+        github.ref == 'refs/heads/main' &&
+        inputs.build_installers == true
+      )
     needs: quality
     timeout-minutes: 90
     strategy:
@@ -110,6 +113,8 @@ jobs:
         run: npm run check:node
       - name: Build Lists installer
         run: npm run dist:desktop:${{ matrix.platform }}
+      - name: Load Rust engine from packaged app resources and exercise local search
+        run: node scripts/verify-packaged-native-engine.js ${{ matrix.platform }}
       - name: Verify Lists installer
         run: npm run verify:desktop:${{ matrix.platform }}
       - name: Upload Lists installer artifact
