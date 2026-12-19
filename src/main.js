@@ -1,5 +1,5 @@
 const electron = require('electron');
-const { app, BrowserWindow, Menu, ipcMain, dialog, shell } = electron;
+const { app, BrowserWindow, Menu, ipcMain, dialog } = electron;
 const { createDesktopFrame } = require('./frame/desktop-frame');
 const { blockSpellCheckDownloads } = require('./spellcheck-network');
 const { keepOfficialLanguageCopy } = require('./language-pack-store');
@@ -19,7 +19,7 @@ const fs = require('node:fs/promises');
 const { openOfficeFile, exportOfficeFile, cleanFileName, ensureExtension } = require('./file-service');
 const { BUILTIN_LANGUAGES, validateLanguagePack, getBuiltinLanguage } = require('./language-service');
 const { DictionaryService } = require('./dictionary-service');
-const { PRODUCT_SLUGS, createDesktopDownload } = require('./desktop-downloads');
+
 let mainWindow;
 let agreementWindow;
 let termsAccepted = false;
@@ -33,7 +33,7 @@ const productNames = {
   database: 'Database', forms: 'Forms', lists: 'Lists', planner: 'Planner',
   todo: 'To Do', loop: 'Workspace'
 };
-const supportedProducts = new Set(Object.keys(PRODUCT_SLUGS));
+const supportedProducts = new Set(Object.keys(productNames));
 const selectedProductId = packageConfig.brightdeskAppId || null;
 if (selectedProductId && !supportedProducts.has(selectedProductId)) {
   throw new Error(`Unsupported Brightdesk product: ${selectedProductId}`);
@@ -143,18 +143,7 @@ ipcMain.handle('terms:decline', event => {
 ipcMain.handle('app:version', event => { if (!senderIsMain(event)) throw new Error('Invalid sender.'); return app.getVersion(); });
 
 ipcMain.handle('downloads:desktop-installer', async (event, productId) => {
-  if (!senderIsMain(event)) throw new Error('Invalid sender.');
-  const download = createDesktopDownload({
-    productId,
-    platform: process.platform,
-    version: packageConfig.version
-  });
-  await shell.openExternal(download.url);
-  return { ok: true, filename: download.filename };
-});
-
-function languagePackDirectory() {
-  return path.join(app.getPath('userData'), 'language-packs');
+  if (!sendege-packs');
 }
 
 async function readBundledLanguagePack(code) {
