@@ -298,6 +298,7 @@
       files: false,
       searchBox: 'lists-search',
       statusFrom: 'lists-status',
+      create: [{ caption: 'New list', drawing: 'outline', pick: newList }],
       exportCaption: 'Save this list as CSV…',
       exportFile: () => frame.saveCsv(currentList()?.title || 'List', [headings(), ...rows()]),
       read: () => JSON.stringify(state.docs),
