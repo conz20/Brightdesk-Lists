@@ -10,6 +10,7 @@ html.bd-lists .lists-views button { display: flex; align-items: center; gap: 6px
 html.bd-lists .lists-views button[aria-pressed="true"] { border-bottom-color: var(--bd-accent2); font-weight: 600; }
 html.bd-lists .lists-toolbar { display: flex; align-items: center; gap: 8px; margin: 10px 0; padding: 0; background: none; border: 0; }
 html.bd-lists .lists-toolbar select { width: auto; max-width: 160px; }
+html.bd-lists .lists-text-look { display: flex; flex: none; align-items: center; gap: 4px; }
 html.bd-lists #lists-record-count { margin-left: auto; color: var(--bd-quiet); font-size: 12.5px; }
 html.bd-lists .lists-table-scroll:not([hidden]) { flex: 1; min-height: 0; margin: 0; background: var(--bd-field); border: 1px solid var(--bd-rule); border-radius: 5px 5px 0 0; overflow: auto; }
 html.bd-lists .lists-table-scroll[hidden] { display: none; }

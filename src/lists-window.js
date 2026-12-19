@@ -442,8 +442,14 @@
       bar(toolbar, 'rename', 'Rename', () => void renameCurrentList());
       bar(toolbar, 'trash', 'Delete list', deleteCurrentList);
       const list = currentList();
+      // Beside the sort choices, where there is room for them.
+      const row = document.querySelector('#lists-detail .lists-toolbar');
+      const textLook = row.querySelector('.lists-text-look') ?? document.createElement('span');
+      textLook.className = 'lists-text-look';
+      textLook.replaceChildren();
+      $('lists-sort-direction').after(textLook);
       const addChoice = (caption, width, choices, value, change) =>
-        frame.choice(toolbar, {
+        frame.choice(textLook, {
           caption,
           width,
           choices,
