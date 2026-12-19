@@ -11,11 +11,11 @@
 
 <p align="center"><strong>Create structured lists to track projects, inventories and records.</strong></p>
 
-<p align="center"><a href="https://raw.githubusercontent.com/conz20/Brightdesk-Lists/main/assets/previews/lists.svg"><img src="assets/previews/lists.svg" width="100%" alt="Brightdesk Lists interface design"></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/conz20/Brightdesk-Lists/main/assets/previews/lists.svg"><img src="assets/previews/lists.svg" width="100%" alt="Brightdesk Lists window with sample content"></a></p>
 
-<p align="center"><sub>Select the interface image to open the full-size design.</sub></p>
+<p align="center"><sub>Select the picture to open it full size.</sub></p>
 
-> **Interface design artwork — not a screenshot.** This image shows the intended Brightdesk interface. It is not a capture from the running desktop build. A genuine product screenshot will be added after the current desktop build has been launched and its primary workflow verified.
+> **Drawn from the real product.** This is a vector drawing of the Brightdesk Lists window as it was on 20 December 2026, running from source on Linux with made-up sample content. It is not a verified screenshot of an installed copy.
 
 ## Development toolchain
 
@@ -23,7 +23,7 @@ The project development and validation runtime is **Node.js 26.14.0 LTS**. The R
 
 ## Desktop implementation
 
-This repository contains the desktop source for Brightdesk Lists. Electron hosts the desktop interface, the product module is maintained in `src/lists-service.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is interface design artwork rather than a captured product screenshot.
+This repository contains the desktop source for Brightdesk Lists. Electron hosts the desktop interface, the product module is maintained in `src/lists-service.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is a vector drawing of the real window.
 
 - [Desktop interface](src/index.html)
 - [Brightdesk Lists feature module](src/lists-service.js)
