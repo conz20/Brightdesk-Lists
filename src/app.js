@@ -462,6 +462,7 @@ let listQuery = '';
 let listStatusFilter = '';
 let nativeListSearchCache = null;
 let nativeListSearchPending = null;
+let nativeListSearchInfoPromise = null;
 let nativeListSearchToken = 0;
 function invalidateNativeListSearch() {
   nativeListSearchToken += 1;
@@ -988,7 +989,8 @@ async function runNativeListsSearch(token, list, query) {
     }
   };
   try {
-    const info = await window.brightdesk.getNativeEngineInfo();
+    if (!nativeListSearchInfoPromise) nativeListSearchInfoPromise = window.brightdesk.getNativeEngineInfo();
+    const info = await nativeListSearchInfoPromise;
     if (token !== nativeListSearchToken || currentList()?.id !== list.id ||
         listQuery !== nativeListSearchPending?.query) return;
     if (info?.native !== true || query.length > 256 ||
@@ -1031,6 +1033,7 @@ async function runNativeListsSearch(token, list, query) {
     nativeListSearchPending = null;
     renderListsWorkspace();
   } catch {
+    nativeListSearchInfoPromise = null;
     fallback();
   }
 }
