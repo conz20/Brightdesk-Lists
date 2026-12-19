@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import { performance } from "node:perf_hooks";
-import { searchTextMatchesPacked } from "./rust-engine.mjs";
+import { engineInfo, searchTextMatchesPacked } from "./rust-engine.mjs";
 import fallbackModule from "../src/rust-engine-fallback.js";
 
 const fallback = fallbackModule.createJavaScriptFallback();
+const nativeInfo = engineInfo();
+if (nativeInfo.native !== true) {
+  throw new Error("The Lists local-search benchmark requires the compiled Rust native engine.");
+}
 const recordCount = 3_000;
 const fields = [];
 for (let index = 0; index < recordCount; index += 1) {
@@ -45,6 +49,7 @@ const javascript = measure(fallback.searchTextMatches);
 const rust = measure(rustPackedSearch);
 console.log(JSON.stringify({
   benchmark: "Brightdesk Lists local record text search",
+  nativeEngine: nativeInfo.engine,
   records: recordCount,
   textFields: fields.length,
   sourceBytes,
