@@ -17,7 +17,7 @@ test('creates a named list with standard tracking columns', () => {
 
 test('rejects blank list names and invalid column types', () => {
   assert.throws(() => lists.createList({ title: '  ' }, fixed), /list name is required/i);
-  assert.throws(() => lists.addColumn(lists.createList({ title: 'Stock' }, fixed), { name: 'Cost', type: 'currency' }), /column type/i);
+  assert.throws(() => lists.addColumn(lists.createList({ title: 'Stock' }, fixed), { name: 'Cost', type: 'made-up' }), /column type/i);
 });
 
 test('adds and renames custom columns without losing existing values', () => {
@@ -58,6 +58,25 @@ test('filters records by text and status and sorts by supported fields', () => {
   assert.deepEqual(lists.sortItems(list.items, 'priority', 'asc').map(item => item.id), ['2', '3', '1']);
 });
 
+test('deletes individual records and custom columns without corrupting other data', () => {
+  let list = lists.createList({ title: 'Contacts' }, fixed);
+  list = lists.addColumn(list, { name: 'Email', type: 'text' }, { id: 'email' });
+  list = lists.addItem(list, { values: { title: 'Alex', email: 'alex@example.com' } }, { id: '1' });
+  list = lists.addItem(list, { values: { title: 'Sam', email: 'sam@example.com' } }, { id: '2' });
+  list = lists.deleteColumn(list, 'email');
+  assert.equal(list.items[0].values.email, undefined);
+  list = lists.deleteItem(list, '1');
+  assert.deepEqual(list.items.map(item => item.id), ['2']);
+});
+
+test('renames a list and rejects duplicate custom column names', () => {
+  let list = lists.createList({ title: 'Old name' }, fixed);
+  list = lists.renameList(list, 'New name');
+  assert.equal(list.title, 'New name');
+  assert.throws(() => lists.addColumn(list, { name: 'Status', type: 'text' }), /already exists/i);
+});
+
+
 test('uses precomputed local-search item ids without changing status filtering', () => {
   let list = lists.createList({ title: 'Contacts' }, fixed);
   list = lists.addColumn(list, { name: 'Email', type: 'text' }, { id: 'email' });
@@ -75,22 +94,4 @@ test('uses precomputed local-search item ids without changing status filtering',
     lists.filterItems(list, { query: 'example.com', status: 'Done' }, ['contact-1']).map(item => item.id),
     []
   );
-});
-
-test('deletes individual records and custom columns without corrupting other data', () => {
-  let list = lists.createList({ title: 'Contacts' }, fixed);
-  list = lists.addColumn(list, { name: 'Email', type: 'text' }, { id: 'email' });
-  list = lists.addItem(list, { values: { title: 'Alex', email: 'alex@example.com' } }, { id: '1' });
-  list = lists.addItem(list, { values: { title: 'Sam', email: 'sam@example.com' } }, { id: '2' });
-  list = lists.deleteColumn(list, 'email');
-  assert.equal(list.items[0].values.email, undefined);
-  list = lists.deleteItem(list, '1');
-  assert.deepEqual(list.items.map(item => item.id), ['2']);
-});
-
-test('renames a list and rejects duplicate custom column names', () => {
-  let list = lists.createList({ title: 'Old name' }, fixed);
-  list = lists.renameList(list, 'New name');
-  assert.equal(list.title, 'New name');
-  assert.throws(() => lists.addColumn(list, { name: 'Status', type: 'text' }), /already exists/i);
 });
