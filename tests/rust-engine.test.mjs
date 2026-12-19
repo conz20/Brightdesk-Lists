@@ -115,3 +115,13 @@ test("local Rust search IPC is main-window-only and size-bounded before native e
   assert.ok(handler.includes("totalBytes > 8 * 1024 * 1024"));
   assert.ok(handler.includes("nativeEngine.searchTextMatches(query, candidates)"));
 });
+
+test("PR installer matrix loads the packaged Lists native addon and exercises local search", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/product-installers.yml", import.meta.url), "utf8");
+  const verifier = readFileSync(new URL("../scripts/verify-packaged-native-engine.js", import.meta.url), "utf8");
+  assert.ok(workflow.includes("github.event_name == 'pull_request'"));
+  assert.ok(workflow.includes("node scripts/verify-packaged-native-engine.js ${{ matrix.platform }}"));
+  assert.ok(verifier.includes("app.asar.unpacked"));
+  assert.ok(verifier.includes("addon.searchTextMatches('contact'"));
+  assert.ok(verifier.includes("local-record-search"));
+});
