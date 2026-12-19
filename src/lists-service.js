@@ -127,13 +127,18 @@
     next.items = next.items.filter(item => item.id !== itemId);
     return touch(next, options);
   }
-  function filterItems(list, options = {}) {
+  function searchFields(list, item) {
+    return list.columns.map(column => String(item.values[column.id] ?? ''));
+  }
+  function filterItems(list, options = {}, matchedItemIds) {
     const query = String(options.query || '').trim().toLocaleLowerCase();
     const status = options.status || '';
+    const matched = Array.isArray(matchedItemIds) ? new Set(matchedItemIds) : null;
     return list.items.filter(item => {
       if (status && item.values.status !== status) return false;
       if (!query) return true;
-      return list.columns.some(column => String(item.values[column.id] ?? '').toLocaleLowerCase().includes(query));
+      if (matched) return matched.has(item.id);
+      return searchFields(list, item).some(text => text.toLocaleLowerCase().includes(query));
     });
   }
   function sortItems(items, columnId, direction = 'asc') {
@@ -151,7 +156,7 @@
     });
   }
 
-  const service = { createList, renameList, addColumn, renameColumn, deleteColumn, addItem, updateItem, deleteItem, filterItems, sortItems, statuses: statuses.slice(), priorities: priorities.slice() };
+  const service = { createList, renameList, addColumn, renameColumn, deleteColumn, addItem, updateItem, deleteItem, searchFields, filterItems, sortItems, statuses: statuses.slice(), priorities: priorities.slice() };
   root.BrightdeskListsService = service;
   if (typeof module !== 'undefined' && module.exports) module.exports = service;
 })(typeof globalThis !== 'undefined' ? globalThis : window);
