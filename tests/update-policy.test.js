@@ -41,3 +41,16 @@ test('update checks remain available and are independent of download consent', (
   assert.match(main, /setTimeout\(\(\) => checkForUpdates/);
   assert.match(main, /setInterval\(\(\) => checkForUpdates/);
 });
+
+test('the explicit update-download action is translated in every bundled language', () => {
+  for (const locale of ['en-AU', 'de-DE', 'es-ES', 'fr-FR']) {
+    const pack = JSON.parse(fs.readFileSync(path.join(root, 'src', 'languages', locale + '.json'), 'utf8'));
+    assert.equal(typeof pack['common.downloadUpdate'], 'string', locale + ' download label is missing');
+    assert.ok(pack['common.downloadUpdate'].trim().length > 0, locale + ' download label is empty');
+  }
+});
+
+test('the available-update message does not promise an automatic download', () => {
+  assert.match(read('main.js'), /Download the update when you are ready/);
+  assert.doesNotMatch(read('main.js'), /Downloading the suite and updated product features automatically/);
+});
