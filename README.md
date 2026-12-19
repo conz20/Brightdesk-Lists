@@ -21,6 +21,8 @@
 
 The project development and validation runtime is **Node.js 26.14.0 LTS**. The Rust native-engine toolchain is **Rust 1.100.1**. The checked-in runtime files, package lock metadata, development container and GitHub Actions quality workflow use these same versions. Routine quality checks run on GitHub-hosted Linux and do not depend on the owner's Mac.
 
+Large local Lists searches can use a bounded Rust text-matching operation through the desktop's sender-checked IPC bridge. The Rust path is used only for large ASCII searches within strict field/byte limits; smaller, non-ASCII, oversized or native-unavailable searches continue through the existing JavaScript filter. Search data stays on the device. The PR validation benchmarks native and JavaScript results for parity and checks that Rust provides a median speed benefit before treating the native path as eligible for use.
+
 ## Desktop implementation
 
 This repository contains the desktop source for Brightdesk Lists. Electron hosts the desktop interface, the product module is maintained in `src/lists-service.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is a vector drawing of the real window.
@@ -129,7 +131,7 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 
 ## Desktop installer workflow
 
-The `product-installers.yml` quality job is the single automatic quality gate for pull requests and pushes to `main`. It runs the Node.js and Rust checks once on GitHub-hosted Ubuntu. The separate `quality.yml` workflow is now owner-triggered from `main` only, so the same full quality suite is not run twice on every push. The installer workflow starts only when the repository owner dispatches it from `main` with `build_installers=true`. The default is `false` and skips every installer job. It runs its required quality checks on GitHub-hosted Ubuntu before any explicitly requested Windows, macOS and Linux build.
+The `product-installers.yml` workflow runs the Node.js and Rust checks on pull requests and pushes to `main`. Pull requests also build temporary Windows, macOS universal and Linux app packages, load the native Rust addon from the actual packaged `app.asar.unpacked` resources, exercise a synthetic local search, and verify the installer artifacts; these are validation builds, not customer releases. The separate `quality.yml` workflow remains owner-triggered from `main` only to avoid duplicating the full quality suite. The approved release build still starts only when the repository owner dispatches from `main` with `build_installers=true`. The default is `false` and skips the release-build jobs.
 
 Installer files are retained as GitHub Actions artifacts for review. They are not automatically published as customer downloads. Publishing is a separate owner-only action, restricted to an explicit approval from the `main` branch after all platform builds and verification checks pass.
 

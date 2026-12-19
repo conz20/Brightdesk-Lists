@@ -26,7 +26,7 @@ test('Lists UI is connected to the validated local data service', () => {
   const look = fs.readFileSync(path.join(root, 'src', 'lists-look.js'), 'utf8');
   assert.match(look, /service\.sortItems\(/);
   assert.match(renderer, /BrightdeskListsLook\.items\(list/);
-  assert.match(renderer, /function saveLists\(\) \{ persist\(\)/);
+  assert.match(renderer, /function saveLists\(\) \{ invalidateNativeListSearch\(\); persist\(\)/);
   assert.match(renderer, /function addBrightdeskListColumn/);
   assert.match(renderer, /function saveListRecord/);
 });
@@ -44,4 +44,15 @@ test('Lists is registered under the approved Brightdesk app name', () => {
   assert.ok(item);
   assert.equal(item.name, 'Brightdesk Lists');
   assert.equal(item.microsoftReference, 'Lists');
+});
+
+test('large Lists searches use bounded native Rust and preserve JavaScript fallback', () => {
+  assert.ok(renderer.includes('window.brightdesk.getNativeEngineInfo()'));
+  assert.ok(renderer.includes('window.brightdesk.searchTextMatches(query.trim(), candidateTexts)'));
+  assert.ok(renderer.includes('nativeListSearchCache'));
+  assert.ok(renderer.includes('nativeListSearchPending'));
+  assert.ok(renderer.includes('searchFields(list, item)'));
+  assert.ok(renderer.includes('list.items.length < 100'));
+  assert.ok(renderer.includes('totalBytes < 64 * 1024'));
+  assert.ok(renderer.includes('Searching locally…'));
 });
