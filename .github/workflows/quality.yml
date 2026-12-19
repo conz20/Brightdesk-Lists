@@ -1,6 +1,15 @@
 name: Brightdesk app quality checks
 
 on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "rust/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/quality.yml"
   workflow_dispatch:
 
 permissions:
@@ -12,7 +21,7 @@ concurrency:
 
 jobs:
   quality:
-    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    if: github.event_name == 'pull_request' || (github.ref == 'refs/heads/main' && github.actor == github.repository_owner)
     name: App tests and Rust engine checks
     runs-on: ubuntu-latest
     timeout-minutes: 30
