@@ -441,6 +441,27 @@
       );
       bar(toolbar, 'rename', 'Rename', () => void renameCurrentList());
       bar(toolbar, 'trash', 'Delete list', deleteCurrentList);
+      const list = currentList();
+      // Beside the sort choices, where there is room for them.
+      const row = document.querySelector('#lists-detail .lists-toolbar');
+      const textLook = row.querySelector('.lists-text-look') ?? document.createElement('span');
+      textLook.className = 'lists-text-look';
+      textLook.replaceChildren();
+      $('lists-sort-direction').after(textLook);
+      const addChoice = (caption, width, choices, value, change) =>
+        frame.choice(textLook, {
+          caption,
+          width,
+          choices,
+          value: String(value ?? ''),
+          pick: chosen => {
+            const now = currentList();
+            if (now) replaceCurrentList({ ...now, ...change(chosen) });
+          }
+        });
+      const text = window.BrightdeskDocumentText;
+      addChoice('Font', 150, text.fontChoices(list?.fontFamily), list?.fontFamily, name => ({ fontFamily: text.normalizeFont(name) }));
+      addChoice('Font size', 62, text.sizeChoices(10), list?.fontSize, size => ({ fontSize: text.normalizeSize(size) }));
       bar(toolbar, 'share', 'Export', () => frame.saveCsv(currentList()?.title || 'List', [headings(), ...sheetRows()]), {
         hint: 'Save this list as a file that spreadsheets can open'
       });
