@@ -65,7 +65,8 @@
         { keys: 'Mod+Shift+N', does: 'New list', press: 'New list' },
         { keys: 'Mod+Shift+C', does: 'Add column', press: 'Add column' },
         { keys: 'F2', does: 'Rename this list', press: 'Rename' },
-        { keys: 'Mod+Shift+X', does: 'Export', press: 'Export' }
+        { keys: 'Mod+Shift+X', does: 'Export', press: 'Export' },
+        { keys: 'Mod+Shift+E', does: 'Email as text', run: () => void BrightdeskFrame.email(false) }
       ]
     }
   ];
