@@ -45,7 +45,7 @@ test('update checks remain available and are independent of download consent', (
 test('the explicit update-download action is translated in every bundled language', () => {
   for (const locale of ['en-AU', 'de-DE', 'es-ES', 'fr-FR']) {
     const pack = JSON.parse(fs.readFileSync(path.join(root, 'src', 'languages', locale + '.json'), 'utf8'));
-    assert.equal(typeof pack['common.downloadUpdate'], 'string', locale + ' download label is missing');
+    assert.equal(typeof pack.translations['common.downloadUpdate'], 'string', locale + ' download label is missing');
     assert.ok(pack['common.downloadUpdate'].trim().length > 0, locale + ' download label is empty');
   }
 });
