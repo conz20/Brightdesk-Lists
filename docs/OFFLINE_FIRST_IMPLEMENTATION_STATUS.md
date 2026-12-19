@@ -1,0 +1,56 @@
+# Brightdesk Lists — Offline-First and Rust Implementation Status
+
+**Repository:** `Brightdesk-Lists`  
+**Scope:** This standalone application only. Brightdesk Suite is separate.  
+**Current overall state:** **Not yet evidenced**.
+
+## Rust native support inventory
+
+A Rust Cargo workspace and N-API 8 `brightdesk-engine` already existed in this repository. The base engine exposed generic source chunking/analysis and embedding-related operations but the local Lists search UI did not use the Rust functions. This branch adds a real local record-search integration; it reuses the existing crate, N-API module, native loader, JavaScript fallback and packaging.
+
+**Implemented on this branch:**
+- Rust `searchTextMatches(query, candidates)` performs bounded ASCII case-insensitive text-field matching and returns matching field indices.
+- Bounds: query up to 256 bytes, up to 10,000 text fields and 8 MiB combined text.
+- The trusted main process checks the sender and validates the input; the context-isolated preload exposes one narrow method.
+- `src/lists-service.js` exposes per-record searchable fields and supports filtering with precomputed matching record IDs while preserving status filtering and the original JavaScript search.
+- The real Lists UI uses native search only for lists with at least 100 records, an ASCII query and at least 64 KiB of searchable text. Fields are passed separately so matches cannot cross column boundaries.
+- Small lists, non-ASCII values, oversized data, unavailable native modules and native errors use the original JavaScript filtering path.
+- Changes to list data invalidate the native-result cache.
+- Added Rust unit tests, JavaScript fallback tests, service/UI integration tests and a parity-checked 3,000-record benchmark.
+- Added PR-triggered Rust checks and Windows/macOS/Linux installer builds.
+
+**Required verification still outstanding:**
+- Run Rust formatting, Clippy, Cargo tests, native-required Node tests and the benchmark on this branch.
+- Confirm the benchmark shows a meaningful benefit; keep the JavaScript path as the fallback regardless.
+- Verify packaged native module loading and real list search in Windows, macOS and Linux installers.
+- Run the offline launch, save/reopen, disconnect/reconnect and network/privacy acceptance checks.
+- Record actual CI, benchmark, exact commit and platform evidence below. This implementation-status file is app-owned; it does not require or reference Brightdesk Suite.
+
+## Offline-first acceptance record
+
+| Requirement | Status | Evidence / commit |
+| --- | --- | --- |
+| Clean offline installation and first launch | Not yet evidenced | Outstanding |
+| Create, edit, save, close and reopen local lists | Not yet evidenced | Outstanding |
+| Product workflow: columns, records, sorting, filtering, views and local search | Not yet evidenced | Outstanding |
+| Local import/export and bulk processing | Not yet evidenced | Outstanding |
+| Interrupted-save and recovery behaviour | Not yet evidenced | Outstanding |
+| Local workflow continues during loss of connectivity | Not yet evidenced | Outstanding |
+| Optional update/language-resource failure affects only that feature | Not yet evidenced | Outstanding |
+| Approved optional functionality returns without app restart | Not yet evidenced | Outstanding |
+| Outbound destinations limited to approved official update/resource hosts | Not yet evidenced | Outstanding |
+| No records, filenames or paths leave the device | Not yet evidenced | Outstanding |
+| Installed fonts/dictionaries/language resources work offline | Not yet evidenced | Outstanding |
+| Local migration and existing-record preservation offline | Not yet evidenced | Outstanding |
+| Rust native module loads and serves a real Lists workflow | Not yet evidenced | Outstanding |
+| JavaScript fallback parity and native-load failure handling | Not yet evidenced | Outstanding |
+| Rust format, Clippy, Cargo tests and Node/N-API integration tests | Not yet evidenced | Outstanding |
+| Windows packaged native runtime verification | Not yet evidenced | Outstanding |
+| macOS packaged native runtime verification | Not yet evidenced | Outstanding |
+| Linux packaged native runtime verification | Not yet evidenced | Outstanding |
+
+## Evidence format
+
+Record repository, full commit SHA, build/version, OS/version/architecture, network isolation method, test procedure, pass/fail, synthetic-data benchmark and CI/report links. Do not include customer records or private paths in logs.
+
+A Rust crate, IPC handler or passing Cargo unit test alone does not prove Lists uses Rust in a real workflow.
