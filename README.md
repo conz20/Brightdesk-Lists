@@ -47,6 +47,19 @@ This product bundles the canonical Brightdesk motion stylesheet locally at `src/
 
 The stylesheet is packaged with the desktop product and does not load from GitHub or another network service at runtime. The `prefers-reduced-motion: reduce` setting disables the shared transitions and spinner animation. Motion does not replace keyboard focus, accessibility semantics or component-specific state handling.
 
+## Fonts and text sizes
+
+The Font and Font size boxes are drop-down lists you can scroll through or type in. Choose a font and size for each list. They are saved with the list and do not change its records.
+
+- The list holds about 2,070 free fonts: Google Fonts, Microsoft's open fonts, and fonts from SIL Global, Noto and other publishers. Fonts already on the computer appear too, including Aptos and other Microsoft fonts. Brightdesk never copies or supplies Microsoft's proprietary fonts. When a file asks for Calibri, Cambria, Arial, Times New Roman, Courier New, Georgia or Aptos and the computer does not have it, a built-in free font is drawn instead and the file keeps the name.
+- Type the name of a language, in English or as its speakers write it, to see the fonts that suit it. More than 120 languages are listed.
+- 160 font families are built in and work offline straight away, with at least one for every language in the list. They include free fonts with the same letter widths as Calibri, Cambria, Arial, Times New Roman, Courier New and Georgia.
+- A cloud with a down arrow marks a font that is online. Choose its name to use it straight away while connected; it takes a moment to load each time. Click the cloud to download it: the cloud goes, and the font then also works offline in every Brightdesk product.
+- **More fonts…** opens a larger view to preview, compare and install fonts.
+- Windows that ask for a name or an answer have their normal size and spacing again. The font window no longer changes them.
+
+The shared code in `src/vendor/brightdesk-fonts` and `src/vendor/brightdesk-type-preview` is copied from those repositories. `src/vendor/fonts-vendored.json` records the exact versions. Change it there, not here.
+
 ## Cross-platform consistency
 
 The Windows, macOS and Linux editions use the same approved Brightdesk interface and supported product scope. Shared layout, typography, spacing, component states and navigation follow the [Brightdesk visual and interaction standard](https://github.com/conz20/Brightdesk-suite/blob/main/docs/BRIGHTDESK_VISUAL_STANDARD.md). This product's original icon and approved accent remain the same on every operating system. Only operating-system integrations such as window controls, native file dialogs, keyboard conventions and package formats may adapt to platform conventions.
@@ -73,6 +86,11 @@ These are configured build targets, not confirmation that a package has passed i
 - Use File for New, Info, Save, Print, Share, Export and Options.
 - Print from File or with Ctrl+P. Choose the printer, copies, pages, one or both sides, collating, direction, paper size, margins, pages per sheet and colour, with a preview of the real paper. Choose Save as PDF instead of a printer to keep a file.
 - **More kinds of column**: Number, Currency (15 currencies), Yes or No, and Person, next to Text, Date and Choice. Rename, hide or delete a column from its heading.
+- **Bring in a CSV or Excel file** (Import, or Ctrl+Shift+O): each line becomes an item, and Lists works out which columns are numbers, money, dates, choices, people or ticks. Change any of them before the list is made. Files up to 50 MB can be read; a list that does not fit on the computer is refused and nothing is changed.
+- **Ready-made lists**: New list offers 12 to start from, such as Stock and supplies, Work progress, Costs and bills, Contacts and Trips. Each has its own columns, views, colours and reminders, and no items. You can also copy the columns of one of your own lists.
+- **Calculated columns**: work out a value from other columns, such as `[Price]*[Count]` or `IF([In stock]<5,"Order more","Enough")`, with more than 30 functions. The answer for your first item shows while you type, and a sum that cannot be done says why.
+- **Long text, Place and Picture columns**: pictures show in the list and on the cards of the Gallery, and stay on this computer.
+- **Reminders** (Ctrl+Shift+R): get a message on this computer some days before a date in the list. They come while Brightdesk Lists is open, and a missed one comes the next time you open it.
 - **Filters and saved views**: show only the items that fit, choose which columns to see, sort and group, then save it all under a name. Saved views stand next to All items, Board, Calendar and Gallery.
 - **Colour rules**: give a box or a whole item a colour when it fits a rule, such as a date that has passed or an amount that is low.
 - **Attachments and comments** on every item. Files stay on this device, up to 25 MB each, and search also looks in comments and file names.

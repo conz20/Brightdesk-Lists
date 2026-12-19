@@ -230,7 +230,6 @@ pub fn search_text_matches(query: String, candidates: Vec<String>) -> Result<Vec
     Ok(matches)
 }
 
-
 #[napi(js_name = "searchTextMatchesPacked")]
 pub fn search_text_matches_packed(query: String, candidates: String) -> Result<Vec<u32>> {
     if query.len() > 256 || !query.is_ascii() {
@@ -291,12 +290,10 @@ mod tests {
         assert!(search_text_matches_packed("contact".to_owned(), "é".to_owned()).is_err());
         assert!(search_text_matches_packed("x".repeat(257), String::new()).is_err());
         assert!(
-            search_text_matches_packed("x".to_owned(), "\0".repeat(MAX_SEARCH_FIELDS))
-                .is_err()
+            search_text_matches_packed("x".to_owned(), "\0".repeat(MAX_SEARCH_FIELDS)).is_err()
         );
         assert!(
-            search_text_matches_packed("x".to_owned(), "x".repeat(MAX_SOURCE_BYTES + 1))
-                .is_err()
+            search_text_matches_packed("x".to_owned(), "x".repeat(MAX_SOURCE_BYTES + 1)).is_err()
         );
     }
 

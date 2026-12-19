@@ -1,10 +1,12 @@
 (function attachBrightdeskLists(root) {
   'use strict';
 
+  const calc = typeof module !== 'undefined' && module.exports ? require('./lists-calc.js') : root.BrightdeskListsCalc;
   const statuses = ['Not started', 'In progress', 'Done'];
   const priorities = ['Low', 'Normal', 'High'];
-  const types = new Set(['text', 'date', 'choice', 'number', 'currency', 'yesno', 'person']);
+  const types = new Set(['text', 'memo', 'date', 'choice', 'number', 'currency', 'yesno', 'person', 'location', 'picture', 'calculated']);
   const currencies = ['AUD', 'USD', 'EUR', 'GBP', 'NZD', 'CAD', 'JPY', 'CNY', 'INR', 'CHF', 'SEK', 'ZAR', 'BRL', 'MXN', 'SGD'];
+  const results = ['number', 'currency', 'date', 'yesno', 'text'];
   const tones = ['red', 'amber', 'green', 'teal', 'blue', 'violet', 'pink', 'grey'];
 
   function stamp(value) {
@@ -60,8 +62,51 @@
     };
   }
   function touch(list, options = {}) {
+    workOut(list, options.today);
     list.updatedAt = stamp(options.now);
     return list;
+  }
+  // Fills in the calculated columns of every item. It gives back whether anything changed.
+  function workOut(list, today = todayHere()) {
+    if (!list.columns.some(column => column.type === 'calculated')) return false;
+    const steps = calc.inOrder(list.columns);
+    let isChanged = false;
+    for (const item of list.items) {
+      const problems = {};
+      for (const { column, run } of steps) {
+        let value = '';
+        try {
+          value = run(item.values, today);
+        } catch (error) {
+          problems[column.id] = error.message;
+        }
+        isChanged ||= item.values[column.id] !== value;
+        item.values[column.id] = value;
+      }
+      if (Object.keys(problems).length) item.problems = problems;
+      else delete item.problems;
+    }
+    return isChanged;
+  }
+  function setFormula(list, column, input) {
+    const others = list.columns.filter(other => other.id !== column.id);
+    const formula = String(input.formula ?? '').trim();
+    calc.check(formula, [...others, column]);
+    column.formula = formula;
+    column.result = results.includes(input.result) ? input.result : calc.guess(formula, others.length === list.columns.length ? others : list.columns);
+    delete column.currency;
+    if (column.result === 'currency') {
+      const names = calc.namesIn(formula);
+      const money = others.find(other => other.currency && names.includes(other.name.toLocaleLowerCase()));
+      column.currency = currencies.includes(input.currency) ? input.currency : money?.currency || currencies[0];
+    }
+  }
+  function changeFormula(list, columnId, input, options = {}) {
+    const next = cloneList(list);
+    const column = next.columns.find(item => item.id === columnId && item.type === 'calculated');
+    if (!column) throw new Error('Column not found.');
+    setFormula(next, column, input);
+    return touch(next, options);
   }
   function renameList(list, title, options = {}) {
     const next = cloneList(list);
@@ -74,7 +119,8 @@
     if (next.columns.some(column => column.name.toLocaleLowerCase() === name.toLocaleLowerCase())) throw new Error('A column with that name already exists.');
     const type = input.type || 'text';
     if (!types.has(type)) throw new Error('Choose a supported column type.');
-    const column = { id: options.id || makeId('column'), name, type, required: input.required === true, builtIn: false };
+    const column = { id: options.id || makeId('column'), name, type, required: input.required === true && type !== 'calculated', builtIn: false };
+    if (type === 'calculated') setFormula(next, column, input);
     if (type === 'choice') {
       const choices = Array.isArray(input.options) ? input.options.map(value => String(value).trim()).filter(Boolean) : [];
       if (!choices.length || choices.length > 30) throw new Error('A choice column needs between 1 and 30 options.');
@@ -91,6 +137,7 @@
     const nextName = requiredName(name, 'column name');
     if (next.columns.some(item => item.id !== columnId && item.name.toLocaleLowerCase() === nextName.toLocaleLowerCase()))
       throw new Error('A column with that name already exists.');
+    for (const other of next.columns) if (other.type === 'calculated') other.formula = calc.rename(other.formula, column.name, nextName);
     column.name = nextName;
     return touch(next, options);
   }
@@ -99,12 +146,15 @@
     const column = next.columns.find(item => item.id === columnId);
     if (!column) throw new Error('Column not found.');
     if (column.builtIn) throw new Error('Built-in columns cannot be deleted.');
+    const user = next.columns.find(other => other.type === 'calculated' && calc.namesIn(other.formula).includes(column.name.toLocaleLowerCase()));
+    if (user) throw new Error(`${user.name} uses this column. Change or delete ${user.name} first.`);
     next.columns = next.columns.filter(item => item.id !== columnId);
     next.items.forEach(item => {
       delete item.values[columnId];
     });
     const without = tests => (tests || []).filter(rule => rule.column !== columnId);
     if (next.rules) next.rules = without(next.rules);
+    if (next.reminders) next.reminders = without(next.reminders);
     if (next.views)
       next.views = next.views.map(view => ({
         ...view,
@@ -119,11 +169,12 @@
     const supplied = input.values && typeof input.values === 'object' ? input.values : {};
     const values = { ...previous };
     for (const column of list.columns) {
-      if (!Object.prototype.hasOwnProperty.call(supplied, column.id)) continue;
+      if (column.type === 'calculated' || !Object.prototype.hasOwnProperty.call(supplied, column.id)) continue;
       let value = supplied[column.id];
       if (column.type === 'date') value = dueDate(value);
       else if (isNumber(column)) value = numberOf(column, value);
       else if (column.type === 'yesno') value = value === true || value === 'true';
+      else if (column.type === 'picture') value = pictureOf(column, value);
       else value = String(value ?? '').trim();
       if (column.id === 'title' && !value) throw new Error('A record title is required.');
       if (column.id === 'status' && value && !statuses.includes(value)) throw new Error('Choose a supported status.');
@@ -144,6 +195,13 @@
     next.items.push({ id: options.id || makeId('record'), values: normalizeValues(next, input), createdAt: now, updatedAt: now });
     return touch(next, { now });
   }
+  // Many items at once. The list is copied only one time.
+  function addItems(list, inputs, options = {}) {
+    const next = cloneList(list);
+    const now = stamp(options.now);
+    for (const input of inputs) next.items.push({ id: makeId('record'), values: normalizeValues(next, input), createdAt: now, updatedAt: now });
+    return touch(next, { ...options, now });
+  }
   function updateItem(list, itemId, patch = {}, options = {}) {
     const next = cloneList(list);
     const item = next.items.find(record => record.id === itemId);
@@ -159,7 +217,7 @@
   }
   function searchFields(list, item) {
     return [
-      ...list.columns.filter(column => column.type !== 'yesno').map(column => show(column, item.values[column.id])),
+      ...list.columns.filter(column => kindOf(column) !== 'yesno').map(column => show(column, item.values[column.id])),
       ...(item.comments || []).map(comment => comment.text),
       ...(item.files || []).map(file => file.name)
     ];
@@ -181,7 +239,7 @@
     const sign = direction === 'desc' ? -1 : 1;
     const priorityOrder = { low: 0, normal: 1, high: 2 };
     return items.slice().sort((a, b) => {
-      const [left, right] = [a.values[columnId], b.values[columnId]];
+      const [left, right] = [a, b].map(item => item.values[columnId]?.name ?? item.values[columnId]);
       // Empty boxes stay at the end whichever way the rest goes.
       if (isBlank(left) || isBlank(right)) return isBlank(left) - isBlank(right);
       if (typeof left !== 'string' && typeof right !== 'string') return (left - right) * sign;
@@ -197,7 +255,14 @@
   }
 
   /* ---------- reading values ---------- */
-  const isNumber = column => column.type === 'number' || column.type === 'currency';
+  const kindOf = column => (column.type === 'calculated' ? column.result : column.type);
+  const isNumber = column => ['number', 'currency'].includes(kindOf(column));
+  function pictureOf(column, value) {
+    if (isBlank(value)) return '';
+    const { id, name, size, type } = value;
+    if (typeof id !== 'string' || !String(type).startsWith('image/')) throw new Error(`Choose a picture for ${column.name}.`);
+    return { id, name: String(name), size: Number(size) || 0, type };
+  }
   const isBlank = value => value === undefined || value === null || value === '';
   function numberOf(column, value) {
     if (isBlank(value)) return '';
@@ -207,10 +272,12 @@
   }
   // What a person reads in a box. Dates are left to the window, which knows how this computer writes them.
   function show(column, value) {
-    if (column.type === 'yesno') return value === true ? 'Yes' : 'No';
+    const kind = kindOf(column);
+    if (kind === 'yesno') return value === true ? 'Yes' : 'No';
     if (isBlank(value)) return '';
-    if (column.type === 'currency') return Number(value).toLocaleString(undefined, { style: 'currency', currency: column.currency || currencies[0] });
-    return column.type === 'number' ? Number(value).toLocaleString(undefined, { maximumFractionDigits: 6 }) : String(value);
+    if (kind === 'picture') return value.name;
+    if (kind === 'currency') return Number(value).toLocaleString(undefined, { style: 'currency', currency: column.currency || currencies[0] });
+    return kind === 'number' ? Number(value).toLocaleString(undefined, { maximumFractionDigits: 6 }) : String(value);
   }
 
   /* ---------- tests, for filters and colour rules ---------- */
@@ -220,9 +287,10 @@
     choice: { is: 'is', isNot: 'is not', ...EMPTY },
     number: { is: 'is', more: 'is more than', less: 'is less than', least: 'is at least', most: 'is at most', ...EMPTY },
     date: { is: 'is', before: 'is before', after: 'is after', today: 'is today', late: 'has passed', week: 'is in the next 7 days', ...EMPTY },
-    yesno: { yes: 'is Yes', no: 'is No' }
+    yesno: { yes: 'is Yes', no: 'is No' },
+    picture: EMPTY
   };
-  const testsFor = column => TESTS[isNumber(column) ? 'number' : column.type] || TESTS.words;
+  const testsFor = column => TESTS[isNumber(column) ? 'number' : kindOf(column)] || TESTS.words;
   const needsValue = is => !['empty', 'filled', 'today', 'late', 'week', 'yes', 'no'].includes(is);
   const todayHere = () => new Date().toLocaleDateString('en-CA');
   function passes(column, value, rule, today) {
@@ -322,6 +390,40 @@
     return found;
   }
 
+  /* ---------- reminders ---------- */
+  function setReminders(list, reminders, options = {}) {
+    const next = cloneList(list);
+    next.reminders = reminders.map(({ column: id, before, time }) => {
+      const column = next.columns.find(item => item.id === id);
+      if (!column || kindOf(column) !== 'date') throw new Error('A reminder needs a date column.');
+      const days = Number(before);
+      if (!Number.isInteger(days) || days < 0 || days > 365) throw new Error('Choose between 0 and 365 days before.');
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) throw new Error('Choose a time for the reminder.');
+      return { column: id, before: days, time };
+    });
+    return touch(next, options);
+  }
+
+  /* ---------- whole lists ---------- */
+  // Makes a list with columns of its own. The first one names the items.
+  function buildList(input, options = {}) {
+    const [title, ...others] = input.columns;
+    let list = createList(input, options);
+    list.columns = [{ id: 'title', name: requiredName(title.name, 'column name'), type: 'text', required: true, builtIn: true }];
+    for (const column of others) list = addColumn(list, column, { ...options, id: column.id });
+    for (const view of input.views || []) list = keepView(list, view, { ...options, id: makeId('view') });
+    if (input.rules) list = setRules(list, input.rules, options);
+    if (input.reminders) list = setReminders(list, input.reminders, options);
+    return list;
+  }
+  // The same columns, views, colours and reminders, without the items.
+  function copyList(list, title, options = {}) {
+    const now = stamp(options.now);
+    const copy = { ...structuredClone({ ...list, items: [] }), id: makeId('list'), createdAt: now, updatedAt: now };
+    copy.title = requiredName(title, 'list name');
+    return copy;
+  }
+
   /* ---------- comments and files ---------- */
   function changeItem(list, itemId, options, action) {
     const next = cloneList(list);
@@ -352,13 +454,24 @@
     changeItem(list, itemId, options, item => {
       item.files = (item.files || []).filter(file => file.id !== id);
     });
-  const filesIn = all => all.flatMap(list => list.items.flatMap(item => (item.files || []).map(file => file.id)));
+  const filesIn = all =>
+    all.flatMap(list => {
+      const pictures = list.columns.filter(column => column.type === 'picture');
+      return list.items.flatMap(item => [...(item.files || []), ...pictures.map(column => item.values[column.id]).filter(Boolean)].map(file => file.id));
+    });
 
   const service = {
     currencies,
     tones,
+    kindOf,
     isNumber,
     show,
+    workOut,
+    changeFormula,
+    addItems,
+    setReminders,
+    buildList,
+    copyList,
     testsFor,
     needsValue,
     fitting,
