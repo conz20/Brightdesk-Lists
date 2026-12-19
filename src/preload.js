@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('brightdesk', {
   normalizeEmbedding: (values) => ipcRenderer.invoke('native:normalize-embedding', values),
   cosineSimilarity: (left, right) => ipcRenderer.invoke('native:cosine-similarity', left, right),
   rankEmbeddings: (query, candidates, limit) => ipcRenderer.invoke('native:rank-embeddings', query, candidates, limit),
+  searchTextMatches: (query, candidates) => ipcRenderer.invoke('native:search-text-matches', query, candidates),
   downloadDesktopInstaller: (productId) => ipcRenderer.invoke('downloads:desktop-installer', productId),
   setUnsavedChanges: unsaved => ipcRenderer.invoke('window:unsaved', unsaved === true),
   setTitleBarDark: dark => ipcRenderer.invoke('window:title-bar-dark', dark === true),
