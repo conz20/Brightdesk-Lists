@@ -63,15 +63,16 @@ html.bd-lists .lists-chip { display: block; width: 100%; min-height: 0; margin: 
     return days;
   }
 
-  function groupItems(items, column) {
-    const found = new Set(items.map(item => item.values[column.id] || ''));
+  function groupItems(items, column, show = (_, value) => value || '') {
+    const read = item => (column.type === 'date' ? item.values[column.id] || '' : show(column, item.values[column.id]));
+    const found = new Set(items.map(read));
     const known = column.options || [];
-    const others = [...found].filter(value => value && !known.includes(value)).sort((a, b) => a.localeCompare(b));
+    const others = [...found].filter(value => value && !known.includes(value)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
     return [...known, ...others, '']
       .filter(value => found.has(value))
       .map(value => ({
         name: value || EMPTY,
-        items: items.filter(item => (item.values[column.id] || '') === value)
+        items: items.filter(item => read(item) === value)
       }));
   }
 
@@ -88,7 +89,7 @@ html.bd-lists .lists-chip { display: block; width: 100%; min-height: 0; margin: 
   const TILES = ['#0b6a5d', '#2f6fdb', '#7b4bb7', '#a34a12', '#a8325f', '#4d6b1d'];
   const titleOf = (list, item) => item.values[list.columns[0].id] || 'Untitled';
 
-  function drawGallery({ list, items, make, readDate, pill, openItem }) {
+  function drawGallery({ list, items, make, shown, toneOf, openItem }) {
     if (!items.length) return make('div', { className: 'lists-gallery' }, [make('p', { text: 'No items to show.' })]);
     return make(
       'div',
@@ -100,25 +101,18 @@ html.bd-lists .lists-chip { display: block; width: 100%; min-height: 0; margin: 
         cover.style.setProperty('--tile', TILES[[...title].reduce((sum, letter) => sum + letter.codePointAt(0), 0) % TILES.length]);
         const facts = list.columns
           .slice(1)
-          .filter(column => item.values[column.id])
-          .map(column => {
-            const value = item.values[column.id];
-            const shown =
-              column.type === 'choice'
-                ? pill(value, column.options)
-                : make('span', {
-                    text: column.type === 'date' ? readDate(value) : value
-                  });
-            return make('small', {}, [column.name, shown]);
-          });
+          .map(column => [column, shown(column, item.values[column.id])])
+          .filter(([, value]) => value)
+          .map(([column, value]) => make('small', {}, [column.name, typeof value === 'string' ? make('span', { text: value }) : value]));
         const tile = make('button', { type: 'button', className: 'lists-tile' }, [cover, make('div', {}, [make('b', { text: title }), ...facts])]);
+        tile.dataset.tone = toneOf(item);
         tile.addEventListener('click', () => openItem(item));
         return tile;
       })
     );
   }
 
-  function drawCalendar({ list, items, month, today, make, openItem, newItem, moveItem, showMonth }) {
+  function drawCalendar({ list, items, month, today, make, toneOf, openItem, newItem, moveItem, showMonth }) {
     const TYPE = 'application/x-brightdesk-item';
     const column = list.columns.find(item => item.type === 'date');
     if (!column)
@@ -140,6 +134,7 @@ html.bd-lists .lists-chip { display: block; width: 100%; min-height: 0; margin: 
             title: titleOf(list, item),
             draggable: true
           });
+          chip.dataset.tone = toneOf(item);
           chip.addEventListener('click', () => openItem(item));
           chip.addEventListener('dragstart', event => event.dataTransfer.setData(TYPE, item.id));
           return chip;

@@ -17,7 +17,7 @@ test('creates a named list with standard tracking columns', () => {
 
 test('rejects blank list names and invalid column types', () => {
   assert.throws(() => lists.createList({ title: '  ' }, fixed), /list name is required/i);
-  assert.throws(() => lists.addColumn(lists.createList({ title: 'Stock' }, fixed), { name: 'Cost', type: 'currency' }), /column type/i);
+  assert.throws(() => lists.addColumn(lists.createList({ title: 'Stock' }, fixed), { name: 'Cost', type: 'made-up' }), /column type/i);
 });
 
 test('adds and renames custom columns without losing existing values', () => {

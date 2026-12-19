@@ -20,9 +20,12 @@ test('Lists has its own workspace rather than the generic rich-text editor', () 
 });
 
 test('Lists UI is connected to the validated local data service', () => {
-  for (const method of ['createList','renameList','addColumn','addItem','updateItem','deleteItem','filterItems','sortItems']) {
+  for (const method of ['createList','renameList','addColumn','addItem','updateItem','deleteItem','filterItems']) {
     assert.ok(renderer.includes('BrightdeskListsService.' + method), method + ' is wired');
   }
+  const look = fs.readFileSync(path.join(root, 'src', 'lists-look.js'), 'utf8');
+  assert.match(look, /service\.sortItems\(/);
+  assert.match(renderer, /BrightdeskListsLook\.items\(list/);
   assert.match(renderer, /function saveLists\(\) \{ persist\(\)/);
   assert.match(renderer, /function addBrightdeskListColumn/);
   assert.match(renderer, /function saveListRecord/);
