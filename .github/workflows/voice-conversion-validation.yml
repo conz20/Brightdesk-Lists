@@ -45,8 +45,12 @@ jobs:
       - run: npm run lock:verify
       - run: npm run verify:licenses
       - run: npm test
-      - name: Build Lists with the local RVC CPU runtime
-        run: npm run dist:desktop:linux
+      - name: Build the Lists native Node-API engine
+        run: npm run native:build
+      - name: Verify installed third-party licences
+        run: npm run verify:licenses
+      - name: Build the Lists Linux installer with the local Voice runtime
+        run: node scripts/build-app.js lists linux
       - run: npm run verify:voice-native
       - name: Verify native resources inside the unpacked application
         run: node scripts/verify-native-voice-runtime.js release/apps/lists/linux-unpacked/resources/native-host
