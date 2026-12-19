@@ -229,6 +229,37 @@ pub fn search_text_matches(query: String, candidates: Vec<String>) -> Result<Vec
     Ok(matches)
 }
 
+
+#[napi(js_name = "searchTextMatchesPacked")]
+pub fn search_text_matches_packed(query: String, candidates: String) -> Result<Vec<u32>> {
+    if query.len() > 256 || !query.is_ascii() {
+        return Err(invalid(
+            "The packed local-search query must be ASCII and no longer than 256 bytes.",
+        ));
+    }
+    if candidates.len() > MAX_SOURCE_BYTES || !candidates.is_ascii() {
+        return Err(invalid(
+            "The packed local-search text must be ASCII and no larger than 8 MiB.",
+        ));
+    }
+    let needle = query.trim().to_ascii_lowercase();
+    if needle.is_empty() {
+        return Ok(Vec::new());
+    }
+    let mut matches = Vec::new();
+    for (index, candidate) in candidates.split('\0').enumerate() {
+        if index >= MAX_SEARCH_FIELDS {
+            return Err(invalid(
+                "The packed local-search request contains too many text fields.",
+            ));
+        }
+        if candidate.to_ascii_lowercase().contains(&needle) {
+            matches.push(index as u32);
+        }
+    }
+    Ok(matches)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -245,6 +276,27 @@ mod tests {
         )
         .unwrap();
         assert_eq!(matches, vec![0, 2]);
+    }
+
+    #[test]
+    fn packed_local_record_search_returns_stable_field_indexes() {
+        let matches = search_text_matches_packed(
+            "CONTACT".to_owned(),
+            "Taylor is a contact\0meeting notes\0CONTACTS".to_owned(),
+        )
+        .unwrap();
+        assert_eq!(matches, vec![0, 2]);
+        assert!(search_text_matches_packed("é".to_owned(), "contact".to_owned()).is_err());
+        assert!(search_text_matches_packed("contact".to_owned(), "é".to_owned()).is_err());
+        assert!(search_text_matches_packed("x".repeat(257), String::new()).is_err());
+        assert!(
+            search_text_matches_packed("x".to_owned(), "\0".repeat(MAX_SEARCH_FIELDS))
+                .is_err()
+        );
+        assert!(
+            search_text_matches_packed("x".to_owned(), "x".repeat(MAX_SOURCE_BYTES + 1))
+                .is_err()
+        );
     }
 
     #[test]
