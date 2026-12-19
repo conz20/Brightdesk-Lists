@@ -46,7 +46,7 @@ test('the explicit update-download action is translated in every bundled languag
   for (const locale of ['en-AU', 'de-DE', 'es-ES', 'fr-FR']) {
     const pack = JSON.parse(fs.readFileSync(path.join(root, 'src', 'languages', locale + '.json'), 'utf8'));
     assert.equal(typeof pack.translations['common.downloadUpdate'], 'string', locale + ' download label is missing');
-    assert.ok(pack['common.downloadUpdate'].trim().length > 0, locale + ' download label is empty');
+    assert.ok(pack.translations['common.downloadUpdate'].trim().length > 0, locale + ' download label is empty');
   }
 });
 
