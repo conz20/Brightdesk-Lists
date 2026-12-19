@@ -103,3 +103,15 @@ test("product quality workflow builds Rust before requiring the native engine in
   assert.ok(rustWorkflowSource.includes('BRIGHTDESK_REQUIRE_NATIVE_ENGINE: "1"'));
   assert.ok(rustWorkflowSource.includes("run: npm test"));
 });
+
+test("local Rust search IPC is main-window-only and size-bounded before native execution", () => {
+  const start = mainProcessSource.indexOf("ipcMain.handle('native:search-text-matches'");
+  const end = mainProcessSource.indexOf("\n});", start);
+  assert.ok(start >= 0 && end > start);
+  const handler = mainProcessSource.slice(start, end);
+  assert.ok(handler.includes("senderIsMain(event)"));
+  assert.ok(handler.includes("Buffer.byteLength(query, 'utf8') > 256"));
+  assert.ok(handler.includes("candidates.length > 10_000"));
+  assert.ok(handler.includes("totalBytes > 8 * 1024 * 1024"));
+  assert.ok(handler.includes("nativeEngine.searchTextMatches(query, candidates)"));
+});
