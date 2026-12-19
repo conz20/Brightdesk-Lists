@@ -44,7 +44,7 @@ test('Large offline Lists searches use Rust when available and preserve JavaScri
   assert.ok(renderer.includes('searchFields(list,item)'));
   assert.ok(renderer.includes('window.BrightdeskListsService.filterItems('));
   assert.ok(renderer.includes('list.items.length<100'));
-  assert.ok(renderer.includes('totalBytes<64*1024'));
+  assert.ok(preload.includes('native:search-text-matches-packed'));
   assert.ok(renderer.includes('Array.from(value).some(character=>character.charCodeAt(0)>127)'));
   assert.ok(renderer.includes('Searching locally…'));
 });
