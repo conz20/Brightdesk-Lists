@@ -379,6 +379,7 @@
     addItem,
     updateItem,
     deleteItem,
+    searchFields,
     filterItems,
     sortItems,
     statuses: statuses.slice(),
