@@ -528,7 +528,7 @@ function saveListRecord(event) {
 function addBrightdeskListColumn(event) {
   event.preventDefault();const list=currentList();if(!list)return;
   try { const name=$('lists-column-name').value;const type=$('lists-column-type').value;const options=$('lists-column-options').value.split(',').map(v=>v.trim()).filter(Boolean);
-    const next=window.BrightdeskListsService.addColumn(list,{name,type,options,currency:$('lists-column-currency').value,required:$('lists-column-required').checked});$('lists-column-form').reset();replaceCurrentList(next);
+    const next=window.BrightdeskListsService.addColumn(list,{name,type,options,...window.BrightdeskProductWindow?.readCalculation?.(),currency:$('lists-column-currency').value,required:$('lists-column-required').checked});$('lists-column-form').reset();replaceCurrentList(next);
   } catch(error) {$('lists-status').textContent=error.message;}
 }
 async function renameCurrentList() { const list=currentList();if(!list)return;const title=window.BrightdeskFrame?.isStarted()?await window.BrightdeskFrame.ask('List name',list.title):prompt('List name',list.title);if(title===null)return;try{replaceCurrentList(window.BrightdeskListsService.renameList(list,title));}catch(error){$('lists-status').textContent=error.message;} }
@@ -973,7 +973,7 @@ $('lists-status-filter').addEventListener('change',event=>{listStatusFilter=even
 $('lists-sort-button').addEventListener('click',()=>{const list=currentList();if(!list)return;window.BrightdeskListsLook.now.sort={column:$('lists-sort-column').value,direction:$('lists-sort-direction').value};renderListsWorkspace();});
 $('lists-rename').addEventListener('click',renameCurrentList);
 $('lists-delete').addEventListener('click',deleteCurrentList);
-$('lists-column-type').addEventListener('change',()=>{const type=$('lists-column-type').value;$('lists-column-options-wrap').hidden=type!=='choice';$('lists-column-currency-wrap').hidden=type!=='currency';});
+$('lists-column-type').addEventListener('change',()=>{const type=$('lists-column-type').value;$('lists-column-options-wrap').hidden=type!=='choice';$('lists-column-currency-wrap').hidden=type!=='currency';$('lists-column-formula-wrap').hidden=type!=='calculated';$('lists-column-required').parentElement.hidden=type==='calculated';});
 $('export-button').addEventListener('click',exportCurrent);$('open-button').addEventListener('click',openFile);$('save-project').addEventListener('click',saveProject);
 function setUpdateMessage(message, loading = false) {
   const msg = $('update-message');

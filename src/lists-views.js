@@ -64,7 +64,7 @@ html.bd-lists .lists-chip { display: block; width: 100%; min-height: 0; margin: 
   }
 
   function groupItems(items, column, show = (_, value) => value || '') {
-    const read = item => (column.type === 'date' ? item.values[column.id] || '' : show(column, item.values[column.id]));
+    const read = item => ((column.result ?? column.type) === 'date' ? item.values[column.id] || '' : show(column, item.values[column.id]));
     const found = new Set(items.map(read));
     const known = column.options || [];
     const others = [...found].filter(value => value && !known.includes(value)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
@@ -89,18 +89,21 @@ html.bd-lists .lists-chip { display: block; width: 100%; min-height: 0; margin: 
   const TILES = ['#0b6a5d', '#2f6fdb', '#7b4bb7', '#a34a12', '#a8325f', '#4d6b1d'];
   const titleOf = (list, item) => item.values[list.columns[0].id] || 'Untitled';
 
-  function drawGallery({ list, items, make, shown, toneOf, openItem }) {
+  function drawGallery({ list, items, make, shown, toneOf, openItem, drawPicture }) {
+    const pictures = list.columns.filter(column => column.type === 'picture');
     if (!items.length) return make('div', { className: 'lists-gallery' }, [make('p', { text: 'No items to show.' })]);
     return make(
       'div',
       { className: 'lists-gallery' },
       items.map(item => {
         const title = titleOf(list, item);
-        const cover = make('i', { text: [...title][0].toUpperCase() });
-        cover.setAttribute('aria-hidden', 'true');
+        const picture = pictures.map(column => item.values[column.id]).find(Boolean);
+        const cover = picture ? drawPicture(picture, 264, 148) : make('i', { text: [...title][0].toUpperCase() });
+        if (!picture) cover.setAttribute('aria-hidden', 'true');
         cover.style.setProperty('--tile', TILES[[...title].reduce((sum, letter) => sum + letter.codePointAt(0), 0) % TILES.length]);
         const facts = list.columns
           .slice(1)
+          .filter(column => column.type !== 'picture')
           .map(column => [column, shown(column, item.values[column.id])])
           .filter(([, value]) => value)
           .map(([column, value]) => make('small', {}, [column.name, typeof value === 'string' ? make('span', { text: value }) : value]));

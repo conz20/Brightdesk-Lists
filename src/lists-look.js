@@ -183,7 +183,7 @@ window.BrightdeskListsLook = (() => {
         const plainColumn = {
           ...column,
           required: false,
-          type: column.type === 'person' ? 'text' : column.type
+          type: ['person', 'location', 'memo'].includes(service.kindOf(column)) ? 'text' : service.kindOf(column)
         };
         const [box] = window.BrightdeskListsFields.make(plainColumn, test.value ?? '', list);
         box.setAttribute('aria-label', `Value of test ${at}`);
