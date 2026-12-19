@@ -81,6 +81,14 @@ ipcMain.handle('native:rank-embeddings', (event, query, candidates, limit) => {
   return nativeEngine.rankEmbeddings(query, candidates, limit);
 });
 
+ipcMain.handle('native:search-text-matches', (event, query, candidates) => {
+  if (!senderIsMain(event)) throw new Error('Unauthorized native engine request.');
+  if (typeof query !== 'string' || !Array.isArray(candidates)) {
+    throw new TypeError('Invalid local-search request.');
+  }
+  return nativeEngine.searchTextMatches(query, candidates);
+});
+
 
 function termsFilePath() { return path.join(app.getAppPath(), 'TERMS_AND_CONDITIONS.txt'); }
 async function readTerms() { return fs.readFile(termsFilePath(), 'utf8'); }

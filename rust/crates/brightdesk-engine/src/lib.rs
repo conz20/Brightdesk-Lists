@@ -5,6 +5,7 @@ const MAX_SOURCE_BYTES: usize = 8 * 1024 * 1024;
 const MAX_EMBEDDING_DIMENSIONS: usize = 16_384;
 const MAX_VECTOR_CANDIDATES: usize = 10_000;
 const MAX_TOTAL_VECTOR_VALUES: usize = 1_000_000;
+const MAX_SEARCH_FIELDS: usize = 10_000;
 
 fn invalid(message: &str) -> Error {
     Error::from_reason(message.to_owned())
@@ -61,6 +62,7 @@ pub fn engine_info() -> EngineInfo {
             "cosine-similarity".to_owned(),
             "vector-ranking".to_owned(),
             "provider-neutral".to_owned(),
+            "local-record-search".to_owned(),
         ],
     }
 }
@@ -183,9 +185,78 @@ pub fn analyze_source(source: String) -> Result<SourceStats> {
     })
 }
 
+
+#[napi(js_name = "searchTextMatches")]
+pub fn search_text_matches(query: String, candidates: Vec<String>) -> Result<Vec<u32>> {
+    if query.len() > 256 || !query.is_ascii() {
+        return Err(invalid(
+            "The native local-search query must be ASCII and no longer than 256 bytes.",
+        ));
+    }
+    if candidates.len() > MAX_SEARCH_FIELDS {
+        return Err(invalid(
+            "The local-search request contains too many text fields.",
+        ));
+    }
+
+    let needle = query.trim().as_bytes();
+    if needle.is_empty() {
+        return Ok(Vec::new());
+    }
+
+    let mut total_bytes = 0usize;
+    let mut matches = Vec::new();
+    for (index, candidate) in candidates.iter().enumerate() {
+        total_bytes = total_bytes.saturating_add(candidate.len());
+        if total_bytes > MAX_SOURCE_BYTES {
+            return Err(invalid(
+                "The local-search request exceeds the 8 MiB processing limit.",
+            ));
+        }
+        if !candidate.is_ascii() {
+            return Err(invalid(
+                "The native local-search request only accepts ASCII text.",
+            ));
+        }
+        if candidate
+            .as_bytes()
+            .windows(needle.len())
+            .any(|window| window.eq_ignore_ascii_case(needle))
+        {
+            matches.push(index as u32);
+        }
+    }
+
+    Ok(matches)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn local_record_search_returns_stable_field_indices_case_insensitively() {
+        let matches = search_text_matches(
+            "contact".to_owned(),
+            vec![
+                "Taylor is a contact".to_owned(),
+                "meeting notes".to_owned(),
+                "CONTACTS".to_owned(),
+            ],
+        )
+        .unwrap();
+        assert_eq!(matches, vec![0, 2]);
+    }
+
+    #[test]
+    fn local_record_search_rejects_unbounded_and_non_ascii_inputs() {
+        assert!(search_text_matches("é".to_owned(), vec!["contact".to_owned()]).is_err());
+        assert!(search_text_matches("x".repeat(257), vec!["x".to_owned()]).is_err());
+        assert!(search_text_matches("x".to_owned(), vec!["é".to_owned()]).is_err());
+        assert!(
+            search_text_matches("x".to_owned(), vec!["x".repeat(MAX_SOURCE_BYTES + 1)]).is_err()
+        );
+    }
 
     #[test]
     fn normalizes_vectors_without_changing_direction() {
