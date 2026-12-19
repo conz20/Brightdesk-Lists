@@ -2,7 +2,7 @@
 
 **Status:** Mandatory product requirement and implementation acceptance contract.  
 **Applies to:** Brightdesk Pages, Sheets, Decks, Notes, Database, Forms, Lists, Planner, To Do and Workspace.  
-**Canonical owner:** Brightdesk-suite.  
+**Canonical owner:** Brightdesk Lists repository for this product's implementation.  
 **Local repository:** Brightdesk-Lists. This is the matching local copy so the build agent can apply the contract without relying on another repository being open.
 
 ## 1. The rule
