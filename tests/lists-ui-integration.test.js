@@ -23,9 +23,22 @@ test('Lists UI is connected to the validated local data service', () => {
   for (const method of ['createList','renameList','addColumn','addItem','updateItem','deleteItem','filterItems','sortItems']) {
     assert.ok(renderer.includes('BrightdeskListsService.' + method), method + ' is wired');
   }
-  assert.match(renderer, /function saveLists\(\) \{ persist\(\)/);
+  assert.match(renderer, /function saveLists\(\) \{ invalidateNativeListSearch\(\); persist\(\)/);
   assert.match(renderer, /function addBrightdeskListColumn/);
   assert.match(renderer, /function saveListRecord/);
+});
+
+test('Large offline Lists searches use Rust when available and preserve JavaScript fallback', () => {
+  assert.ok(renderer.includes('window.brightdesk.getNativeEngineInfo()'));
+  assert.ok(renderer.includes('window.brightdesk.searchTextMatches(query.trim(),candidateTexts)'));
+  assert.ok(renderer.includes('nativeListSearchCache'));
+  assert.ok(renderer.includes('nativeListSearchPending'));
+  assert.ok(renderer.includes('searchFields(list,item)'));
+  assert.ok(renderer.includes('window.BrightdeskListsService.filterItems('));
+  assert.ok(renderer.includes('list.items.length<100'));
+  assert.ok(renderer.includes('totalBytes<64*1024'));
+  assert.ok(renderer.includes('Array.from(value).some(character=>character.charCodeAt(0)>127)'));
+  assert.ok(renderer.includes('Searching locally…'));
 });
 
 test('Lists has accessible names and responsive table layout', () => {
