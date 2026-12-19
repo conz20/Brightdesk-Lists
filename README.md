@@ -21,6 +21,14 @@
 
 The project development and validation runtime is **Node.js 26.14.0 LTS**. The Rust native-engine toolchain is **Rust 1.100.1**. The checked-in runtime files, package lock metadata, development container and GitHub Actions quality workflow use these same versions. Routine quality checks run on GitHub-hosted Linux and do not depend on the owner's Mac.
 
+## Offline-first operation and local Rust record search
+
+Brightdesk Lists is intended to keep everyday list work on the device: create and edit lists, manage columns and records, search, filter, sort, save, close and reopen local data without internet. Online functions are optional and must not block local work when connectivity is unavailable.
+
+The local search implementation keeps the existing JavaScript search as its compatibility path. For sufficiently large lists (at least 100 records, with at least 64 KiB of searchable text), ASCII search queries can use the existing Rust N-API engine through the trusted Electron main process. Search fields are passed separately and bounded to 10,000 fields / 8 MiB. Small lists, non-ASCII values, over-limit content, native-module unavailability or native errors retain the JavaScript search path. The Rust search operation has no network or filesystem access.
+
+Native Rust integration, JavaScript parity, benchmark benefit and packaged Windows/macOS/Linux runtime acceptance remain subject to the checks recorded in `docs/OFFLINE_FIRST_IMPLEMENTATION_STATUS.md`; a code path or CI build alone is not a claim that every installed-platform workflow is verified.
+
 ## Desktop implementation
 
 This repository contains the desktop source for Brightdesk Lists. Electron hosts the desktop interface, the product module is maintained in `src/lists-service.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is interface design artwork rather than a captured product screenshot.
