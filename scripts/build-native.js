@@ -78,11 +78,12 @@ function buildNative({
   const destination = path.join(outputDir, 'brightdesk_engine.node');
   fs.mkdirSync(outputDir, { recursive: true });
 
+  // Cargo keeps each target in a folder of its own. The plain release folder can hold an older library.
   const libraryPath = target => path.join(
     root,
     'rust',
     'target',
-    ...(plan.universal ? [target] : []),
+    target,
     'release',
     plan.library
   );
@@ -108,7 +109,7 @@ function buildNative({
       'build', '--manifest-path', manifest, '--workspace',
       '--release', '--locked', '--target', plan.targets[0]
     ], { cwd: root, spawnImpl });
-    const library = libraryPath(null);
+    const library = libraryPath(plan.targets[0]);
     if (!fs.existsSync(library)) {
       throw new Error('Rust did not produce the native library: ' + library);
     }

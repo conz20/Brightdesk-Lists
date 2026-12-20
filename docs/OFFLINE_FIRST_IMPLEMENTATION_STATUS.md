@@ -74,7 +74,8 @@ Benchmark on Linux x64 (two cores): Local record search: Rust 10.58x faster. Sam
 | System | Result |
 | --- | --- |
 | Linux x64, deb and AppImage, built and run locally (Ubuntu 24.04) | Passed |
-| Windows and macOS | Outstanding: GitHub does not start jobs for this repository until a billing problem is solved |
+| Building the Rust module on a computer that never built it before | Failed at first: the script built into one folder and looked in another, so it stopped, or took an older module. Fixed; the line above was repeated from a completely fresh build |
+| Windows and macOS | Outstanding: GitHub can run these now that the project is public |
 
 The internet is replaced by a local stand-in that records every request made by the windows and by the program behind them. Nothing was requested until new fonts were asked for, and then only `raw.githubusercontent.com` was contacted. Automatic updates stay switched off until a release exists.
 

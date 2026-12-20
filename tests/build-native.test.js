@@ -52,3 +52,28 @@ test('Lists verifies both required universal macOS Rust slices', () => {
     /lipo -archs failed/
   );
 });
+
+for (const [platform, target, library] of [
+  ['linux', 'x86_64-unknown-linux-gnu', 'libbrightdesk_engine.so'],
+  ['win32', 'x86_64-pc-windows-msvc', 'brightdesk_engine.dll']
+]) {
+  test(`the ${platform} build takes the library it has just built, not an older one`, t => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const rootDir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'lists-native-'));
+    t.after(() => fs.rmSync(rootDir, { recursive: true, force: true }));
+    const write = (folder, words) => {
+      fs.mkdirSync(folder, { recursive: true });
+      fs.writeFileSync(path.join(folder, library), words.repeat(1024));
+    };
+    write(path.join(rootDir, 'rust', 'target', 'release'), 'old ');
+    const spawnImpl = (command, args) => {
+      assert.equal(command, 'cargo');
+      write(path.join(rootDir, 'rust', 'target', args[args.indexOf('--target') + 1], 'release'), 'new ');
+      return { status: 0 };
+    };
+    const built = require('../scripts/build-native').buildNative({ platform, arch: 'x64', rootDir, spawnImpl });
+    assert.match(fs.readFileSync(built, 'utf8'), /^new /);
+    assert.ok(fs.existsSync(path.join(rootDir, 'rust', 'target', target, 'release', library)));
+  });
+}
