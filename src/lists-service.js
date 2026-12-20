@@ -4,7 +4,7 @@
   const calc = typeof module !== 'undefined' && module.exports ? require('./lists-calc.js') : root.BrightdeskListsCalc;
   const statuses = ['Not started', 'In progress', 'Done'];
   const priorities = ['Low', 'Normal', 'High'];
-  const types = new Set(['text', 'memo', 'date', 'choice', 'number', 'currency', 'yesno', 'person', 'location', 'picture', 'calculated']);
+  const types = new Set(['text', 'memo', 'date', 'choice', 'number', 'currency', 'yesno', 'person', 'location', 'picture', 'lookup', 'calculated']);
   const currencies = ['AUD', 'USD', 'EUR', 'GBP', 'NZD', 'CAD', 'JPY', 'CNY', 'INR', 'CHF', 'SEK', 'ZAR', 'BRL', 'MXN', 'SGD'];
   const results = ['number', 'currency', 'date', 'yesno', 'text'];
   const tones = ['red', 'amber', 'green', 'teal', 'blue', 'violet', 'pink', 'grey'];
@@ -108,6 +108,18 @@
     setFormula(next, column, input);
     return touch(next, options);
   }
+  // Saves a changed item and keeps what was there before, so an earlier version can come back.
+  const MOST_VERSIONS = 25;
+  function keepValues(list, item, values, now) {
+    const was = {};
+    for (const column of list.columns) {
+      if (column.type === 'calculated') continue;
+      const [before, after] = [item.values[column.id] ?? '', values[column.id] ?? ''];
+      if (JSON.stringify(before?.id ?? before) !== JSON.stringify(after?.id ?? after)) was[column.id] = before;
+    }
+    item.values = values;
+    if (Object.keys(was).length) item.history = [...(item.history || []), { at: now, was }].slice(-MOST_VERSIONS);
+  }
   function renameList(list, title, options = {}) {
     const next = cloneList(list);
     next.title = requiredName(title, 'list name');
@@ -126,6 +138,10 @@
       if (!choices.length || choices.length > 30) throw new Error('A choice column needs between 1 and 30 options.');
       column.options = [...new Set(choices)];
     }
+    if (type === 'lookup') {
+      if (!input.from?.list) throw new Error('Choose the list to look in.');
+      column.from = { list: String(input.from.list), column: String(input.from.column || 'title') };
+    }
     if (type === 'currency') column.currency = currencies.includes(input.currency) ? input.currency : currencies[0];
     next.columns.push(column);
     return touch(next, options);
@@ -137,7 +153,10 @@
     const nextName = requiredName(name, 'column name');
     if (next.columns.some(item => item.id !== columnId && item.name.toLocaleLowerCase() === nextName.toLocaleLowerCase()))
       throw new Error('A column with that name already exists.');
-    for (const other of next.columns) if (other.type === 'calculated') other.formula = calc.rename(other.formula, column.name, nextName);
+    for (const other of next.columns) {
+      if (other.type === 'calculated') other.formula = calc.rename(other.formula, column.name, nextName);
+      if (other.check) other.check = { ...other.check, formula: calc.rename(other.check.formula, column.name, nextName) };
+    }
     column.name = nextName;
     return touch(next, options);
   }
@@ -148,7 +167,10 @@
     if (column.builtIn) throw new Error('Built-in columns cannot be deleted.');
     const user = next.columns.find(other => other.type === 'calculated' && calc.namesIn(other.formula).includes(column.name.toLocaleLowerCase()));
     if (user) throw new Error(`${user.name} uses this column. Change or delete ${user.name} first.`);
+    const checker = next.columns.find(other => other !== column && other.check && calc.namesIn(other.check.formula).includes(column.name.toLocaleLowerCase()));
+    if (checker) throw new Error(`The check on ${checker.name} uses this column. Change that check first.`);
     next.columns = next.columns.filter(item => item.id !== columnId);
+    for (const other of next.columns) if (other.when?.column === columnId) delete other.when;
     next.items.forEach(item => {
       delete item.values[columnId];
     });
@@ -168,6 +190,7 @@
   function normalizeValues(list, input = {}, previous = {}) {
     const supplied = input.values && typeof input.values === 'object' ? input.values : {};
     const values = { ...previous };
+    const given = { ...previous, ...supplied };
     for (const column of list.columns) {
       if (column.type === 'calculated' || !Object.prototype.hasOwnProperty.call(supplied, column.id)) continue;
       let value = supplied[column.id];
@@ -175,24 +198,33 @@
       else if (isNumber(column)) value = numberOf(column, value);
       else if (column.type === 'yesno') value = value === true || value === 'true';
       else if (column.type === 'picture') value = pictureOf(column, value);
+      else if (column.type === 'lookup') value = lookupOf(value);
       else value = String(value ?? '').trim();
       if (column.id === 'title' && !value) throw new Error('A record title is required.');
       if (column.id === 'status' && value && !statuses.includes(value)) throw new Error('Choose a supported status.');
       if (column.id === 'priority' && value && !priorities.includes(value)) throw new Error('Choose a supported priority.');
       if (column.type === 'choice' && value && !column.options.includes(value)) throw new Error(`Choose a valid value for ${column.name}.`);
-      if (column.required && value === '') throw new Error(`${column.name} is required.`);
+      if (column.required && value === '' && isWanted(list, column, given)) throw new Error(`${column.name} is required.`);
       values[column.id] = value;
     }
     if (!Object.prototype.hasOwnProperty.call(values, 'title') || !String(values.title || '').trim()) throw new Error('A record title is required.');
     for (const column of list.columns)
       if (!Object.prototype.hasOwnProperty.call(values, column.id))
         values[column.id] = column.id === 'status' ? 'Not started' : column.id === 'priority' ? 'Normal' : column.type === 'yesno' ? false : '';
+    verify(list, values);
     return values;
   }
   function addItem(list, input = {}, options = {}) {
     const next = cloneList(list);
     const now = stamp(options.now);
-    next.items.push({ id: options.id || makeId('record'), values: normalizeValues(next, input), createdAt: now, updatedAt: now });
+    const folder = folderOf(next, options.folder);
+    next.items.push({
+      id: options.id || makeId('record'),
+      values: normalizeValues(next, input),
+      createdAt: now,
+      updatedAt: now,
+      ...(folder ? { folder } : {})
+    });
     return touch(next, { now });
   }
   // Many items at once. The list is copied only one time.
@@ -206,14 +238,227 @@
     const next = cloneList(list);
     const item = next.items.find(record => record.id === itemId);
     if (!item) throw new Error('Record not found.');
-    item.values = normalizeValues(next, patch, item.values);
     item.updatedAt = stamp(options.now);
+    keepValues(next, item, normalizeValues(next, patch, item.values), item.updatedAt);
     return touch(next, options);
   }
-  function deleteItem(list, itemId, options = {}) {
+  // The same values for many items. When one of them cannot take a value, none is changed.
+  function updateItems(list, ids, values, options = {}) {
     const next = cloneList(list);
-    next.items = next.items.filter(item => item.id !== itemId);
+    const now = stamp(options.now);
+    const chosen = new Set(ids);
+    for (const item of next.items) {
+      if (!chosen.has(item.id)) continue;
+      try {
+        keepValues(next, item, normalizeValues(next, { values }, item.values), now);
+      } catch (error) {
+        throw new Error(`${item.values[next.columns[0].id]}: ${error.message}`);
+      }
+      item.updatedAt = now;
+    }
+    return touch(next, { ...options, now });
+  }
+  /* ---------- recycle bin ---------- */
+  const BIN_DAYS = 30;
+  function deleteItems(list, ids, options = {}) {
+    const next = cloneList(list);
+    const at = stamp(options.now);
+    const gone = new Set(ids);
+    next.bin = [...(next.bin || []), ...next.items.filter(item => gone.has(item.id)).map(item => ({ item, at }))];
+    next.items = next.items.filter(item => !gone.has(item.id));
     return touch(next, options);
+  }
+  const deleteItem = (list, itemId, options = {}) => deleteItems(list, [itemId], options);
+  function restoreItems(list, ids, options = {}) {
+    const next = cloneList(list);
+    const back = new Set(ids);
+    for (const { item } of next.bin || []) {
+      if (!back.has(item.id)) continue;
+      const { folder, ...kept } = item;
+      const place = folderOf(next, folder, true);
+      next.items.push({ ...kept, values: { ...item.values }, ...(place ? { folder: place } : {}) });
+    }
+    next.bin = (next.bin || []).filter(({ item }) => !back.has(item.id));
+    return touch(next, options);
+  }
+  // Without ids the whole recycle bin is emptied.
+  function clearBin(list, ids, options = {}) {
+    const next = cloneList(list);
+    next.bin = ids ? (next.bin || []).filter(({ item }) => !ids.includes(item.id)) : [];
+    return touch(next, options);
+  }
+  const stillKept = (bin, now = new Date()) => (bin || []).filter(({ at }) => now - new Date(at) < BIN_DAYS * 86400000);
+
+  /* ---------- earlier versions ---------- */
+  // Goes back to how the item was before one of its changes. That is a change too, so it can be undone.
+  function restoreVersion(list, itemId, index, options = {}) {
+    const item = list.items.find(record => record.id === itemId);
+    if (!item?.history?.[index]) throw new Error('That version was not found.');
+    const was = Object.assign(
+      {},
+      ...item.history
+        .slice(index)
+        .reverse()
+        .map(entry => entry.was)
+    );
+    const values = Object.fromEntries(Object.entries(was).filter(([id]) => list.columns.some(column => column.id === id)));
+    return updateItem(list, itemId, { values }, options);
+  }
+
+  /* ---------- folders ---------- */
+  const folderIn = (list, id) => (list.folders || []).find(folder => folder.id === id);
+  function folderOf(list, id, isLenient = false) {
+    if (!id || folderIn(list, id)) return id || '';
+    if (isLenient) return '';
+    throw new Error('That folder was not found.');
+  }
+  function folderName(list, name, parent, own) {
+    const words = requiredName(name, 'folder name');
+    if ((list.folders || []).some(folder => folder.id !== own && folder.parent === parent && folder.name.toLocaleLowerCase() === words.toLocaleLowerCase()))
+      throw new Error('There is already a folder with that name here.');
+    return words;
+  }
+  function addFolder(list, name, parent = '', options = {}) {
+    const next = cloneList(list);
+    const inside = folderOf(next, parent);
+    next.folders = [...(next.folders || []), { id: options.id || makeId('folder'), name: folderName(next, name, inside), parent: inside }];
+    return touch(next, options);
+  }
+  function renameFolder(list, id, name, options = {}) {
+    const next = cloneList(list);
+    const words = folderName(next, name, folderIn(next, folderOf(next, id)).parent, id);
+    next.folders = next.folders.map(folder => (folder.id === id ? { ...folder, name: words } : folder));
+    return touch(next, options);
+  }
+  // What is in the folder moves up one step. Nothing is deleted with it.
+  function deleteFolder(list, id, options = {}) {
+    const next = cloneList(list);
+    const { parent } = folderIn(next, folderOf(next, id));
+    next.folders = next.folders.filter(folder => folder.id !== id).map(folder => (folder.parent === id ? { ...folder, parent } : folder));
+    for (const item of next.items) if (item.folder === id) item.folder = parent;
+    return touch(next, options);
+  }
+  function moveItems(list, ids, folder, options = {}) {
+    const next = cloneList(list);
+    const place = folderOf(next, folder);
+    for (const item of next.items) if (ids.includes(item.id)) item.folder = place;
+    return touch(next, options);
+  }
+  // An item whose folder is gone is shown at the top, so it can never be lost from sight.
+  const inFolder = (list, items, id) => items.filter(item => folderOf(list, item.folder, true) === id);
+  function folderPath(list, id) {
+    const path = [];
+    for (let folder = folderIn(list, id); folder && !path.includes(folder); folder = folderIn(list, folder.parent)) path.unshift(folder);
+    return path;
+  }
+  const countIn = (list, id) => list.items.filter(item => folderPath(list, item.folder).some(folder => folder.id === id)).length;
+
+  /* ---------- lookups ---------- */
+  const lookupOf = value => (value?.id ? { id: String(value.id), name: String(value.name ?? '') } : '');
+  // Brings the names up to date. When an item is gone, its last name stays to be read.
+  function refreshLookups(lists) {
+    let isChanged = false;
+    for (const list of lists)
+      for (const column of list.columns.filter(item => item.type === 'lookup')) {
+        const source = lists.find(other => other.id === column.from.list);
+        if (!source) continue;
+        const shown = source.columns.find(other => other.id === column.from.column) || source.columns[0];
+        const found = new Map(source.items.map(item => [item.id, show(shown, item.values[shown.id])]));
+        for (const item of list.items) {
+          const value = item.values[column.id];
+          if (!value?.id || !found.has(value.id) || found.get(value.id) === value.name) continue;
+          item.values[column.id] = { id: value.id, name: found.get(value.id) };
+          isChanged = true;
+        }
+      }
+    return isChanged;
+  }
+
+  /* ---------- columns that wait, checks and totals ---------- */
+  function changeColumn(list, columnId, options, action) {
+    const next = cloneList(list);
+    const column = next.columns.find(item => item.id === columnId);
+    if (!column) throw new Error('Column not found.');
+    action(column, next);
+    return touch(next, options);
+  }
+  const setWhen = (list, columnId, when, options = {}) =>
+    changeColumn(list, columnId, options, (column, next) => {
+      delete column.when;
+      if (!when) return;
+      if (column.id === next.columns[0].id) throw new Error('The first column is always there.');
+      if (when.column === column.id) throw new Error('A column cannot wait for itself.');
+      const rule = { column: when.column, is: when.is, value: when.value ?? '' };
+      if (!readyTests(next, [rule]).length) throw new Error('Choose what has to be there first.');
+      column.when = rule;
+    });
+  function isWanted(list, column, values, today = todayHere()) {
+    if (!column.when) return true;
+    return readyTests(list, [column.when]).every(({ rule, column: other }) => passes(other, values[other.id], rule, today));
+  }
+  const setCheck = (list, columnId, check, options = {}) =>
+    changeColumn(list, columnId, options, (column, next) => {
+      delete column.check;
+      const formula = String(check?.formula ?? '').trim();
+      if (!formula) return;
+      calc.check(formula, next.columns);
+      column.check = {
+        formula,
+        message: String(check.message ?? '')
+          .trim()
+          .slice(0, 300)
+      };
+    });
+  // An empty box is never refused by a check, that is what Required is for.
+  function verify(list, values, today = todayHere()) {
+    const checked = list.columns.filter(column => column.check);
+    if (!checked.length) return;
+    const trial = { columns: list.columns, items: [{ values: { ...values } }] };
+    workOut(trial, today);
+    const [item] = trial.items;
+    for (const column of checked) {
+      if (isBlank(item.values[column.id]) || !isWanted(list, column, item.values, today)) continue;
+      let isFine = true;
+      try {
+        isFine = calc.run({ formula: column.check.formula, result: 'yesno' }, item.values, list.columns, today);
+      } catch {
+        // Something it needs is still empty, so there is nothing to check yet.
+      }
+      if (!isFine) throw new Error(column.check.message || `${column.name} does not fit the check ${column.check.formula}.`);
+    }
+  }
+  const TOTALS = { count: 'How many are filled in', sum: 'Sum', average: 'Average', least: 'Smallest', most: 'Largest', yes: 'How many are Yes' };
+  function totalsFor(column) {
+    const kind = isNumber(column) ? 'number' : kindOf(column);
+    const ids = { number: ['sum', 'average', 'least', 'most', 'count'], date: ['least', 'most', 'count'], yesno: ['yes'] }[kind] || ['count'];
+    const words = kind === 'date' ? { ...TOTALS, least: 'Earliest', most: 'Latest' } : TOTALS;
+    return Object.fromEntries(ids.map(id => [id, words[id]]));
+  }
+  const setTotal = (list, columnId, total, options = {}) =>
+    changeColumn(list, columnId, options, column => {
+      delete column.total;
+      if (!total) return;
+      if (!Object.hasOwn(totalsFor(column), total)) throw new Error('Choose one of the totals for this column.');
+      column.total = total;
+    });
+  function totalOf(column, items) {
+    const values = items.map(item => item.values[column.id]).filter(value => !isBlank(value));
+    const sum = () => values.reduce((total, value) => total + value, 0);
+    const edge = isFirst => values.reduce((best, value) => (value < best === isFirst ? value : best), values[0] ?? '');
+    switch (column.total) {
+      case 'sum':
+        return sum();
+      case 'average':
+        return values.length ? sum() / values.length : '';
+      case 'least':
+        return edge(true);
+      case 'most':
+        return edge(false);
+      case 'yes':
+        return values.filter(value => value === true).length;
+      default:
+        return values.length;
+    }
   }
   function filterItems(list, options = {}) {
     const query = String(options.query || '')
@@ -271,7 +516,7 @@
     const kind = kindOf(column);
     if (kind === 'yesno') return value === true ? 'Yes' : 'No';
     if (isBlank(value)) return '';
-    if (kind === 'picture') return value.name;
+    if (kind === 'picture' || kind === 'lookup') return value.name;
     if (kind === 'currency') return Number(value).toLocaleString(undefined, { style: 'currency', currency: column.currency || currencies[0] });
     return kind === 'number' ? Number(value).toLocaleString(undefined, { maximumFractionDigits: 6 }) : String(value);
   }
@@ -319,7 +564,12 @@
       }
       default:
     }
-    const turn = given => (isNumber(column) ? Number(given) : String(given).trim().toLocaleLowerCase());
+    const turn = given =>
+      isNumber(column)
+        ? Number(given)
+        : String(given?.name ?? given)
+            .trim()
+            .toLocaleLowerCase();
     if (rule.is === 'isNot') return blank || turn(value) !== turn(rule.value);
     if (blank) return false;
     if (rule.is === 'contains') return turn(value).includes(turn(rule.value));
@@ -417,6 +667,8 @@
     const now = stamp(options.now);
     const copy = { ...structuredClone({ ...list, items: [] }), id: makeId('list'), createdAt: now, updatedAt: now };
     copy.title = requiredName(title, 'list name');
+    delete copy.bin;
+    delete copy.folders;
     return copy;
   }
 
@@ -453,7 +705,13 @@
   const filesIn = all =>
     all.flatMap(list => {
       const pictures = list.columns.filter(column => column.type === 'picture');
-      return list.items.flatMap(item => [...(item.files || []), ...pictures.map(column => item.values[column.id]).filter(Boolean)].map(file => file.id));
+      // Deleted items and earlier versions can come back, so their files stay as well.
+      const all = [...list.items, ...(list.bin || []).map(entry => entry.item)];
+      return all.flatMap(item => {
+        const versions = [item.values, ...(item.history || []).map(entry => entry.was)];
+        const shown = versions.flatMap(values => pictures.map(column => values[column.id]).filter(Boolean));
+        return [...(item.files || []), ...shown].map(file => file.id);
+      });
     });
 
   const service = {
@@ -488,6 +746,26 @@
     addItem,
     updateItem,
     deleteItem,
+    updateItems,
+    deleteItems,
+    restoreItems,
+    clearBin,
+    stillKept,
+    restoreVersion,
+    addFolder,
+    renameFolder,
+    deleteFolder,
+    moveItems,
+    inFolder,
+    folderPath,
+    countIn,
+    refreshLookups,
+    setWhen,
+    isWanted,
+    setCheck,
+    totalsFor,
+    setTotal,
+    totalOf,
     filterItems,
     sortItems,
     statuses: statuses.slice(),

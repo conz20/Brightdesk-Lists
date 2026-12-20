@@ -91,6 +91,14 @@ These are configured build targets, not confirmation that a package has passed i
 - **Calculated columns**: work out a value from other columns, such as `[Price]*[Count]` or `IF([In stock]<5,"Order more","Enough")`, with more than 30 functions. The answer for your first item shows while you type, and a sum that cannot be done says why.
 - **Long text, Place and Picture columns**: pictures show in the list and on the cards of the Gallery, and stay on this computer.
 - **Reminders** (Ctrl+Shift+R): get a message on this computer some days before a date in the list. They come while Brightdesk Lists is open, and a missed one comes the next time you open it.
+- **Change many items at once**: tick items in the table, or all of them at the top, then change a value, move them to a folder or delete them together (Ctrl+Shift+M and Ctrl+Delete). When one item cannot take a value, none is changed and you read which one it was.
+- **Folders** (Ctrl+Shift+F): put items in folders, and folders in folders, by dragging or with Move to folder. A search or a filter looks in all of them. Deleting a folder keeps what is in it.
+- **From another list**: a column can point at an item of another list, such as a supplier. When that item gets another name, the column follows.
+- **Ask only when needed**: a column can wait until another one has a certain value, such as Buyer only when Sold is Yes.
+- **Checks**: say what has to be true, such as `[Price]>=[Cost]`, and write the message people read when it is not.
+- **Totals**: show a sum, average, smallest, largest or count under a column. It counts the items on show, and it is printed too.
+- **Earlier versions**: every item keeps its last 25 changes, and you can go back to before any of them.
+- **Recycle bin** (Ctrl+Shift+B): deleted items and lists wait there for 30 days, with their pictures and files, and come back with one click.
 - **Filters and saved views**: show only the items that fit, choose which columns to see, sort and group, then save it all under a name. Saved views stand next to All items, Board, Calendar and Gallery.
 - **Colour rules**: give a box or a whole item a colour when it fits a rule, such as a date that has passed or an amount that is low.
 - **Attachments and comments** on every item. Files stay on this device, up to 25 MB each, and search also looks in comments and file names.

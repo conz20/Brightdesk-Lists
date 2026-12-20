@@ -102,3 +102,48 @@ html.bd-lists .bd-pane .lists-test label { display: grid; grid-template-columns:
 html.bd-lists .lists-table .lists-picture-box { flex-wrap: nowrap; margin: 0; }
 /* These two keep only their icon when the row is short of room. Their names stay for screen readers. */
 @media (max-width: 1640px) { html.bd-lists #toolbar .is-short .bd-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+/* Choosing many items, folders, totals, earlier versions and the recycle bin */
+html.bd-lists .lists-field[hidden] { display: none !important; }
+html.bd-lists .lists-table .lists-choose { width: 16px; height: 16px; min-height: 0; margin: 0 10px 0 0; padding: 0; vertical-align: -3px; accent-color: var(--bd-accent2); }
+html.bd-lists .lists-table tbody tr.is-chosen { background: var(--bd-tint); }
+html.bd-lists .lists-chosen:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 38px; margin: 0 0 8px; padding: 0 12px; background: var(--bd-tint); border: 1px solid var(--bd-rule); border-radius: 6px; font-size: 13px; }
+html.bd-lists .lists-chosen b { margin-right: 8px; font-weight: 600; }
+html.bd-lists :is(.lists-chosen, .lists-folders) button { display: inline-flex; align-items: center; gap: 6px; height: 30px; min-height: 0; margin: 0; padding: 0 10px; color: var(--bd-ink2); background: none; border: 0; border-radius: 4px; font: inherit; font-size: 13px; cursor: pointer; }
+html.bd-lists :is(.lists-chosen, .lists-folders) button:hover { background: var(--bd-hover); }
+html.bd-lists .lists-folders:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }
+html.bd-lists .lists-path { display: flex; flex-basis: 100%; align-items: center; gap: 2px; color: var(--bd-quiet); font-size: 13px; }
+html.bd-lists .lists-path [aria-current] { font-weight: 600; }
+html.bd-lists .lists-folder-pair { display: inline-flex; background: var(--bd-field); border: 1px solid var(--bd-rule); border-radius: 6px; }
+html.bd-lists .lists-folder svg { color: var(--bd-accent2); }
+html.bd-lists .lists-folder small { color: var(--bd-quiet); font-size: 12px; }
+html.bd-lists .lists-folders .lists-folder-more { padding: 0 6px; }
+html.bd-lists .lists-folders .is-over { outline: 2px solid var(--bd-accent2); }
+html.bd-lists .lists-folders .lists-folder-new { color: var(--bd-quiet); }
+html.bd-lists .lists-table tfoot td { position: sticky; bottom: 0; height: 40px; background: var(--bd-bar); border-top: 1px solid var(--bd-rule); border-bottom: 0; font-weight: 600; }
+html.bd-lists .lists-table tfoot td:first-child { box-shadow: none; }
+html.bd-lists .lists-table tfoot small { display: block; color: var(--bd-quiet); font-size: 11.5px; font-weight: 400; }
+html.bd-lists .lists-bin { display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; min-height: 0; margin: 10px 0 0; padding: 0 12px; color: var(--bd-ink2); background: none; border: 0; border-top: 1px solid var(--bd-rule); border-radius: 0; font: inherit; font-size: 13px; cursor: pointer; }
+html.bd-lists .lists-bin:hover { background: var(--bd-hover); }
+html.bd-lists .lists-bin-line { display: flex; align-items: center; gap: 6px; padding: 7px 5px 7px 10px; background: var(--bd-bar); border-radius: 6px; }
+html.bd-lists .lists-bin-line > span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
+html.bd-lists .lists-bin-line b { display: block; font-weight: 600; }
+html.bd-lists .lists-bin-line small { color: var(--bd-quiet); font-size: 12px; }
+html.bd-lists .bd-pane :is(.lists-bin-line, .lists-versions) .secondary { display: inline-flex; align-items: center; gap: 5px; height: 28px; min-height: 0; margin: 0; padding: 0 9px; font-size: 12.5px; }
+html.bd-lists .lists-versions { display: block !important; margin-top: 10px; }
+html.bd-lists .lists-versions summary { padding: 4px 0; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+html.bd-lists .lists-versions .lists-comment { margin-top: 8px; }
+html.bd-lists .lists-versions .lists-comment p { margin: 4px 0; }
+html.bd-lists .bd-dialog.lists-change-box { width: min(560px, 94vw); }
+html.bd-lists .lists-change { display: grid; gap: 8px; max-height: 50vh; padding: 2px; overflow: auto; }
+html.bd-lists .bd-dialog .lists-change-row { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 12px; }
+html.bd-lists .bd-dialog .lists-change-row label { display: flex; align-items: center; gap: 8px; margin: 0; }
+html.bd-lists .bd-dialog .lists-change-row input[type="checkbox"] { width: 16px; height: 16px; min-height: 0; margin: 0; accent-color: var(--bd-accent2); }
+html.bd-lists .bd-dialog :is(.lists-change-row, .lists-when) :is(select, input:not([type="checkbox"]), textarea) { box-sizing: border-box; width: 100%; min-height: 32px; margin: 0; padding: 0 9px; color: var(--bd-ink2); background: var(--bd-field); border: 1px solid var(--bd-rule); border-radius: 4px; font: inherit; }
+html.bd-lists .lists-when { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 12px; }
+html.bd-lists .bd-dialog label > .bd-select { display: block; box-sizing: border-box; width: 100%; height: 32px; margin-top: 4px; }
+html.bd-lists .bd-dialog small { color: var(--bd-quiet); font-size: 12.5px; line-height: 1.4; }
+html.bd-lists .bd-dialog .lists-formula textarea { display: block; margin-top: 6px; }
+html.bd-lists .lists-look > .secondary { display: inline-flex; align-items: center; gap: 6px; }
+html.bd-lists .lists-table td > .lists-choose + .lists-cell { width: calc(100% - 32px); min-width: 90px; vertical-align: middle; }
+html.bd-lists .bd-pane form p.lists-problem[role="alert"] { margin: 4px 0; color: #b3261e; font-weight: 600; }
+html.bd-lists.bd-dark .bd-pane form p.lists-problem[role="alert"] { color: #ffb4ab; }

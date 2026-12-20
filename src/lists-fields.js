@@ -18,6 +18,25 @@ window.BrightdeskListsFields = (() => {
     box.value = value === undefined ? column.options[0] : value;
     return box;
   }
+  // The items of the other list. One that is gone there can still be read here.
+  function lookup(column, value) {
+    const source = allLists().find(list => list.id === column.from.list);
+    const shown = source?.columns.find(item => item.id === column.from.column) || source?.columns[0];
+    const found = (source?.items || []).map(item => ({ id: item.id, name: service.show(shown, item.values[shown.id]) || 'Untitled' }));
+    found.sort((one, two) => one.name.localeCompare(two.name, undefined, { numeric: true }));
+    if (value?.id && !found.some(item => item.id === value.id)) found.push(value);
+    const box = document.createElement('select');
+    box.dataset.kind = 'lookup';
+    box.required = column.required === true;
+    for (const item of ['', ...found]) {
+      const option = document.createElement('option');
+      option.value = item ? JSON.stringify({ id: item.id, name: item.name }) : '';
+      option.textContent = item ? item.name : 'None';
+      option.selected = item ? item.id === value?.id : !value?.id;
+      box.append(option);
+    }
+    return box;
+  }
   // Names that are already in the list are offered again.
   function people(column, list) {
     const names = document.createElement('datalist');
@@ -83,6 +102,7 @@ window.BrightdeskListsFields = (() => {
   function make(column, value, list) {
     if (column.type === 'choice') return [choices(column, value)];
     if (column.type === 'picture') return picture(value);
+    if (column.type === 'lookup') return [lookup(column, value)];
     if (column.type === 'calculated') {
       const answer = document.createElement('output');
       answer.textContent = value === undefined ? 'Worked out when you save' : service.show(column, value) || '–';
@@ -113,7 +133,7 @@ window.BrightdeskListsFields = (() => {
   }
   function read(box) {
     if (box.type === 'checkbox') return box.checked;
-    return box.type === 'hidden' && box.value ? JSON.parse(box.value) : box.value;
+    return (box.type === 'hidden' || box.dataset.kind === 'lookup') && box.value ? JSON.parse(box.value) : box.value;
   }
 
   const initials = name =>
@@ -134,6 +154,7 @@ window.BrightdeskListsFields = (() => {
     if (kind === 'choice') return pill(words, column.options);
     if (kind === 'date') return readDate(value);
     if (kind === 'picture') return window.BrightdeskListsPictures.draw(value, 44, 32);
+    if (kind === 'lookup') return frame.make('span', { className: 'lists-place' }, [frame.icon('link', 15), words]);
     if (kind === 'location') return frame.make('span', { className: 'lists-place' }, [frame.icon('pin', 15), words]);
     if (column.type !== 'person') return words;
     const round = frame.make('i', { text: initials(words) });
