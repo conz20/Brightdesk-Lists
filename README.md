@@ -203,3 +203,8 @@ The Windows, macOS and Linux installers use `assets/branding/icons/lists.svg`. B
 The Files page of the Brightdesk Suite lists what was worked on last. For that, `src/recent-work.js` keeps the title and the time of up to 20 changed pieces of work in the folder `Brightdesk Recent Work`, beside this program's own data folder. The work itself is not copied and nothing leaves the computer. Deleted work is taken off the list.
 
 Opening the program while it is already open now shows the open window. Two copies at once could not both save their work.
+
+
+## Local voice conversion
+
+Brightdesk Lists opens the shared Brightdesk Voice local voice-conversion manager from its own toolbar. The manager runs in a separate sandboxed window and uses locally stored, user-approved voice models, the selected microphone, and audio output. Dictation remains a separate speech-to-text feature. This PR pins the manager and native sidecar to the same reviewed Brightdesk Voice commit and stages the sidecar through the installer build. Voice conversion is not release-ready until the shared native CPU runtime, installer packaging, and platform audio checks pass. No model downloads or audio uploads are used.
