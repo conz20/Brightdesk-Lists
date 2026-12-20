@@ -56,3 +56,15 @@ A Rust Cargo workspace and N-API 8 `brightdesk-engine` already existed in this r
 Record repository, full commit SHA, build/version, OS/version/architecture, network isolation method, test procedure, pass/fail, synthetic-data benchmark and CI/report links. Do not include customer records or private paths in logs.
 
 A Rust crate, IPC handler or passing Cargo unit test alone does not prove Lists uses Rust in a real workflow.
+
+## Packaged Rust evidence, 20 December 2026
+
+GitHub does not start jobs for this private repository: its message names failed account payments or the spending limit.
+
+Linux x64 was therefore checked by hand with Node.js 26.14.0, Rust 1.97.0 and Electron 45.8.0: the full suite with Rust required (318 passed, 0 failed), the same suite without Rust (318 passed, 0 failed), and Rust answering a search inside the packaged program.
+
+**Outstanding:** Windows, macOS, and the pinned Rust 1.100.1.
+
+Benchmark on Linux x64 (two cores): Local record search: Rust 10.58x faster. Same result.
+
+**Not shown by these builds:** running the installer itself, upgrading, removing, and the offline and reconnection tests in section 8 of the contract.
