@@ -144,3 +144,6 @@ html.bd-lists .bd-dialog label > .bd-select { display: block; box-sizing: border
 html.bd-lists .bd-dialog small { color: var(--bd-quiet); font-size: 12.5px; line-height: 1.4; }
 html.bd-lists .bd-dialog .lists-formula textarea { display: block; margin-top: 6px; }
 html.bd-lists .lists-look > .secondary { display: inline-flex; align-items: center; gap: 6px; }
+html.bd-lists .lists-table td > .lists-choose + .lists-cell { width: calc(100% - 32px); min-width: 90px; vertical-align: middle; }
+html.bd-lists .bd-pane form p.lists-problem[role="alert"] { margin: 4px 0; color: #b3261e; font-weight: 600; }
+html.bd-lists.bd-dark .bd-pane form p.lists-problem[role="alert"] { color: #ffb4ab; }
