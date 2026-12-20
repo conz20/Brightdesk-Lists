@@ -74,7 +74,7 @@ These are configured build targets, not confirmation that a package has passed i
 
 **Terms and first launch:** A valid acceptance of the current Brightdesk Terms and Conditions is required before the product opens. When no current acceptance record exists, a blocking agreement window is shown. Accept continues; declining or closing the window exits the product. This first-use gate is present in the product source for Windows, macOS and Linux. Follow any additional agreement shown by the native installer.
 
-**Updates and removal:** The approved product version and feature scope must remain aligned across all operating systems. Update packages must come from the same tested release. Native installation and removal controls can differ by operating system, but the expected outcome is consistent: remove the product without silently deleting local project data. Do not claim update, upgrade or uninstall verification for an operating system until its native workflow has passed.
+**Updates and removal:** Brightdesk Lists can check for official product updates when connected. An available update is not downloaded or installed automatically: choose **Download update**, then separately choose **Restart to install** after the download completes. Losing internet only makes that optional update operation unavailable; local lists remain usable. Update packages must come from the same tested release. Native installation and removal controls can differ by operating system, but the expected outcome is consistent: remove the product without silently deleting local project data. Do not claim update, upgrade or uninstall verification for an operating system until its native workflow has passed.
 
 ## The Lists window
 
@@ -143,7 +143,7 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 
 ## Desktop installer workflow
 
-The `product-installers.yml` quality job is the single automatic quality gate for pull requests and pushes to `main`. It runs the Node.js and Rust checks once on GitHub-hosted Ubuntu. The separate `quality.yml` workflow is now owner-triggered from `main` only, so the same full quality suite is not run twice on every push. The installer workflow starts only when the repository owner dispatches it from `main` with `build_installers=true`. The default is `false` and skips every installer job. It runs its required quality checks on GitHub-hosted Ubuntu before any explicitly requested Windows, macOS and Linux build.
+The `quality.yml` workflow runs the application tests and Rust checks for relevant source, test, native and dependency changes in pull requests. The separate `product-installers.yml` workflow remains owner-triggered from `main` only. It starts installer builds only when the repository owner dispatches it with `build_installers=true`; the default is `false` and skips every installer job. It runs its required quality checks on GitHub-hosted Ubuntu before any explicitly requested Windows, macOS and Linux build.
 
 Installer files are retained as GitHub Actions artifacts for review. They are not automatically published as customer downloads. Publishing is a separate owner-only action, restricted to an explicit approval from the `main` branch after all platform builds and verification checks pass.
 

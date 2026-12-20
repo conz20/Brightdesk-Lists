@@ -1003,12 +1003,25 @@ window.brightdesk.onUpdateState?.(updateState => {
   const loading = updateState.status === 'checking' || updateState.status === 'downloading';
   setUpdateMessage(updateState.message, loading);
   if (updateState.status === 'available') {
-    setUpdateMessage(updateState.message);
+    const button = document.createElement('button');
+    button.className = 'text-button';
+    button.textContent = t('common.updateDownload');
+    button.onclick = async () => {
+      button.disabled = true;
+      setUpdateMessage(t('common.updateDownloadStarting'), true);
+      try {
+        const result = await window.brightdesk.downloadUpdate();
+        if (!result?.ok) throw new Error(result?.message || 'The update could not be downloaded.');
+      } catch (error) {
+        setUpdateMessage(t('common.updateActionFailed') + ' ' + error.message);
+      }
+    };
+    $('update-message').append(' ', button);
   }
   if (updateState.status === 'downloaded') {
     const button = document.createElement('button');
     button.className = 'text-button';
-    button.textContent = t('common.restartInstall');
+    button.textContent = t('common.updateInstall');
     button.onclick = () => window.brightdesk.installUpdate();
     $('update-message').append(' ', button);
   }
