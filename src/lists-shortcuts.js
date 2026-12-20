@@ -63,8 +63,12 @@
       name: 'Lists',
       entries: [
         { keys: 'Mod+Shift+N', does: 'New list', press: 'New list' },
+        { keys: 'Mod+Shift+O', does: 'New list from a CSV or Excel file', press: 'Import' },
         { keys: 'Mod+Shift+C', does: 'Add column', press: 'Add column' },
         { keys: 'F2', does: 'Rename this list', press: 'Rename' },
+        { keys: 'Mod+Shift+L', does: 'Filter and columns', press: 'Filter' },
+        { keys: 'Mod+Shift+K', does: 'Colour rules', press: 'Colour rules' },
+        { keys: 'Mod+Shift+R', does: 'Reminders', press: 'Reminders' },
         { keys: 'Mod+Shift+X', does: 'Export', press: 'Export' },
         { keys: 'Mod+Shift+E', does: 'Email as text', run: () => void BrightdeskFrame.email(false) }
       ]

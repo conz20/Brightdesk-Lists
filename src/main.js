@@ -1,9 +1,12 @@
 const electron = require('electron');
+const { installFonts } = require('./vendor/brightdesk-type-preview/electron/fonts.cjs');
 const { app, BrowserWindow, Menu, ipcMain, dialog, shell } = electron;
+installFonts(electron);
 const { createDesktopFrame } = require('./frame/desktop-frame');
 const { blockSpellCheckDownloads } = require('./spellcheck-network');
 const { keepOfficialLanguageCopy } = require('./language-pack-store');
 const { keepSavedWorkOnDisk } = require('./storage-durability');
+const { createDateReminders } = require('./date-reminders');
 const { keepRecentWork, openOnlyOnce } = require('./recent-work');
 
 blockSpellCheckDownloads(app);
@@ -316,6 +319,30 @@ ipcMain.handle('file:open', async event => {
   });
   if (result.canceled || !result.filePaths[0]) return null;
   return openOfficeFile(result.filePaths[0]);
+});
+ipcMain.handle('file:read-table', async event => {
+  if (!senderIsMain(event)) throw new Error('Invalid sender.');
+  const result = await dialog.showOpenDialog(mainWindow, {
+    properties: ['openFile'],
+    filters: [{ name: 'CSV and Excel files', extensions: ['csv', 'tsv', 'txt', 'xlsx', 'xlsm'] }]
+  });
+  if (result.canceled || !result.filePaths[0]) return null;
+  return require('./table-file').readTableFile(result.filePaths[0]);
+});
+const dateReminders = createDateReminders({
+  Notification: electron.Notification,
+  openItem(place) {
+    if (!mainWindow || mainWindow.isDestroyed()) return;
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.show();
+    mainWindow.focus();
+    mainWindow.webContents.send('reminders:open-item', place);
+  }
+});
+if (process.platform === 'win32') app.setAppUserModelId('org.brightdesk.lists');
+ipcMain.handle('reminders:show', (event, note) => {
+  if (!senderIsMain(event)) throw new Error('Invalid sender.');
+  return dateReminders.show(note);
 });
 ipcMain.handle('file:export', async (event, payload) => {
   if (!senderIsMain(event)) throw new Error('Invalid sender.');
