@@ -198,6 +198,8 @@ window.BrightdeskListsNew = (() => {
         lists().map(list => [list.id, list.title])
       );
       const ownRow = labelled('List to copy', own);
+      const tick = make('input', { type: 'checkbox', checked: true });
+      const tickRow = make('label', { className: 'lists-new-tick', hidden: true }, [tick, 'With a few example items']);
       const copied = () => lists().find(list => list.id === own.value);
       let chosen = null;
       let typed = false;
@@ -210,13 +212,14 @@ window.BrightdeskListsNew = (() => {
         chosen = choice;
         for (const other of cards) other.setAttribute('aria-pressed', String(other === card));
         ownRow.hidden = choice.id !== 'copy';
+        tickRow.hidden = !choice.examples;
         if (!typed) name.value = choice.suggest();
         about.textContent = `Columns: ${choice.columns().join(', ')}.`;
         name.focus();
       }
       function addCard(choice) {
-        const card = make('button', { type: 'button', className: 'lists-new-card' }, [
-          icon(choice.drawing, 22),
+        const card = make('button', { type: 'button', className: `lists-new-card${choice.picture ? ' has-picture' : ''}` }, [
+          choice.picture ? window.BrightdeskTemplateGallery.small(choice.picture) : icon(choice.drawing, 22),
           make('span', {}, [make('b', { text: choice.name }), make('small', { text: choice.about })])
         ]);
         if (choice.columns) {
@@ -262,12 +265,13 @@ window.BrightdeskListsNew = (() => {
       };
       const ready = templates.all.map(template => ({
         id: template.id,
-        drawing: template.drawing,
+        picture: template.id,
         name: template.name,
         about: template.about,
+        examples: true,
         columns: () => template.columns.map(column => column.name),
         suggest: () => template.name,
-        make: title => templates.build(service, template.id, { title })
+        make: title => templates.build(service, template.id, { title, withExamples: tick.checked })
       }));
       const first = addCard(blank);
       const box = dialog({
@@ -279,6 +283,7 @@ window.BrightdeskListsNew = (() => {
             make('div', { className: 'lists-new-cards' }, ready.map(addCard))
           ]),
           make('div', { className: 'lists-new-row' }, [labelled('Name of the new list', name), ownRow]),
+          tickRow,
           about
         ],
         action: 'Create list',
