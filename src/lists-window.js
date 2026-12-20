@@ -12,6 +12,8 @@
   let starter = null;
   let extras = null;
   let columnBoxes = null;
+  let lookupBoxes = null;
+  let many = null;
   const look = window.BrightdeskListsLook;
   const { now } = look;
   let editing = false;
@@ -209,6 +211,7 @@
           if (name !== null) change((service, list) => service.renameColumn(list, column.id, name));
         }
       },
+      ...many.columnChoices(column),
       ...(column.builtIn
         ? []
         : [
@@ -243,7 +246,7 @@
       const button = make('button', { type: 'button', className: 'lists-heading', text: column.name, title: `Sort or group by ${column.name}` });
       button.setAttribute('aria-haspopup', 'true');
       button.addEventListener('click', () => openColumnMenu(button, column));
-      heading.replaceChildren(button);
+      heading.replaceChildren(...heading.querySelectorAll('.lists-choose'), button);
     });
     const column = list.columns.find(other => other.id === now.group);
     if (!column || !items.length) return;
@@ -281,7 +284,11 @@
     const list = currentList();
     const scroll = document.querySelector('.lists-table-scroll');
     scroll.hidden = now.kind !== 'items' && Boolean(list);
-    if (!list) return;
+    if (!list) {
+      many?.drawNothing();
+      return;
+    }
+    window.BrightdeskListsService.refreshLookups(allLists());
     $('lists-status-filter').hidden = !list.columns.some(column => column.id === 'status');
     const seen = inView(list);
     panels?.drawStrip(document.querySelector('.lists-views'), list);
@@ -293,6 +300,7 @@
     }
     if (now.kind !== 'items') scroll.after(openOther(list));
     const items = shownItems(list);
+    many?.draw(list, items);
     document.querySelectorAll('#lists-table tbody tr:not(:has(.lists-no-records))').forEach((row, index) => {
       const item = items[index];
       const tones = window.BrightdeskListsService.tonesOf(list, item);
@@ -307,9 +315,16 @@
       if (!editing) addMarks(row.cells[0], item);
       if (!editing) row.addEventListener('dblclick', () => openListRecordForm(items[index]));
     });
+    many?.drawTable($('lists-table'), list, seen.columns, items);
     arrangeTable(seen, items);
     const none = document.querySelector('#lists-table .lists-no-records');
-    if (none) none.textContent = list.items.length ? 'No items fit these filters.' : 'No items yet. Choose Add new item to start.';
+    if (none)
+      none.textContent =
+        now.folder || (list.items.length && look.hasFolders())
+          ? 'No items in this folder.'
+          : list.items.length
+            ? 'No items fit these filters.'
+            : 'No items yet. Choose Add new item to start.';
   }
 
   const rows = () => {
@@ -346,7 +361,8 @@
     } catch {
       return;
     }
-    window.BrightdeskListsFiles.tidy(window.BrightdeskListsService.filesIn(allLists())).catch(error =>
+    const deleted = (activeDoc().listBin || []).map(entry => entry.list);
+    window.BrightdeskListsFiles.tidy(window.BrightdeskListsService.filesIn([...allLists(), ...deleted])).catch(error =>
       console.warn('Unused files could not be removed.', error)
     );
   }
@@ -358,14 +374,34 @@
     panel.querySelector('.lists-sidebar b').textContent = 'My lists';
     pane = frame.addPane(panel);
     const record = $('lists-record-form');
-    details = window.BrightdeskListsDetails.create({ frame, current: currentList, replace: replaceCurrentList });
+    many = window.BrightdeskListsItems.create({
+      frame,
+      pane,
+      current: currentList,
+      replace: replaceCurrentList,
+      render: renderListsWorkspace,
+      docs: activeDoc,
+      lists: allLists,
+      openList,
+      readDate
+    });
+    many.letGo();
+    many.whenOpened(openListRecordForm);
+    document.querySelector('.lists-table-scroll').before(many.strip, many.bar);
+    $('lists-sidebar-items').after(many.opener);
+    details = window.BrightdeskListsDetails.create({ frame, current: currentList, replace: replaceCurrentList, versions: many.versions });
     const holder = make('div', {}, [record, details.part]);
     pane.add('item', holder);
     pane.add('column', $('lists-column-form'));
     extras = window.BrightdeskListsPanes.create({ frame, current: currentList, replace: replaceCurrentList, pane });
     columnBoxes = extras.calculation();
     $('lists-column-formula-wrap').append(columnBoxes.part);
-    $('lists-column-type').addEventListener('change', () => columnBoxes.refresh());
+    lookupBoxes = many.lookupBoxes();
+    $('lists-column-formula-wrap').after(lookupBoxes.part);
+    $('lists-column-type').addEventListener('change', () => {
+      columnBoxes.refresh();
+      lookupBoxes.refresh($('lists-column-type').value === 'lookup');
+    });
     $('lists-column-form').addEventListener('reset', () => {
       columnBoxes.clear();
       setTimeout(() => $('lists-column-type').dispatchEvent(new Event('change')));
@@ -449,7 +485,10 @@
       printed: () => [
         make('h1', { text: currentList()?.title || 'Lists' }),
         make('p', { text: currentList()?.description || '' }),
-        frame.printTable(headings(), rows())
+        frame.printTable(headings(), [
+          ...rows(),
+          ...(currentList() ? [many.totalsRow(look.columns(currentList()), shownItems(currentList()))].filter(Boolean) : [])
+        ])
       ],
       tabs: () => window.BrightdeskProductWindow.tabs,
       currentTab: () => 'home',
@@ -461,7 +500,8 @@
   window.BrightdeskProductWindow = Object.freeze({
     start,
     arrange,
-    readCalculation: () => columnBoxes?.read(),
+    readCalculation: () => ({ ...columnBoxes?.read(), ...($('lists-column-type').value === 'lookup' ? lookupBoxes.read() : {}) }),
+    items: () => many,
     tabs: [['home', 'Home']],
     renderRibbon(toolbar) {
       bar(toolbar, 'plus', 'Add new item', newItem).classList.add('is-main');

@@ -7,7 +7,7 @@ window.BrightdeskListsDetails = (() => {
   const size = bytes =>
     bytes < MEGABYTE ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / MEGABYTE).toLocaleString(undefined, { maximumFractionDigits: 1 })} MB`;
 
-  function create({ frame, current, replace }) {
+  function create({ frame, current, replace, versions }) {
     const { make, icon } = frame;
     const service = window.BrightdeskListsService;
     const store = window.BrightdeskListsFiles;
@@ -109,7 +109,7 @@ window.BrightdeskListsDetails = (() => {
     function draw() {
       const record = item();
       part.hidden = !record;
-      part.replaceChildren(...(record ? [...drawFiles(record), ...drawComments(record)] : []));
+      part.replaceChildren(...(record ? [...drawFiles(record), ...drawComments(record), versions(record)] : []));
     }
 
     return {

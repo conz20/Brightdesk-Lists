@@ -34,7 +34,7 @@ window.BrightdeskListsPanes = (() => {
       const names = make('div', { className: 'lists-formula-names' });
       const answer = make('p', { className: 'lists-formula-answer' });
       answer.setAttribute('role', 'status');
-      const others = () => (current()?.columns || []).filter(column => column.id !== own?.id && column.type !== 'picture');
+      const others = () => (current()?.columns || []).filter(column => column.id !== own?.id && !['picture', 'lookup'].includes(column.type));
 
       function tryOut() {
         answer.classList.remove('is-wrong');
