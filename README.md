@@ -87,7 +87,8 @@ These are configured build targets, not confirmation that a package has passed i
 - Print from File or with Ctrl+P. Choose the printer, copies, pages, one or both sides, collating, direction, paper size, margins, pages per sheet and colour, with a preview of the real paper. Choose Save as PDF instead of a printer to keep a file.
 - **More kinds of column**: Number, Currency (15 currencies), Yes or No, and Person, next to Text, Date and Choice. Rename, hide or delete a column from its heading.
 - **Bring in a CSV or Excel file** (Import, or Ctrl+Shift+O): each line becomes an item, and Lists works out which columns are numbers, money, dates, choices, people or ticks. Change any of them before the list is made. Files up to 50 MB can be read; a list that does not fit on the computer is refused and nothing is changed.
-- **Ready-made lists**: New list offers 12 to start from, such as Stock and supplies, Work progress, Costs and bills, Contacts and Trips. Each has its own columns, views, colours and reminders, and no items. You can also copy the columns of one of your own lists.
+- **Ready-made lists**: New list offers 12 to start from, such as Stock and supplies, Work progress, Costs and bills, Contacts and Trips. Each has its own columns, views, colours and reminders. Start empty or with a few examples. You can also copy the columns of one of your own lists.
+- **Templates with real pictures**: 12 ready-made lists (work, problems, stock, equipment, contacts, an event, a new starter, hiring, content, trips, costs and risks) on the Home and New pages, with a few example items if you want them. Examples never set off a reminder. Search or choose a group, look at a large picture, then press Create. The pictures are taken from Brightdesk Lists itself, in light and dark, so they show what opens. They come with the product and work offline.
 - **Calculated columns**: work out a value from other columns, such as `[Price]*[Count]` or `IF([In stock]<5,"Order more","Enough")`, with more than 30 functions. The answer for your first item shows while you type, and a sum that cannot be done says why.
 - **Long text, Place and Picture columns**: pictures show in the list and on the cards of the Gallery, and stay on this computer.
 - **Reminders** (Ctrl+Shift+R): get a message on this computer some days before a date in the list. They come while Brightdesk Lists is open, and a missed one comes the next time you open it.
@@ -106,6 +107,7 @@ These are configured build targets, not confirmation that a package has passed i
 - **Keyboard shortcuts** to add items, move through the grid and copy from the item above, with the whole list under F1.
 - **More keyboard shortcuts**: email the list, F12 for Save as or export, Ctrl+W to close, and Alt+` to start dictation.
 - Email your work as text, or save a PDF to attach. Lists opens your own email program; you choose who it goes to and press Send.
+- **Updates wait for you.** Lists never downloads or installs an update by itself. Choose **Download update**, then **Restart to install** when you are ready. Without internet only the update check stops; your lists keep working.
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
 - See items in a Calendar by their first date column, or in a Gallery of cards. Drag an item to another day to change its date, or double-click a day to add an item.
 - Choose a column heading to sort by it or to group items by it.
@@ -200,7 +202,7 @@ The installer includes the Brightdesk Voice engine, which is compiled during the
 
 ### Installer icon
 
-The Windows, macOS and Linux installers use `assets/branding/icons/lists.svg`. Before, they carried the default Electron icon.
+The Windows, macOS and Linux installers use the icon files in `installer/icons/`, made from `assets/branding/icons/lists.svg`. Sizes up to 48 pixels use a simpler drawing, so the icon stays clear on a taskbar. The finished installers still need to be looked at on a real Windows, macOS and Linux computer.
 
 ### Recent work
 

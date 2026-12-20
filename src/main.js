@@ -23,6 +23,7 @@ const { BUILTIN_LANGUAGES, validateLanguagePack, getBuiltinLanguage } = require(
 const { DictionaryService } = require('./dictionary-service');
 const { createVoiceManagerHost } = require('@brightdesk/voice/electron/voice-manager');
 const { PRODUCT_SLUGS, createDesktopDownload } = require('./desktop-downloads');
+const { getUpdaterPreferences } = require('./update-policy');
 let mainWindow;
 let agreementWindow;
 let termsAccepted = false;
@@ -296,16 +297,14 @@ function initUpdater() {
   }
   try {
     ({ autoUpdater } = require('electron-updater'));
-    autoUpdater.autoDownload = true;
-    autoUpdater.autoInstallOnAppQuit = true;
+    Object.assign(autoUpdater, getUpdaterPreferences());
     autoUpdater.allowUnverifiedLinuxPackages = false;
-    autoUpdater.on('checking-for-update', () => sendUpdateState({ status: 'checking', message: 'Checking for updates…' }));
-    autoUpdater.on('update-available', info => sendUpdateState({ status: 'available', message: `Brightdesk ${info.version} is available. Downloading the suite and updated product features automatically…` }));
-    autoUpdater.on('update-not-available', () => sendUpdateState({ status: 'current', message: 'Brightdesk is up to date.' }));
-    autoUpdater.on('download-progress', p => sendUpdateState({ status: 'downloading', message: `Downloading update: ${Math.round(p.percent)}%` }));
-    autoUpdater.on('update-downloaded', info => sendUpdateState({ status: 'downloaded', message: `Brightdesk ${info.version} and its updated product features are ready. Restart to apply the update.` }));
-    autoUpdater.on('error', err => sendUpdateState({ status: 'error', message: err.message || 'Update check failed.' }));
-    /* The suite installer contains the product features. A suite release updates the desktop software and its changed components together. */
+    autoUpdater.on('checking-for-update', () => sendUpdateState({ status: 'checking', message: 'Checking for Brightdesk Lists updates…' }));
+    autoUpdater.on('update-available', info => sendUpdateState({ status: 'available', message: `Brightdesk Lists ${info.version} is available. Download the update when you are ready.` }));
+    autoUpdater.on('update-not-available', () => sendUpdateState({ status: 'current', message: 'Brightdesk Lists is up to date.' }));
+    autoUpdater.on('download-progress', p => sendUpdateState({ status: 'downloading', message: `Downloading Brightdesk Lists update: ${Math.round(p.percent)}%` }));
+    autoUpdater.on('update-downloaded', info => sendUpdateState({ status: 'downloaded', message: `Brightdesk Lists ${info.version} has been downloaded. Restart to install it.` }));
+    autoUpdater.on('error', err => sendUpdateState({ status: 'error', message: err.message || 'Brightdesk Lists update check or download failed.' }));
     setTimeout(() => checkForUpdates({ quiet: true, force: true }), 12000);
     setInterval(() => checkForUpdates({ quiet: true, force: true }), 6 * 60 * 60 * 1000);
   } catch (error) { sendUpdateState({ status: 'unavailable', message: 'Update service is not configured in this build.' }); }

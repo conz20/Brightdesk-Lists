@@ -12,6 +12,7 @@
     "node": "26.14.0"
   },
   "scripts": {
+    "templates:pictures": "electron scripts/take-template-pictures.js",
     "check:node": "node scripts/check-node26.js",
     "start": "electron .",
     "test": "node --test",
@@ -101,7 +102,7 @@
         "nsis"
       ],
       "artifactName": "Brightdesk-Lists-Setup-${version}-${arch}.${ext}",
-      "icon": "assets/branding/icons/lists.svg"
+      "icon": "installer/icons/icon.ico"
     },
     "nsis": {
       "oneClick": false,
@@ -118,7 +119,7 @@
       ],
       "category": "public.app-category.productivity",
       "artifactName": "Brightdesk-Lists-${version}-${arch}.${ext}",
-      "icon": "assets/branding/icons/lists.svg"
+      "icon": "installer/icons/icon.icns"
     },
     "dmg": {
       "sign": false
@@ -130,7 +131,7 @@
       ],
       "category": "Office",
       "artifactName": "brightdesk-lists-${version}-${arch}.${ext}",
-      "icon": "assets/branding/icons/lists.svg"
+      "icon": "installer/icons/linux"
     },
     "appImage": {
       "artifactName": "Brightdesk-${version}-${arch}.${ext}"
