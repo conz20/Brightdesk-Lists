@@ -67,4 +67,17 @@ Linux x64 was therefore checked by hand with Node.js 26.14.0, Rust 1.97.0 and El
 
 Benchmark on Linux x64 (two cores): Local record search: Rust 10.58x faster. Same result.
 
-**Not shown by these builds:** running the installer itself, upgrading, removing, and the offline and reconnection tests in section 8 of the contract.
+## Installed product evidence, 20 December 2026
+
+`node scripts/verify-installer.js <win|mac|linux> <installer folder>` installs the finished installer, makes work through the product's own window with the internet cut off, ends the program without warning, opens it again, loses and regains the connection, installs again over the top, checks the work is still there, and uninstalls. Node.js 26.14.0, Electron 45.8.0.
+
+| System | Result |
+| --- | --- |
+| Linux x64, deb and AppImage, built and run locally (Ubuntu 24.04) | Passed |
+| Windows and macOS installers | Outstanding: runs in this repository's installer job |
+
+The internet is replaced by a local stand-in that records every request made by the windows and by the program behind them. Nothing was requested until new fonts were asked for, and then only `raw.githubusercontent.com` was contacted. Automatic updates stay switched off until a release exists.
+
+A Rust module that was cut short ended the whole program on Linux. Its length is now checked before loading, and the JavaScript version takes over. Planner, Lists and Forms were opened with the module missing and made for another processor; Planner and Lists also with it cut short after the fix.
+
+**Still outstanding:** upgrading from an older version (no earlier release exists, so the same version was installed again), an internet connection that is slow or drops part-way through a font download, and import and export of files while offline.
