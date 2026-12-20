@@ -74,10 +74,10 @@ Benchmark on Linux x64 (two cores): Local record search: Rust 10.58x faster. Sam
 | System | Result |
 | --- | --- |
 | Linux x64, deb and AppImage, built and run locally (Ubuntu 24.04) | Passed |
-| Windows and macOS installers | Outstanding: runs in this repository's installer job |
+| Windows and macOS | Outstanding: GitHub does not start jobs for this repository until a billing problem is solved |
 
 The internet is replaced by a local stand-in that records every request made by the windows and by the program behind them. Nothing was requested until new fonts were asked for, and then only `raw.githubusercontent.com` was contacted. Automatic updates stay switched off until a release exists.
 
 A Rust module that was cut short ended the whole program on Linux. Its length is now checked before loading, and the JavaScript version takes over. Planner, Lists and Forms were opened with the module missing and made for another processor; Planner and Lists also with it cut short after the fix.
 
-**Still outstanding:** upgrading from an older version (no earlier release exists, so the same version was installed again), an internet connection that is slow or drops part-way through a font download, and import and export of files while offline.
+**Still outstanding:** upgrading from an older version (no earlier release exists, so the same version was installed again), Intel Macs, and importing and exporting files through the installed window while offline. With every network connection removed from the test computer, the full test suite passes, including a font download that drops halfway.
