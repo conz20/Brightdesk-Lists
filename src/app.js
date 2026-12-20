@@ -491,7 +491,7 @@ function renderListsWorkspace() {
     columns.forEach(column => { const td = document.createElement('td'); td.textContent = window.BrightdeskListsService.show(column, item.values[column.id]); tr.append(td); });
     const actions = document.createElement('td');
     const edit = document.createElement('button'); edit.type='button'; edit.className='lists-row-action'; edit.textContent='Edit'; edit.addEventListener('click',()=>openListRecordForm(item)); actions.append(edit);
-    const remove = document.createElement('button'); remove.type='button'; remove.className='lists-row-action danger'; remove.textContent='Delete'; remove.addEventListener('click',()=>{if(!confirm('Delete this record?'))return;const next=window.BrightdeskListsService.deleteItem(list,item.id);replaceCurrentList(next);}); actions.append(remove);
+    const remove = document.createElement('button'); remove.type='button'; remove.className='lists-row-action danger'; remove.textContent='Delete'; remove.addEventListener('click',()=>{const next=window.BrightdeskListsService.deleteItem(list,item.id);replaceCurrentList(next);window.BrightdeskFrame?.showMessage?.('Moved to the recycle bin');}); actions.append(remove);
     tr.append(actions); body.append(tr);
   });
   if (!filtered.length) { const tr=document.createElement('tr'),td=document.createElement('td'); td.colSpan=columns.length+1; td.className='lists-no-records'; td.textContent=list.items.length?'No records match these filters.':'No records yet. Add your first record above.'; tr.append(td); body.append(tr); }
@@ -515,24 +515,25 @@ function openListRecordForm(item=null) {
   });
   const save=document.createElement('button');save.type='submit';save.className='primary';save.textContent=item?'Save changes':'Add record';form.append(save);
   const cancel=document.createElement('button');cancel.type='button';cancel.className='secondary';cancel.textContent='Cancel';cancel.addEventListener('click',()=>{form.hidden=true;});form.append(cancel);
+  form.oninput=form.onchange=null;window.BrightdeskListsItems?.watchForm(form,list);
   form.dataset.itemId=item?.id||'';form.hidden=false;
 }
 function saveListRecord(event) {
   event.preventDefault();const list=currentList();if(!list)return;
   try { const values={};list.columns.forEach(column=>{values[column.id]=window.BrightdeskListsFields.read($('lists-record-form').elements.namedItem(column.id));});
     const itemId=$('lists-record-form').dataset.itemId;
-    const next=itemId?window.BrightdeskListsService.updateItem(list,itemId,{values}):window.BrightdeskListsService.addItem(list,{values});
+    const next=itemId?window.BrightdeskListsService.updateItem(list,itemId,{values}):window.BrightdeskListsService.addItem(list,{values},{folder:window.BrightdeskListsLook.now.folder});
     $('lists-record-form').hidden=true;replaceCurrentList(next);
-  } catch(error) {$('lists-status').textContent=error.message;}
+  } catch(error) {$('lists-status').textContent=error.message;window.BrightdeskListsItems?.showProblem($('lists-record-form'),error.message);}
 }
 function addBrightdeskListColumn(event) {
   event.preventDefault();const list=currentList();if(!list)return;
   try { const name=$('lists-column-name').value;const type=$('lists-column-type').value;const options=$('lists-column-options').value.split(',').map(v=>v.trim()).filter(Boolean);
-    const next=window.BrightdeskListsService.addColumn(list,{name,type,options,...window.BrightdeskProductWindow?.readCalculation?.(),currency:$('lists-column-currency').value,required:$('lists-column-required').checked});$('lists-column-form').reset();replaceCurrentList(next);
-  } catch(error) {$('lists-status').textContent=error.message;}
+    const next=window.BrightdeskListsService.addColumn(list,{name,type,options,...window.BrightdeskProductWindow?.readCalculation?.(),currency:$('lists-column-currency').value,required:$('lists-column-required').checked});$('lists-column-form').reset();window.BrightdeskListsItems?.showProblem($('lists-column-form'),'');replaceCurrentList(next);
+  } catch(error) {$('lists-status').textContent=error.message;window.BrightdeskListsItems?.showProblem($('lists-column-form'),error.message);}
 }
 async function renameCurrentList() { const list=currentList();if(!list)return;const title=window.BrightdeskFrame?.isStarted()?await window.BrightdeskFrame.ask('List name',list.title):prompt('List name',list.title);if(title===null)return;try{replaceCurrentList(window.BrightdeskListsService.renameList(list,title));}catch(error){$('lists-status').textContent=error.message;} }
-function deleteCurrentList() { const list=currentList();if(!list||!confirm(`Delete the list “${list.title}” and all its records?`))return;const lists=allLists();activeDoc().lists=lists.filter(item=>item.id!==list.id);selectedListId=null;saveLists();renderListsWorkspace(); }
+function deleteCurrentList() { const list=currentList();if(!list||!confirm(`Move the list “${list.title}” and its items to the recycle bin?`))return;const lists=allLists();activeDoc().listBin=[...(activeDoc().listBin||[]),{list,at:new Date().toISOString()}];activeDoc().lists=lists.filter(item=>item.id!==list.id);selectedListId=null;saveLists();renderListsWorkspace(); }
 
 function renderGenericWorkspace() {
   const doc = activeDoc();

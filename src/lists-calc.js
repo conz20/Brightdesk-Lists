@@ -292,6 +292,7 @@
   function columnCalled(name, columns) {
     const wanted = name.toLocaleLowerCase();
     const column = columns.find(item => item.name.trim().toLocaleLowerCase() === wanted) ?? fail(`There is no column called ${name}.`);
+    if (column.type === 'lookup') return fail(`${column.name} points at another list, so it cannot be used here.`);
     return column.type === 'picture' ? fail(`${column.name} holds pictures, so it cannot be used here.`) : column;
   }
   // Makes one calculation ready for many items. The columns are looked up once.

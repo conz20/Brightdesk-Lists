@@ -25,7 +25,8 @@ window.BrightdeskListsLook = (() => {
     sort: null,
     filters: [],
     hidden: [],
-    view: null
+    view: null,
+    folder: ''
   });
   const now = { listId: null, ...plain() };
 
@@ -38,9 +39,15 @@ window.BrightdeskListsLook = (() => {
     follow(list);
     return list.columns.filter((column, index) => index === 0 || !now.hidden.includes(column.id));
   }
+  // Folders are for looking around. A search, a filter or a group always looks in all of them.
+  function hasFolders() {
+    return now.kind === 'items' && !now.filters.length && !now.group && !listQuery && !listStatusFilter;
+  }
   function items(list, found) {
     follow(list);
-    const fit = service.fitting(list, found, now.filters);
+    if (now.folder && !(list.folders || []).some(folder => folder.id === now.folder)) now.folder = '';
+    const here = hasFolders() ? service.inFolder(list, found, now.folder) : found;
+    const fit = service.fitting(list, here, now.filters);
     return now.sort ? service.sortItems(fit, now.sort.column, now.sort.direction) : fit;
   }
 
@@ -183,7 +190,7 @@ window.BrightdeskListsLook = (() => {
         const plainColumn = {
           ...column,
           required: false,
-          type: ['person', 'location', 'memo'].includes(service.kindOf(column)) ? 'text' : service.kindOf(column)
+          type: ['person', 'location', 'memo', 'lookup'].includes(service.kindOf(column)) ? 'text' : service.kindOf(column)
         };
         const [box] = window.BrightdeskListsFields.make(plainColumn, test.value ?? '', list);
         box.setAttribute('aria-label', `Value of test ${at}`);
@@ -341,5 +348,5 @@ window.BrightdeskListsLook = (() => {
     };
   }
 
-  return Object.freeze({ now, columns, items, create });
+  return Object.freeze({ now, columns, items, hasFolders, create });
 })();

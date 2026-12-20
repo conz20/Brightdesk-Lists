@@ -45,7 +45,11 @@
       entries: [
         { keys: 'Mod+N', does: 'Add new item', press: 'Add new item' },
         { keys: 'Mod+E', does: 'Edit in grid view or stop', press: ['Edit in grid view', 'Exit grid view'] },
-        { keys: 'Mod+F', does: 'Search this list', run: () => document.querySelector('.bd-search').focus() }
+        { keys: 'Mod+F', does: 'Search this list', run: () => document.querySelector('.bd-search').focus() },
+        { keys: 'Mod+Shift+M', does: 'Change the chosen items', run: () => BrightdeskProductWindow.items().changeChosen() },
+        { keys: 'Mod+Delete', does: 'Delete the chosen items', run: () => BrightdeskProductWindow.items().deleteChosen() },
+        { keys: 'Mod+Shift+F', does: 'New folder', run: () => void BrightdeskProductWindow.items().newFolder() },
+        { keys: 'Mod+Shift+B', does: 'Recycle bin', run: () => BrightdeskProductWindow.items().toggleBin() }
       ]
     },
     {
