@@ -73,9 +73,11 @@ Benchmark on Linux x64 (two cores): Local record search: Rust 10.58x faster. Sam
 
 | System | Result |
 | --- | --- |
-| Linux x64, deb and AppImage, built and run locally (Ubuntu 24.04) | Passed |
-| Building the Rust module on a computer that never built it before | Failed at first: the script built into one folder and looked in another, so it stopped, or took an older module. Fixed; the line above was repeated from a completely fresh build |
-| Windows and macOS | Outstanding: GitHub can run these now that the project is public |
+| Windows Server 2025 x64, installer, commit `e4f203d`, [GitHub job 156225453631](https://github.com/conz20/Brightdesk-Lists/actions/jobs/156225453631) | Passed |
+| macOS arm64, disk image and package, commit `e4f203d`, [GitHub job 156225453602](https://github.com/conz20/Brightdesk-Lists/actions/jobs/156225453602) | Passed |
+| Linux x64, deb and AppImage, commit `e4f203d`, [GitHub job 156225453698](https://github.com/conz20/Brightdesk-Lists/actions/jobs/156225453698) | Passed |
+| Later merges of `main`, on Linux x64 from the source | Full test suite, required Rust and offline use passed; the installers are built and tested again in the pull request |
+| macOS on Intel processors | Outstanding: GitHub's free Macs are Apple silicon; the universal build is not yet run on an Intel Mac |
 
 The internet is replaced by a local stand-in that records every request made by the windows and by the program behind them. Nothing was requested until new fonts were asked for, and then only `raw.githubusercontent.com` was contacted. Automatic updates stay switched off until a release exists.
 
