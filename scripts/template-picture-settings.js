@@ -1,6 +1,9 @@
 // What to photograph for the New page of Brightdesk Lists.
 'use strict';
 
+// Gives the usual name when one is asked for, like a person would.
+const answer = "await new Promise(done => setTimeout(done, 400)); document.querySelector('dialog[open] form')?.requestSubmit(); await new Promise(done => setTimeout(done, 500));";
+
 module.exports = {
   // The empty file asks for a name first: give the usual one and press Create, like a person would.
   blank: `(async () => {
@@ -15,6 +18,7 @@ module.exports = {
     return 1;
   })()`,
   items: require('../src/lists-templates').items,
+  starts: [{ id: 'list-from-file', file: { name: 'Furniture.csv', text: ['Item,Room,Bought,Price', 'Desk,Office,2026-03-02,420', 'Lamp,Office,2026-03-09,65', 'Sofa,Lounge,2026-04-11,980', 'Bookcase,Lounge,2026-04-18,240', 'Kettle,Kitchen,2026-05-02,45'].join('\n') }, steps: `(async () => { ${answer} return 1; })()` }],
   themes: ['light', 'dark'],
   theme: () => "localStorage.setItem('brightdesk-window-theme', 'system'); 1",
   width: 1440,

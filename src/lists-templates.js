@@ -352,6 +352,79 @@
       ],
       rules: [colour('score', 'least', 'red', '15'), colour('score', 'least', 'amber', '6')],
       reminders: [remind('review', 0)]
+    },
+    {
+      id: 'recipes',
+      drawing: 'paper',
+      name: 'Recipes',
+      about: 'Dishes you want to cook again, with time, people and stars.',
+      group: 'Home',
+      more: 'Keep the dishes you like in one list, and find something for tonight in a moment.',
+      inside: ['A view by meal and a view with pictures', 'A view with the quickest dishes first', 'Dishes with five stars turn green'],
+      words: 'cooking food dinner kitchen',
+      columns: [
+        { name: 'Dish' },
+        column('picture', 'Picture', 'picture'),
+        choice('kind', 'Meal', 'Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Snack'),
+        column('minutes', 'Minutes', 'number'),
+        column('people', 'For how many', 'number'),
+        column('stars', 'Stars', 'number'),
+        column('about', 'What you need', 'memo')
+      ],
+      views: [
+        view('By meal', 'items', { group: 'kind' }),
+        view('Quickest first', 'items', { sort: { column: 'minutes', direction: 'asc' } }),
+        view('With pictures', 'gallery')
+      ],
+      rules: [colour('stars', 'least', 'green', '5')]
+    },
+    {
+      id: 'gifts',
+      drawing: 'home',
+      name: 'Gift ideas',
+      about: 'What to give, to whom and by when.',
+      group: 'Home',
+      more: 'Write down ideas for presents all year, and never miss a birthday.',
+      inside: ['A board from idea to wrapped', 'A calendar of birthdays', 'A reminder ten days before'],
+      words: 'birthday christmas presents family',
+      columns: [
+        { name: 'Gift' },
+        column('who', 'For', 'person'),
+        column('day', 'Give it on', 'date'),
+        choice('why', 'Occasion', 'Birthday', 'Wedding', 'Holiday', 'Thank you', 'Just because'),
+        column('price', 'Price', 'currency'),
+        choice('stage', 'State', 'Idea', 'Ordered', 'At home', 'Wrapped'),
+        column('about', 'Notes', 'memo')
+      ],
+      views: [view('By state', 'board'), view('Calendar', 'calendar')],
+      rules: [colour('stage', 'is', 'green', 'Wrapped'), colour('day', 'late', 'red')],
+      reminders: [remind('day', 10)]
+    },
+    {
+      id: 'visitors',
+      drawing: 'people',
+      name: 'Visitors',
+      about: 'Who visits, whom they see, and when they come and go.',
+      group: 'Business',
+      more: 'Know who is in the building today, whom they are visiting and who still has a badge.',
+      inside: ['A view by day and a calendar', 'Who has a badge', 'Visitors of today stand out'],
+      words: 'reception guests front desk sign in',
+      columns: [
+        { name: 'Visitor' },
+        column('work', 'Company'),
+        column('who', 'Visits', 'person'),
+        column('day', 'Day', 'date'),
+        column('from', 'Arrives at'),
+        column('to', 'Leaves at'),
+        column('badge', 'Has a badge', 'yesno'),
+        column('about', 'Notes', 'memo')
+      ],
+      views: [
+        view('By day', 'items', { group: 'day', sort: { column: 'from', direction: 'asc' } }),
+        view('With a badge', 'items', { filters: [{ column: 'badge', is: 'yes', value: '' }] }),
+        view('Calendar', 'calendar')
+      ],
+      rules: [colour('day', 'today', 'teal', '', true)]
     }
   ];
 
