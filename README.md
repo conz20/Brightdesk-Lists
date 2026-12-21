@@ -196,6 +196,8 @@ Brightdesk is an independent product; these source imports do not imply Microsof
 
 `scripts/build-app.js` starts electron-builder's own CLI with the running Node.js binary rather than `npx` through a shell, so installer builds on Windows also work from folders whose paths contain spaces or shell characters. `tests/build-app-invocation.test.js` covers this.
 
+electron-builder's macOS signing tools use `plist`, which is overridden to **5.2.2** for [GHSA-rwwr-mcmf-whxp](https://github.com/advisories/GHSA-rwwr-mcmf-whxp) (uncontrolled recursion in its binary property-list parser, fixed in 5.0.1). plist 5 is an ES module; Node.js 26 loads it from those CommonJS tools. `tests/plist-override.test.js` checks the lockfile and that property lists still read and write. Regenerating the lockfile also removed leftover entries that no package depends on any more. macOS signing itself has not been run with plist 5 yet.
+
 ### Spelling dictionaries and the network
 
 On Windows and Linux, Electron's built-in spell checker used to download dictionaries from a Google server when the program opened. `src/spellcheck-network.js` stops that. The automatic red underlines therefore no longer appear there. Spelling can be checked only with a dictionary installed through Brightdesk, and no Brightdesk dictionary pack has been released yet. macOS keeps its own spell checker.
