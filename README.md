@@ -47,6 +47,20 @@ This product bundles the canonical Brightdesk motion stylesheet locally at `src/
 
 The stylesheet is packaged with the desktop product and does not load from GitHub or another network service at runtime. The `prefers-reduced-motion: reduce` setting disables the shared transitions and spinner animation. Motion does not replace keyboard focus, accessibility semantics or component-specific state handling.
 
+## Languages
+
+The Lists window, with its toolbar, menus, panes, pop-up windows and File area, can be shown in 16 languages: English (Australia), Arabic, Chinese (Simplified and Traditional), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish, Turkish and Vietnamese.
+
+- The first time it opens, Lists uses the language of the computer when it is one of these, and English otherwise. Another language can be chosen under Help, Languages. It works at once and needs no internet.
+- List names, columns, choices, views and items stay as you typed them, even a column called "Filter" or an item that says "Done".
+- Command search finds a command by its name in the chosen language and by its English name. Keyboard shortcuts are the same in every language.
+- **Not yet read by native speakers.** The translations were written by an AI assistant. Corrections are welcome.
+- **Still in English:** the columns and example items of the ready-made lists, longer button tips and most messages.
+- In Arabic the window runs from right to left.
+- The Home page, with its templates and the start-up setting in Options, is translated too.
+
+The words are in `src/window-words/`, one file for each language, and `src/window-words.js` shows them. The tests fail when a word, or a blank such as `{count}`, is missing.
+
 ## Fonts and text sizes
 
 The Font and Font size boxes are drop-down lists you can scroll through or type in. Choose a font and size for each list. They are saved with the list and do not change its records.
@@ -89,6 +103,8 @@ These are configured build targets, not confirmation that a package has passed i
 - **Bring in a CSV or Excel file** (Import, or Ctrl+Shift+O): each line becomes an item, and Lists works out which columns are numbers, money, dates, choices, people or ticks. Change any of them before the list is made. Files up to 50 MB can be read; a list that does not fit on the computer is refused and nothing is changed.
 - **Ready-made lists**: New list offers 12 to start from, such as Stock and supplies, Work progress, Costs and bills, Contacts and Trips. Each has its own columns, views, colours and reminders. Start empty or with a few examples. You can also copy the columns of one of your own lists.
 - **Templates with real pictures**: 12 ready-made lists (work, problems, stock, equipment, contacts, an event, a new starter, hiring, content, trips, costs and risks) on the Home and New pages, with a few example items if you want them. Examples never set off a reminder. Search or choose a group, look at a large picture, then press Create. The pictures are taken from Brightdesk Lists itself, in light and dark, so they show what opens. They come with the product and work offline.
+- **Opens on Home, like Word**: the window starts on the Home page, with a blank file, the template pictures and recent work. Back or Esc goes straight to your work, and File > Options > Start up turns this off. `tests/start-on-home.test.js` covers it.
+- **A real picture of the empty file**: like Word, the empty file is the first card among the templates on Home and New, with a picture of what opens, taken from the product itself in light and dark. `npm run templates:pictures blank` takes it again.
 - **Calculated columns**: work out a value from other columns, such as `[Price]*[Count]` or `IF([In stock]<5,"Order more","Enough")`, with more than 30 functions. The answer for your first item shows while you type, and a sum that cannot be done says why.
 - **Long text, Place and Picture columns**: pictures show in the list and on the cards of the Gallery, and stay on this computer.
 - **Reminders** (Ctrl+Shift+R): get a message on this computer some days before a date in the list. They come while Brightdesk Lists is open, and a missed one comes the next time you open it.
@@ -202,7 +218,7 @@ The installer includes the Brightdesk Voice engine, which is compiled during the
 
 ### Installer icon
 
-The Windows, macOS and Linux installers use the icon files in `installer/icons/`, made from `assets/branding/icons/lists.svg`. Sizes up to 48 pixels use a simpler drawing, so the icon stays clear on a taskbar. The finished installers still need to be looked at on a real Windows, macOS and Linux computer.
+The Windows, macOS and Linux installers use the icon files in `installer/icons/`, made from `assets/branding/icons/lists.svg`. Sizes up to 48 pixels use a simpler drawing, so the icon stays clear on a taskbar. The finished installers still need to be looked at on a real Windows, macOS and Linux computer. The small Brightdesk logo, `assets/branding/mark.svg`, matches the new Brightdesk Office Suite icon: the same four panels on a deep ink tile.
 
 ### Recent work
 
