@@ -11190,6 +11190,7 @@ Imported voice models and their Synth, HuBERT, RMVPE, retrieval-index and traini
 Upstream source: https://github.com/MosRat/vocal-fast-rs/tree/5ffc3637f27af1cf74f57394a81a1096106adc48
 oneDNN source: https://github.com/uxlfoundation/oneDNN/tree/4db284662a37cf46401655b5ee99391d9de52c00
 
+
 ## Ready-made templates: words and figures from WordCraft
 
 Some ready-made templates carry words or figures adapted from WordCraft (https://github.com/storytold/wordcraft).
