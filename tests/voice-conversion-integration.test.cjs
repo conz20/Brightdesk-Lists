@@ -1,0 +1,9 @@
+'use strict';
+const normaliseGitUrl = value => value.replace(/^git\+ssh:\/\/git@github\.com\//, 'git+https://github.com/');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),test=require('node:test');const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),pkg=JSON.parse(read('package.json')),lock=JSON.parse(read('package-lock.json'));const rev='d4e58376eee41178a3e6e9a25a738945d897b46d',dep=`git+https://github.com/conz20/Brightdesk-Voice.git#${rev}`;
+test('Lists pins the shared immutable Voice runtime',()=>{assert.equal(normaliseGitUrl(pkg.dependencies['@brightdesk/voice']), dep);assert.equal(normaliseGitUrl(lock.packages[''].dependencies['@brightdesk/voice']), dep);assert.equal(normaliseGitUrl(lock.packages['node_modules/@brightdesk/voice'].resolved), dep);});
+test('Electron main owns and disposes the voice manager',()=>{const m=read('src/main.js');assert.match(m,/createVoiceManagerHost\(/);assert.match(m,/voiceManagerHost\?\.dispose\(\)/);});
+test('preload exposes the fixed manager launcher',()=>assert.match(read('src/preload.js'),/openVoiceConversion:\s*\(\)\s*=>\s*ipcRenderer\.invoke\('brightdesk:voice-conversion:open-manager'\)/));
+test('Lists sidebar exposes the conversion manager',()=>{assert.match(read('src/index.html'),/id="manage-voice-conversion"/);assert.match(read('src/app.js'),/window\.brightdesk\.openVoiceConversion\(\)/);});
+test('installer stages the pinned native RVC host and oneDNN',()=>{const c=read('electron-builder.app.config.js');assert.match(c,/prepareNativeHost\(/);assert.match(c,/release\/voice-native-host/);assert.match(c,/to:\s*'native-host'/);});
+test('licence verifier includes runtime and source voice obligations',()=>{const c=read('scripts/verify-licenses.js');assert.match(c,/requiredVoiceDependency/);assert.match(c,/BUNDLED_VOICE_NOTICE_LINES/);assert.match(c,/source-voice permission/);});

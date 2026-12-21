@@ -958,6 +958,12 @@ function setApp(app){if((launchAppId && app !== launchAppId) || !(configs[app] |
 document.querySelectorAll('.nav[data-app]').forEach(btn=>btn.addEventListener('click',()=>setApp(btn.dataset.app)));
 $('manage-apps').addEventListener('click',()=>{if (launchAppId) return; state.view='manager';render();});
 $('manage-languages').addEventListener('click',openLanguageManager);
+$('manage-voice-conversion').addEventListener('click', async () => {
+  const button = $('manage-voice-conversion'); button.disabled = true;
+  try { await window.brightdesk.openVoiceConversion(); }
+  catch (error) { alert('Brightdesk Voice could not open: ' + (error?.message || 'conversion-failed')); }
+  finally { button.disabled = false; }
+});
 $('display-language').addEventListener('change',event=>changeDisplayLanguage(event.target.value));
 $('proofing-language').addEventListener('change',event=>changeProofingLanguage(event.target.value));
 $('dictionary-search').addEventListener('input',renderAvailableDictionaryCatalogue);
@@ -1060,12 +1066,25 @@ window.brightdesk.onUpdateState?.(updateState => {
   const loading = updateState.status === 'checking' || updateState.status === 'downloading';
   setUpdateMessage(updateState.message, loading);
   if (updateState.status === 'available') {
-    setUpdateMessage(updateState.message);
+    const button = document.createElement('button');
+    button.className = 'text-button';
+    button.textContent = t('common.updateDownload');
+    button.onclick = async () => {
+      button.disabled = true;
+      setUpdateMessage(t('common.updateDownloadStarting'), true);
+      try {
+        const result = await window.brightdesk.downloadUpdate();
+        if (!result?.ok) throw new Error(result?.message || 'The update could not be downloaded.');
+      } catch (error) {
+        setUpdateMessage(t('common.updateActionFailed') + ' ' + error.message);
+      }
+    };
+    $('update-message').append(' ', button);
   }
   if (updateState.status === 'downloaded') {
     const button = document.createElement('button');
     button.className = 'text-button';
-    button.textContent = t('common.restartInstall');
+    button.textContent = t('common.updateInstall');
     button.onclick = () => window.brightdesk.installUpdate();
     $('update-message').append(' ', button);
   }

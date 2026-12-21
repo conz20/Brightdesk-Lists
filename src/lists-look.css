@@ -59,6 +59,8 @@ html.bd-lists .lists-new-cards { display: grid; grid-template-columns: repeat(au
 html.bd-lists .bd-dialog .lists-new-card { display: flex; align-items: flex-start; gap: 11px; height: auto; min-height: 66px; padding: 11px 12px; text-align: left; white-space: normal; }
 html.bd-lists .lists-new-card svg { flex: none; margin-top: 1px; color: var(--bd-accent2); }
 html.bd-lists .lists-new-card span { display: grid; gap: 2px; }
+html.bd-lists .bd-dialog .lists-new-card.has-picture { display: grid; align-content: start; gap: 8px; padding: 7px 7px 10px; }
+html.bd-lists .lists-new-card img { display: block; box-sizing: border-box; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top left; border: 1px solid var(--bd-rule); border-radius: 4px; }
 html.bd-lists .lists-new-card b { font-weight: 600; }
 html.bd-lists .lists-new-card small { color: var(--bd-quiet); font-size: 12.5px; line-height: 1.35; }
 html.bd-lists .bd-dialog .lists-new-card:hover { background: var(--bd-hover); }

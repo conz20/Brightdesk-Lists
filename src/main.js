@@ -21,7 +21,9 @@ const fs = require('node:fs/promises');
 const { openOfficeFile, exportOfficeFile, cleanFileName, ensureExtension } = require('./file-service');
 const { BUILTIN_LANGUAGES, validateLanguagePack, getBuiltinLanguage } = require('./language-service');
 const { DictionaryService } = require('./dictionary-service');
+const { createVoiceManagerHost } = require('@brightdesk/voice/electron/voice-manager');
 const { PRODUCT_SLUGS, createDesktopDownload } = require('./desktop-downloads');
+const { getUpdaterPreferences } = require('./update-policy');
 let mainWindow;
 let agreementWindow;
 let termsAccepted = false;
@@ -30,6 +32,7 @@ const updatePublishingConfigured = Array.isArray(packageConfig.build?.publish) &
 let updateCheckInProgress = false;
 let lastUpdateCheckAt = 0;
 let dictionaryService;
+let voiceManagerHost;
 const productNames = {
   pages: 'Pages', sheets: 'Sheets', slides: 'Decks', notes: 'Notes',
   database: 'Database', forms: 'Forms', lists: 'Lists', planner: 'Planner',
@@ -335,16 +338,14 @@ function initUpdater() {
   }
   try {
     ({ autoUpdater } = require('electron-updater'));
-    autoUpdater.autoDownload = true;
-    autoUpdater.autoInstallOnAppQuit = true;
+    Object.assign(autoUpdater, getUpdaterPreferences());
     autoUpdater.allowUnverifiedLinuxPackages = false;
-    autoUpdater.on('checking-for-update', () => sendUpdateState({ status: 'checking', message: 'Checking for updates…' }));
-    autoUpdater.on('update-available', info => sendUpdateState({ status: 'available', message: `Brightdesk ${info.version} is available. Downloading the suite and updated product features automatically…` }));
-    autoUpdater.on('update-not-available', () => sendUpdateState({ status: 'current', message: 'Brightdesk is up to date.' }));
-    autoUpdater.on('download-progress', p => sendUpdateState({ status: 'downloading', message: `Downloading update: ${Math.round(p.percent)}%` }));
-    autoUpdater.on('update-downloaded', info => sendUpdateState({ status: 'downloaded', message: `Brightdesk ${info.version} and its updated product features are ready. Restart to apply the update.` }));
-    autoUpdater.on('error', err => sendUpdateState({ status: 'error', message: err.message || 'Update check failed.' }));
-    /* The suite installer contains the product features. A suite release updates the desktop software and its changed components together. */
+    autoUpdater.on('checking-for-update', () => sendUpdateState({ status: 'checking', message: 'Checking for Brightdesk Lists updates…' }));
+    autoUpdater.on('update-available', info => sendUpdateState({ status: 'available', message: `Brightdesk Lists ${info.version} is available. Download the update when you are ready.` }));
+    autoUpdater.on('update-not-available', () => sendUpdateState({ status: 'current', message: 'Brightdesk Lists is up to date.' }));
+    autoUpdater.on('download-progress', p => sendUpdateState({ status: 'downloading', message: `Downloading Brightdesk Lists update: ${Math.round(p.percent)}%` }));
+    autoUpdater.on('update-downloaded', info => sendUpdateState({ status: 'downloaded', message: `Brightdesk Lists ${info.version} has been downloaded. Restart to install it.` }));
+    autoUpdater.on('error', err => sendUpdateState({ status: 'error', message: err.message || 'Brightdesk Lists update check or download failed.' }));
     setTimeout(() => checkForUpdates({ quiet: true, force: true }), 12000);
     setInterval(() => checkForUpdates({ quiet: true, force: true }), 6 * 60 * 60 * 1000);
   } catch (error) { sendUpdateState({ status: 'unavailable', message: 'Update service is not configured in this build.' }); }
@@ -423,5 +424,7 @@ ipcMain.handle('updates:check', async event => { if (!senderIsMain(event)) throw
 ipcMain.handle('updates:download', async event => { if (!senderIsMain(event)) throw new Error('Invalid sender.'); if (!autoUpdater) return { ok: false }; await autoUpdater.downloadUpdate(); return { ok: true }; });
 ipcMain.handle('updates:install', async event => { if (!senderIsMain(event)) throw new Error('Invalid sender.'); if (!autoUpdater) return { ok: false }; autoUpdater.quitAndInstall(); return { ok: true }; });
 
-app.whenReady().then(async () => { app.setName(packageConfig.productName || 'Brightdesk'); dictionaryService = new DictionaryService(app.getPath('userData')); Menu.setApplicationMenu(null); termsAccepted = await hasCurrentTermsAcceptance(); if (termsAccepted) { createWindow(); initUpdater(); } else { createAgreementWindow(); } app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) { if (termsAccepted) createWindow(); else createAgreementWindow(); } }); });
+app.whenReady().then(async () => { app.setName(packageConfig.productName || 'Brightdesk'); dictionaryService = new DictionaryService(app.getPath('userData')); voiceManagerHost = createVoiceManagerHost({electron,productName:'Brightdesk Lists',getMainWindow:()=>mainWindow});
+Menu.setApplicationMenu(null); termsAccepted = await hasCurrentTermsAcceptance(); if (termsAccepted) { createWindow(); initUpdater(); } else { createAgreementWindow(); } app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) { if (termsAccepted) createWindow(); else createAgreementWindow(); } }); });
+app.on('before-quit', () => { void voiceManagerHost?.dispose(); });
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

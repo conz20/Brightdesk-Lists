@@ -28,7 +28,7 @@
         if (!column) return [];
         return list.items.flatMap(item => {
           const date = item.values[rule.column];
-          if (!date || isFinished(list, item)) return [];
+          if (!date || isFinished(list, item) || (item.example && item.updatedAt === item.createdAt)) return [];
           const left = days(date) - days(today);
           if (left < -LATE || left > rule.before || (left === rule.before && time < rule.time)) return [];
           const key = [list.id, item.id, rule.column, rule.before, date].join('|');

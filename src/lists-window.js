@@ -472,6 +472,15 @@
         { caption: 'New list', drawing: 'outline', pick: () => newList() },
         { caption: 'List from CSV or Excel', drawing: 'pages', pick: () => void starter.importFile() }
       ],
+      templates: {
+        items: window.BrightdeskListsTemplates.items,
+        open: (id, { examples }) => addList(window.BrightdeskListsTemplates.build(window.BrightdeskListsService, id, { withExamples: examples })),
+        examples: 'With a few example items',
+        note: 'The picture shows what opens. You can change everything, and delete the examples when you no longer need them.',
+        shape: '2 / 1',
+        width: 250,
+        first: 4
+      },
       exportCaption: 'Save this list as CSV…',
       exportFile: () => frame.saveCsv(currentList()?.title || 'List', [headings(), ...sheetRows()]),
       read: () => JSON.stringify(state.docs),
