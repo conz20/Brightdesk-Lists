@@ -289,5 +289,8 @@
   "is {value}": "為 {value}",
   "Yes": "是",
   "Add a reminder": "新增提醒",
-  "Exit grid view": "結束格狀檢視"
+  "Exit grid view": "結束格狀檢視",
+  "Start from nothing": "從零開始",
+  "Start up": "啟動",
+  "Show the Home page when Brightdesk Lists starts": "啟動 Brightdesk Lists 時顯示首頁"
 }

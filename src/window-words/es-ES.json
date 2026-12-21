@@ -289,5 +289,8 @@
   "is {value}": "es {value}",
   "Yes": "Sí",
   "Add a reminder": "Añadir un recordatorio",
-  "Exit grid view": "Salir de la vista de cuadrícula"
+  "Exit grid view": "Salir de la vista de cuadrícula",
+  "Start from nothing": "Empezar desde cero",
+  "Start up": "Inicio",
+  "Show the Home page when Brightdesk Lists starts": "Mostrar la página de inicio al abrir Brightdesk Lists"
 }

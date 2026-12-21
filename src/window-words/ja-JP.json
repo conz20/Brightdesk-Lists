@@ -289,5 +289,8 @@
   "is {value}": "が {value}",
   "Yes": "はい",
   "Add a reminder": "リマインダーを追加",
-  "Exit grid view": "グリッド ビューを終了"
+  "Exit grid view": "グリッド ビューを終了",
+  "Start from nothing": "一から始める",
+  "Start up": "起動",
+  "Show the Home page when Brightdesk Lists starts": "Brightdesk Lists の起動時にホームを表示"
 }

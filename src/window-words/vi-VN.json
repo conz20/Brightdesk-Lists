@@ -289,5 +289,8 @@
   "is {value}": "là {value}",
   "Yes": "Có",
   "Add a reminder": "Thêm lời nhắc",
-  "Exit grid view": "Thoát dạng lưới"
+  "Exit grid view": "Thoát dạng lưới",
+  "Start from nothing": "Bắt đầu từ đầu",
+  "Start up": "Khởi động",
+  "Show the Home page when Brightdesk Lists starts": "Hiện Trang chủ khi Brightdesk Lists khởi động"
 }

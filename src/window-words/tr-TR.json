@@ -289,5 +289,8 @@
   "is {value}": "{value} olan",
   "Yes": "Evet",
   "Add a reminder": "Anımsatıcı ekle",
-  "Exit grid view": "Kılavuz görünümünden çık"
+  "Exit grid view": "Kılavuz görünümünden çık",
+  "Start from nothing": "Sıfırdan başla",
+  "Start up": "Başlangıç",
+  "Show the Home page when Brightdesk Lists starts": "Brightdesk Lists başladığında ana sayfayı göster"
 }

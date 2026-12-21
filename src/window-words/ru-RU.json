@@ -289,5 +289,8 @@
   "is {value}": "равно {value}",
   "Yes": "Да",
   "Add a reminder": "Добавить напоминание",
-  "Exit grid view": "Выйти из режима сетки"
+  "Exit grid view": "Выйти из режима сетки",
+  "Start from nothing": "Начать с нуля",
+  "Start up": "Запуск",
+  "Show the Home page when Brightdesk Lists starts": "Показывать главную при запуске Brightdesk Lists"
 }

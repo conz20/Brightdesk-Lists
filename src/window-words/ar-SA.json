@@ -289,5 +289,8 @@
   "is {value}": "يساوي {value}",
   "Yes": "نعم",
   "Add a reminder": "إضافة تذكير",
-  "Exit grid view": "الخروج من طريقة عرض الشبكة"
+  "Exit grid view": "الخروج من طريقة عرض الشبكة",
+  "Start from nothing": "البدء من الصفر",
+  "Start up": "بدء التشغيل",
+  "Show the Home page when Brightdesk Lists starts": "إظهار الصفحة الرئيسية عند بدء Brightdesk Lists"
 }
