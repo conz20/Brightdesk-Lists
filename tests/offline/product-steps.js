@@ -17,7 +17,11 @@ module.exports = {
   }`,
   // Adds an item whose title is the words, through Add new item, as a person would.
   typeWords: (words) => `{
-    const addItem = [...document.querySelectorAll('button')].find(b => (b.textContent || '').trim() === 'Add new item');
+    // After a reopen the saved list is drawn a moment later on slower machines, so wait for it.
+    const findAddItem = () => [...document.querySelectorAll('button')].find(b => (b.textContent || '').trim() === 'Add new item');
+    const buttonBy = Date.now() + 20000;
+    while (!findAddItem() && Date.now() < buttonBy) await wait(200);
+    const addItem = findAddItem();
     if (!addItem) throw new Error('The Add new item button is missing.');
     addItem.click();
     const formBy = Date.now() + 10000;
