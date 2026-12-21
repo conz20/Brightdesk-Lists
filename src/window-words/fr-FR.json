@@ -289,5 +289,8 @@
   "is {value}": "est {value}",
   "Yes": "Oui",
   "Add a reminder": "Ajouter un rappel",
-  "Exit grid view": "Quitter le mode grille"
+  "Exit grid view": "Quitter le mode grille",
+  "Start from nothing": "Partir de zéro",
+  "Start up": "Démarrage",
+  "Show the Home page when Brightdesk Lists starts": "Afficher l’accueil au démarrage de Brightdesk Lists"
 }

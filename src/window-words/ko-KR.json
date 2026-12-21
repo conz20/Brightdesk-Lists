@@ -289,5 +289,8 @@
   "is {value}": "{value}임",
   "Yes": "예",
   "Add a reminder": "미리 알림 추가",
-  "Exit grid view": "격자 보기 종료"
+  "Exit grid view": "격자 보기 종료",
+  "Start from nothing": "처음부터 시작",
+  "Start up": "시작",
+  "Show the Home page when Brightdesk Lists starts": "Brightdesk Lists 시작 시 홈 표시"
 }

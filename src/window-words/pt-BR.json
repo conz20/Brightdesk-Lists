@@ -289,5 +289,8 @@
   "is {value}": "é {value}",
   "Yes": "Sim",
   "Add a reminder": "Adicionar um lembrete",
-  "Exit grid view": "Sair do modo grade"
+  "Exit grid view": "Sair do modo grade",
+  "Start from nothing": "Começar do zero",
+  "Start up": "Inicialização",
+  "Show the Home page when Brightdesk Lists starts": "Mostrar a página inicial ao abrir o Brightdesk Lists"
 }

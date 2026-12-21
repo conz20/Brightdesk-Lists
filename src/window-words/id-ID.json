@@ -289,5 +289,8 @@
   "is {value}": "adalah {value}",
   "Yes": "Ya",
   "Add a reminder": "Tambahkan pengingat",
-  "Exit grid view": "Keluar dari tampilan kisi"
+  "Exit grid view": "Keluar dari tampilan kisi",
+  "Start from nothing": "Mulai dari nol",
+  "Start up": "Saat mulai",
+  "Show the Home page when Brightdesk Lists starts": "Tampilkan Beranda saat Brightdesk Lists dimulai"
 }

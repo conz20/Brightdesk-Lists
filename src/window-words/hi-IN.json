@@ -289,5 +289,8 @@
   "is {value}": "{value} है",
   "Yes": "हाँ",
   "Add a reminder": "रिमाइंडर जोड़ें",
-  "Exit grid view": "ग्रिड दृश्य से बाहर निकलें"
+  "Exit grid view": "ग्रिड दृश्य से बाहर निकलें",
+  "Start from nothing": "शून्य से शुरू करें",
+  "Start up": "शुरुआत",
+  "Show the Home page when Brightdesk Lists starts": "Brightdesk Lists शुरू होने पर मुखपृष्ठ दिखाएँ"
 }

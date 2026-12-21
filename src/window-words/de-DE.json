@@ -289,5 +289,8 @@
   "is {value}": "ist {value}",
   "Yes": "Ja",
   "Add a reminder": "Erinnerung hinzufügen",
-  "Exit grid view": "Rasteransicht beenden"
+  "Exit grid view": "Rasteransicht beenden",
+  "Start from nothing": "Bei null anfangen",
+  "Start up": "Start",
+  "Show the Home page when Brightdesk Lists starts": "Beim Start von Brightdesk Lists die Startseite zeigen"
 }
