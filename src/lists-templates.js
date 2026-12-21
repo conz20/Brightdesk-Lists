@@ -425,6 +425,28 @@
         view('Calendar', 'calendar')
       ],
       rules: [colour('day', 'today', 'teal', '', true)]
+    },
+    // Its columns and examples come from the studio handbook in WordCraft (MIT, see THIRD_PARTY_NOTICES.md).
+    {
+      id: 'shared',
+      drawing: 'computer',
+      name: 'Shared equipment',
+      about: 'What you own together, where it is and who looks after it.',
+      group: 'Business',
+      more: 'For a studio, a club or a team that owns things together: where each thing is, who looks after it and how to book it.',
+      inside: ['Who looks after each thing', 'How to book it', 'What needs attention stands out'],
+      words: 'studio club tools steward booking artcraft wordcraft',
+      columns: [
+        { name: 'Equipment' },
+        column('place', 'Place'),
+        column('who', 'Steward', 'person'),
+        choice('booking', 'Booking', 'Sign-up sheet', '48 hours before', 'Calendar', 'First come'),
+        choice('stage', 'State', 'Works', 'Needs attention', 'Out of order'),
+        column('checked', 'Last checked', 'date'),
+        column('about', 'Notes', 'memo')
+      ],
+      views: [view('By booking', 'board', { group: 'booking' }), view('Needs attention', 'items', { filters: [{ column: 'stage', is: 'isNot', value: 'Works' }] })],
+      rules: [colour('stage', 'is', 'green', 'Works'), colour('stage', 'is', 'amber', 'Needs attention'), colour('stage', 'is', 'red', 'Out of order')]
     }
   ];
 

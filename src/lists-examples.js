@@ -11,6 +11,13 @@
 
   // One line for each item, in the order of the columns. Pictures and columns that are worked out are left out.
   const ROWS = {
+    shared: [
+      ['Etching press', 'Back room', 'Mara Olsen', 'Sign-up sheet', 'Works', day(-12), 'Clean the rollers after use.'],
+      ['Kiln (cone 10)', 'Yard shed', 'Theo Price', '48 hours before', 'Works', day(-30), ''],
+      ['Large-format printer', 'Office', 'Ines Roth', 'Calendar', 'Needs attention', day(-4), 'New ink arrives on Monday.'],
+      ['Light table', 'North windows', '', 'First come', 'Works', day(-45), ''],
+      ['Pottery wheel', 'Yard shed', 'Theo Price', 'Sign-up sheet', 'Out of order', day(-2), 'Waiting for a new belt.']
+    ],
     recipes: [
       ['Tomato soup', 'Lunch', 35, 4, 5, 'Tomatoes, onion, stock and basil'],
       ['Pancakes', 'Breakfast', 20, 4, 5, 'Flour, eggs, milk and a little butter'],
