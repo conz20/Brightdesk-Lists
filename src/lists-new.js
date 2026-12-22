@@ -238,7 +238,7 @@ window.BrightdeskListsNew = (() => {
 
       const blank = {
         id: 'blank',
-        drawing: 'list',
+        picture: 'blank',
         name: 'Empty list',
         about: 'Start with a few columns and add your own.',
         columns: () => service.createList({ title: 'x' }).columns.map(column => column.name),

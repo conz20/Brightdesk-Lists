@@ -470,7 +470,7 @@
       statusFrom: 'lists-status',
       create: [
         { caption: 'New list', drawing: 'outline', pick: () => newList() },
-        { caption: 'List from CSV or Excel', drawing: 'pages', pick: () => void starter.importFile() }
+        { caption: 'List from CSV or Excel', about: 'Start from a file', picture: 'list-from-file', pick: () => void starter.importFile() }
       ],
       templates: {
         items: window.BrightdeskListsTemplates.items,
