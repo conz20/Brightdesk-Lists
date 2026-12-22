@@ -11,6 +11,35 @@
 
   // One line for each item, in the order of the columns. Pictures and columns that are worked out are left out.
   const ROWS = {
+    shared: [
+      ['Etching press', 'Back room', 'Mara Olsen', 'Sign-up sheet', 'Works', day(-12), 'Clean the rollers after use.'],
+      ['Kiln (cone 10)', 'Yard shed', 'Theo Price', '48 hours before', 'Works', day(-30), ''],
+      ['Large-format printer', 'Office', 'Ines Roth', 'Calendar', 'Needs attention', day(-4), 'New ink arrives on Monday.'],
+      ['Light table', 'North windows', '', 'First come', 'Works', day(-45), ''],
+      ['Pottery wheel', 'Yard shed', 'Theo Price', 'Sign-up sheet', 'Out of order', day(-2), 'Waiting for a new belt.']
+    ],
+    recipes: [
+      ['Tomato soup', 'Lunch', 35, 4, 5, 'Tomatoes, onion, stock and basil'],
+      ['Pancakes', 'Breakfast', 20, 4, 5, 'Flour, eggs, milk and a little butter'],
+      ['Lemon chicken', 'Dinner', 55, 4, 4, 'Chicken, two lemons, garlic and potatoes'],
+      ['Vegetable curry', 'Dinner', 40, 6, 5, 'Pumpkin, beans, coconut milk and rice'],
+      ['Chocolate cake', 'Dessert', 60, 10, 4, 'Dark chocolate, eggs, sugar and flour'],
+      ['Roasted nuts', 'Snack', 15, 6, 3, 'Nuts, honey and salt']
+    ],
+    gifts: [
+      ['Crime novel', 'Ella Novak', day(12), 'Birthday', 28, 'At home', 'She has read the first three.'],
+      ['Reading lamp', 'Grandma', day(34), 'Birthday', 65, 'Ordered', 'Warm light, not too bright.'],
+      ['Cooking class for two', 'Sam Reid', day(58), 'Wedding', 180, 'Idea', ''],
+      ['Good coffee', 'Leo Hart', day(5), 'Thank you', 24, 'Wrapped', 'For helping with the move.'],
+      ['Wooden puzzle', 'Mia', day(21), 'Birthday', 32, 'Idea', 'From five years.']
+    ],
+    visitors: [
+      ['Amelia Stone', 'Harbour Roasters', 'Grace Webb', day(0), '09:30', '11:00', true, 'Brings samples.'],
+      ['Ben Okafor', 'Bright Dental', 'Ivy Chen', day(0), '14:00', '15:00', false, ''],
+      ['Chloe Martin', 'Green Pack', 'Leo Hart', day(1), '10:00', '12:30', false, 'Needs a parking space.'],
+      ['Daniel Kim', 'City Library', 'Grace Webb', day(3), '13:15', '14:00', false, ''],
+      ['Fire safety check', 'City Council', 'Leo Hart', day(6), '08:00', '10:00', false, 'Please open all rooms.']
+    ],
     progress: [
       ['New price list', 'In progress', 'High', 'Grace Webb', day(-6), day(3), 'Ask the suppliers for the new prices first.'],
       ['Photos for the website', 'In progress', 'Medium', 'Sam Reid', day(-3), day(6), 'Twelve products, in daylight.'],
