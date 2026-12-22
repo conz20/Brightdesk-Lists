@@ -59,6 +59,7 @@ The Lists window, with its toolbar, menus, panes, pop-up windows and File area, 
 - Messages are translated too: the notes at the bottom of the window, update messages and the questions and notes Lists shows in a small window, such as "Delete this comment?". A name inside a message, such as a list, a view, a column or an error from the computer, stays as it was written.
 - Hover tips are translated too, including the longer button tips and the tips inside pop-up windows. A keyboard shortcut in a tip stays as it is, such as (Ctrl+Shift+F).
 - The start page is translated too: every template's name, group, description and list of what is inside. The words inside lists made from a template stay as they are.
+- **Template search in every language:** a template is found by the words shown in the chosen language, and by its English name.
 - **Still in English:** the columns and example items of the ready-made lists, and a few messages of the older shared screens.
 - In Arabic the window runs from right to left.
 - The Home page, with its templates and the start-up setting in Options, is translated too.
