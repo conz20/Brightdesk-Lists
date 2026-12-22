@@ -371,5 +371,9 @@
   "Fit sheet on one page": "將工作表放入單一頁面",
   "Shrink it to one page": "縮小為一頁",
   "Fit all columns on one page": "將所有欄放入單一頁面",
-  "Shrink it to one page wide": "縮小為一頁寬"
+  "Shrink it to one page wide": "縮小為一頁寬",
+  "The file was not brought in": "沒有匯入檔案",
+  "Show larger": "放大顯示",
+  "New list from a file": "從檔案建立新清單",
+  "Double-click to add an item": "按兩下以新增項目"
 }

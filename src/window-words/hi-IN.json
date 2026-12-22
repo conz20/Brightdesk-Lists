@@ -371,5 +371,9 @@
   "Fit sheet on one page": "शीट को एक पेज पर फ़िट करें",
   "Shrink it to one page": "इसे एक पेज तक छोटा करें",
   "Fit all columns on one page": "सभी कॉलम एक पेज पर फ़िट करें",
-  "Shrink it to one page wide": "इसे एक पेज की चौड़ाई तक छोटा करें"
+  "Shrink it to one page wide": "इसे एक पेज की चौड़ाई तक छोटा करें",
+  "The file was not brought in": "फ़ाइल लाई नहीं गई",
+  "Show larger": "बड़ा दिखाएँ",
+  "New list from a file": "फ़ाइल से नई सूची",
+  "Double-click to add an item": "आइटम जोड़ने के लिए डबल-क्लिक करें"
 }

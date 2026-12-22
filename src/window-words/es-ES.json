@@ -371,5 +371,9 @@
   "Fit sheet on one page": "Ajustar hoja en una página",
   "Shrink it to one page": "Reducir a una página",
   "Fit all columns on one page": "Ajustar todas las columnas en una página",
-  "Shrink it to one page wide": "Reducir al ancho de una página"
+  "Shrink it to one page wide": "Reducir al ancho de una página",
+  "The file was not brought in": "El archivo no se importó",
+  "Show larger": "Mostrar más grande",
+  "New list from a file": "Nueva lista a partir de un archivo",
+  "Double-click to add an item": "Haz doble clic para añadir un elemento"
 }
