@@ -371,5 +371,9 @@
   "Fit sheet on one page": "Sayfayı bir kâğıda sığdır",
   "Shrink it to one page": "Tek sayfaya küçült",
   "Fit all columns on one page": "Tüm sütunları bir sayfaya sığdır",
-  "Shrink it to one page wide": "Bir sayfa genişliğine küçült"
+  "Shrink it to one page wide": "Bir sayfa genişliğine küçült",
+  "The file was not brought in": "Dosya içeri alınmadı",
+  "Show larger": "Daha büyük göster",
+  "New list from a file": "Dosyadan yeni liste",
+  "Double-click to add an item": "Öğe eklemek için çift tıklayın"
 }

@@ -121,3 +121,22 @@ test('the words of the Home page and its start-up setting are translated', () =>
   assert.equal(say('Start up'), 'Start');
   assert.equal(say('Show the Home page when Brightdesk Lists starts'), 'Beim Start von Brightdesk Lists die Startseite zeigen');
 });
+
+test('every tip written in the Lists window has a word in every language', () => {
+  assert.equal(translatorFor('de-DE')('New list from a file'), 'Neue Liste aus einer Datei');
+  // Ready-made content and stored names are not window words.
+  const otherFiles = new Set([]);
+  const notWords = new Set(['x']);
+  const tips = new Set();
+  for (const file of fs.readdirSync(src).filter(name => /^lists-/.test(name) && name.endsWith('.js') && !otherFiles.has(name))) {
+    for (const match of read(file).matchAll(/\b(?:hint|title|tip):\s*'((?:[^'\\]|\\.)+)'/g)) {
+      const text = match[1].replace(/\\'/g, "'").replace(/ \((?:Ctrl|Alt|Shift|F\d)[^)]*\)$/, '');
+      if (/[a-z]/.test(text) && !notWords.has(text)) tips.add(text);
+    }
+  }
+  assert.ok(tips.size > 5, `only ${tips.size} tips found`);
+  for (const { code } of translated) {
+    const words = wordsOf(code);
+    assert.deepEqual([...tips].filter(tip => !Object.hasOwn(words, tip)), [], code);
+  }
+});

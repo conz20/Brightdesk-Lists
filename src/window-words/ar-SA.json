@@ -371,5 +371,9 @@
   "Fit sheet on one page": "ملاءمة الورقة في صفحة واحدة",
   "Shrink it to one page": "تصغيرها إلى صفحة واحدة",
   "Fit all columns on one page": "ملاءمة كل الأعمدة في صفحة واحدة",
-  "Shrink it to one page wide": "تصغيرها إلى عرض صفحة واحدة"
+  "Shrink it to one page wide": "تصغيرها إلى عرض صفحة واحدة",
+  "The file was not brought in": "لم يُستورد الملف",
+  "Show larger": "عرض أكبر",
+  "New list from a file": "قائمة جديدة من ملف",
+  "Double-click to add an item": "انقر نقرًا مزدوجًا لإضافة عنصر"
 }

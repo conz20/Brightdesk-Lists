@@ -371,5 +371,9 @@
   "Fit sheet on one page": "Вписать лист в одну страницу",
   "Shrink it to one page": "Уменьшить до одной страницы",
   "Fit all columns on one page": "Вписать все столбцы в одну страницу",
-  "Shrink it to one page wide": "Уменьшить до ширины одной страницы"
+  "Shrink it to one page wide": "Уменьшить до ширины одной страницы",
+  "The file was not brought in": "Файл не был импортирован",
+  "Show larger": "Показать крупнее",
+  "New list from a file": "Новый список из файла",
+  "Double-click to add an item": "Дважды щёлкните, чтобы добавить элемент"
 }
