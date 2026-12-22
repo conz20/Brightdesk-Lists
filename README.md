@@ -252,3 +252,16 @@ Brightdesk Lists opens the shared Brightdesk Voice conversion manager from its o
 The installer builds the pinned local RVC CPU host and matching oneDNN THREADPOOL runtime and packages them as native resources. No model weights or voice samples are bundled. Imported model assets have their own licences and consent requirements.
 
 **Rollout status:** part of the current source, not yet in a released installer. Automated checks build the installers with the Voice engine inside on Windows x64, macOS universal and Linux x64. Converting a real voice with a licensed model, microphone and speakers has not been tested yet.
+
+## Offline acceptance
+
+`tests/offline-acceptance.e2e.test.js` opens the real Lists three times with the network turned off, using a new, empty profile each time. `tests/offline/network-recorder.js` blocks every connection that the main process or any window tries to make, and writes each attempt down. Brightdesk Notes, Pages, Sheets, Decks, Database and Forms use the same recorder. The Lists-specific steps are in `tests/offline/product-steps.js`: making a list, adding items through Add new item, and searching the list. The test checks that:
+
+- the first-start agreement, a new list, a new item and installing a bundled language pack all work without a connection;
+- adding items still saves while an update check fails, and the check can be tried again without restarting;
+- after closing and reopening, all the items are still there and search finds them;
+- no request carries the lists, and nothing tries to reach anywhere except the official update locations. In the current run, Lists made no network attempts at all.
+
+It needs a display, so `npm test` skips it. To run it on Windows or macOS, use `BRIGHTDESK_OFFLINE_E2E=1 npm run test:offline`. On Linux, put `xvfb-run -a` in front. To keep the evidence files, set `BRIGHTDESK_OFFLINE_REPORT` to a folder. `.github/workflows/offline-acceptance.yml` runs the test on Windows, macOS and Linux for every change to Lists, and keeps the evidence for 30 days.
+
+The test runs Lists from its source code. The installed builds and update checks against a real release have not been tested offline yet, so the offline-first status stays **Not yet evidenced** until they are.
