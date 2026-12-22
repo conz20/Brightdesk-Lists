@@ -99,7 +99,8 @@ case "$PLATFORM" in
     }
     trap cleanup_macos EXIT
 
-    hdiutil attach -quiet -nobrowse -mountpoint "$MOUNT_DIR" "$DMG_FILE"
+    # The disk image shows the Terms and waits for an answer, so agree on the test's behalf.
+    PAGER=cat hdiutil attach -quiet -nobrowse -mountpoint "$MOUNT_DIR" "$DMG_FILE" <<< "Y"
     DMG_APP_SOURCE="$(find "$MOUNT_DIR" -maxdepth 3 -name 'Brightdesk.app' -type d -print -quit)"
     if [[ -z "$DMG_APP_SOURCE" ]]; then
       echo "The macOS DMG did not contain Brightdesk.app." >&2
