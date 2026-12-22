@@ -14,6 +14,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const { name: productId } = require('../package.json');
+const { shouldRequireFirstLaunchTerms } = require('../src/installer-terms-policy');
 
 const MARKER = 'Offline proof 4821';
 // The quiet check for a new version, once releases exist to check against.
@@ -346,9 +347,11 @@ async function main() {
     if (!reopenOnly) {
       const debugPort = await freePort();
       child = start(program, profile, debugPort, internet.port);
-      const terms = await Page.open(debugPort, /terms\.html/i);
-      await until('the Terms', () =>
-        terms.run(`() => {
+      // An installed copy asks for the Terms itself only where its installer has no agreement page (Linux).
+      if (shouldRequireFirstLaunchTerms({ platform: process.platform, isPackaged: true })) {
+        const terms = await Page.open(debugPort, /terms\.html/i);
+        await until('the Terms', () =>
+          terms.run(`() => {
       const agree = document.querySelector('#agree');
       if (!agree) return false;
       agree.checked = true;
@@ -358,8 +361,9 @@ async function main() {
       setTimeout(() => accept.click(), 50);
       return true;
     }`)
-      );
-      terms.close();
+        );
+        terms.close();
+      }
 
       page = await Page.open(debugPort, /index\.html/i);
       await until('the product to finish opening', () => page.run("() => document.readyState === 'complete' && Object.keys(localStorage).length > 2"));
