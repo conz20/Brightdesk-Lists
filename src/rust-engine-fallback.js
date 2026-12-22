@@ -10,7 +10,9 @@ const CAPABILITIES = Object.freeze([
   'embedding-normalization',
   'cosine-similarity',
   'vector-ranking',
-  'provider-neutral'
+  'provider-neutral',
+  'local-record-search',
+  'local-record-search-packed'
 ]);
 
 function assertSource(source) {
@@ -135,6 +137,49 @@ function analyzeSource(source) {
   };
 }
 
+
+function searchTextMatches(query, candidates) {
+  if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256 || Array.from(query).some(character => character.charCodeAt(0) > 127)) {
+    throw new TypeError('The local-search query must be ASCII and no longer than 256 bytes.');
+  }
+  if (!Array.isArray(candidates) || candidates.length > 10_000) {
+    throw new TypeError('The local-search request contains too many text fields.');
+  }
+  const needle = query.trim().toLowerCase();
+  if (!needle) return [];
+  let totalBytes = 0;
+  const matches = [];
+  candidates.forEach((candidate, index) => {
+    if (typeof candidate !== 'string' || Array.from(candidate).some(character => character.charCodeAt(0) > 127)) {
+      throw new TypeError('The native local-search request only accepts ASCII text.');
+    }
+    totalBytes += Buffer.byteLength(candidate, 'utf8');
+    if (totalBytes > MAX_SOURCE_BYTES) {
+      throw new RangeError('The local-search request exceeds the 8 MiB processing limit.');
+    }
+    if (candidate.toLowerCase().includes(needle)) matches.push(index);
+  });
+  return matches;
+}
+
+function searchTextMatchesPacked(query, candidates) {
+  if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256 || Array.from(query).some(character => character.codePointAt(0) > 127)) {
+    throw new TypeError('The packed local-search query must be ASCII and no longer than 256 bytes.');
+  }
+  if (typeof candidates !== 'string' || Buffer.byteLength(candidates, 'utf8') > MAX_SOURCE_BYTES || Array.from(candidates).some(character => character.codePointAt(0) > 127)) {
+    throw new TypeError('The packed local-search text must be ASCII and no larger than 8 MiB.');
+  }
+  const fields = candidates.split(String.fromCharCode(0));
+  if (fields.length > MAX_CANDIDATES) throw new RangeError('The packed local-search request contains too many text fields.');
+  const needle = query.trim().toLowerCase();
+  if (!needle) return [];
+  const matches = [];
+  fields.forEach((candidate, index) => {
+    if (candidate.toLowerCase().includes(needle)) matches.push(index);
+  });
+  return matches;
+}
+
 function createJavaScriptFallback() {
   return Object.freeze({
     engineInfo() {
@@ -151,7 +196,9 @@ function createJavaScriptFallback() {
     cosineSimilarity,
     rankEmbeddings,
     chunkSource,
-    analyzeSource
+    analyzeSource,
+    searchTextMatches,
+    searchTextMatchesPacked
   });
 }
 

@@ -75,3 +75,23 @@ test('renames a list and rejects duplicate custom column names', () => {
   assert.equal(list.title, 'New name');
   assert.throws(() => lists.addColumn(list, { name: 'Status', type: 'text' }), /already exists/i);
 });
+
+
+test('uses precomputed local-search item ids without changing status filtering', () => {
+  let list = lists.createList({ title: 'Contacts' }, fixed);
+  list = lists.addColumn(list, { name: 'Email', type: 'text' }, { id: 'email' });
+  list = lists.addItem(list, { values: { title: 'Taylor', email: 'taylor@example.com', status: 'In progress' } }, { id: 'contact-1' });
+  list = lists.addItem(list, { values: { title: 'Jordan', email: 'jordan@example.com', status: 'Done' } }, { id: 'contact-2' });
+  const fields = lists.searchFields(list, list.items[0]);
+  assert.ok(fields.includes('Taylor'));
+  assert.ok(fields.includes('taylor@example.com'));
+  assert.ok(fields.includes('In progress'));
+  assert.deepEqual(
+    lists.filterItems(list, { query: 'example.com' }, ['contact-1']).map(item => item.id),
+    ['contact-1']
+  );
+  assert.deepEqual(
+    lists.filterItems(list, { query: 'example.com', status: 'Done' }, ['contact-1']).map(item => item.id),
+    []
+  );
+});

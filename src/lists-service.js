@@ -460,20 +460,24 @@
         return values.length;
     }
   }
-  function filterItems(list, options = {}) {
+  function searchFields(list, item) {
+    return [
+      ...list.columns.filter(column => kindOf(column) !== 'yesno').map(column => show(column, item.values[column.id])),
+      ...(item.comments || []).map(comment => comment.text),
+      ...(item.files || []).map(file => file.name)
+    ];
+  }
+  function filterItems(list, options = {}, matchedItemIds) {
     const query = String(options.query || '')
       .trim()
       .toLocaleLowerCase();
     const status = options.status || '';
+    const matched = Array.isArray(matchedItemIds) ? new Set(matchedItemIds) : null;
     return list.items.filter(item => {
       if (status && item.values.status !== status) return false;
       if (!query) return true;
-      const words = [
-        ...list.columns.filter(column => kindOf(column) !== 'yesno').map(column => show(column, item.values[column.id])),
-        ...(item.comments || []).map(comment => comment.text),
-        ...(item.files || []).map(file => file.name)
-      ];
-      return words.some(text => text.toLocaleLowerCase().includes(query));
+      if (matched) return matched.has(item.id);
+      return searchFields(list, item).some(text => text.toLocaleLowerCase().includes(query));
     });
   }
   function sortItems(items, columnId, direction = 'asc') {
@@ -746,6 +750,7 @@
     addItem,
     updateItem,
     deleteItem,
+    searchFields,
     updateItems,
     deleteItems,
     restoreItems,

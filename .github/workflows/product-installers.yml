@@ -56,6 +56,9 @@ jobs:
         run: npm run check:node
       - name: Check Rust formatting, lint, tests and native build
         run: npm run rust:check
+
+      - name: Benchmark native local record search against JavaScript
+        run: npm run benchmark:local-search
       - name: Run application tests with the native engine required
         env:
           BRIGHTDESK_REQUIRE_NATIVE_ENGINE: "1"
@@ -68,10 +71,11 @@ jobs:
   build:
     name: Build ${{ matrix.platform }} installer
     if: >-
-      github.event_name == 'workflow_dispatch' &&
-      github.actor == github.repository_owner &&
-      github.ref == 'refs/heads/main' &&
-      inputs.build_installers == true
+      (github.event_name == 'workflow_dispatch' &&
+       github.actor == github.repository_owner &&
+       github.ref == 'refs/heads/main' &&
+       inputs.build_installers == true) ||
+      github.event_name == 'pull_request'
     needs: quality
     timeout-minutes: 90
     strategy:
@@ -111,8 +115,13 @@ jobs:
           sudo apt-get install --yes --no-install-recommends pkg-config libasound2-dev
       - name: Build Lists installer
         run: npm run dist:desktop:${{ matrix.platform }}
+      - name: Verify the Rust engine inside the packaged program
+        run: node scripts/verify-packaged-native-engine.js ${{ matrix.platform }}
       - name: Verify Lists installer
         run: npm run verify:desktop:${{ matrix.platform }}
+      - name: Install it, use it without internet, install it again and uninstall it
+        timeout-minutes: 30
+        run: ${{ matrix.platform == 'linux' && 'xvfb-run -a' || '' }} node scripts/verify-installer.js ${{ matrix.platform }} release/apps/lists
       - name: Upload Lists installer artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

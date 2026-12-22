@@ -229,6 +229,18 @@ The Files page of the Brightdesk Suite lists what was worked on last. For that, 
 Opening the program while it is already open now shows the open window. Two copies at once could not both save their work.
 
 
+### Offline-first local Rust record search
+
+Lists keeps record creation and editing, filtering, sorting, search, saving and reopening local. The ordinary list workflow must remain usable when the network is disconnected; online operations are optional and must not interrupt local data work.
+
+For large lists, this branch connects the existing Rust N-API engine to the local record-search path. The native search is used only for at least 100 records with at least 5 MiB of searchable ASCII text. Column values, comments and file names are passed as separate bounded fields. Small lists, non-ASCII values, oversized input, native-module unavailability and errors keep the existing JavaScript search behaviour. The Rust function has no filesystem or network access.
+
+Rust/JavaScript parity, benchmark benefit and packaged Windows/macOS/Linux runtime checks are tracked in `docs/OFFLINE_FIRST_IMPLEMENTATION_STATUS.md`. Code presence or a successful CI build alone is not a claim that all installed-platform workflows have been verified.
+
+## Local Rust engine
+
+Search first runs in JavaScript. For very large lists (at least 100 records and 5 MiB of plain English text) the local Rust engine is used, and it looks through the same words. On the test data Rust was about 10 times faster there. If the Rust engine cannot load, JavaScript does all the work and nothing is lost. Every installer build starts the packaged program and checks that Rust answers a search inside it, on Windows, macOS and Linux. Rust works only on this computer and has no network access.
+
 ### Mac microphone permission
 
 A signed Mac build blocks the microphone unless the installer declares it. `installer/entitlements.mac.plist` now does, so dictation and local voice conversion can ask for permission once the installers are signed. This has not been tested in a signed build, because signing credentials are not set up yet.

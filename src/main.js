@@ -88,6 +88,47 @@ ipcMain.handle('native:rank-embeddings', (event, query, candidates, limit) => {
   return nativeEngine.rankEmbeddings(query, candidates, limit);
 });
 
+ipcMain.handle('native:search-text-matches', (event, query, candidates) => {
+  if (!senderIsMain(event)) throw new Error('Unauthorized native engine request.');
+  if (
+    typeof query !== 'string' ||
+    Buffer.byteLength(query, 'utf8') > 256 ||
+    Array.from(query).some(character => character.charCodeAt(0) > 127) ||
+    !Array.isArray(candidates) ||
+    candidates.length > 10_000
+  ) {
+    throw new TypeError('Invalid local-search request.');
+  }
+  let totalBytes = 0;
+  for (const candidate of candidates) {
+    if (typeof candidate !== 'string' || Array.from(candidate).some(character => character.charCodeAt(0) > 127)) {
+      throw new TypeError('Local-search fields must contain ASCII text.');
+    }
+    totalBytes += Buffer.byteLength(candidate, 'utf8');
+    if (totalBytes > 8 * 1024 * 1024) {
+      throw new RangeError('The local-search request exceeds the 8 MiB processing limit.');
+    }
+  }
+  return nativeEngine.searchTextMatches(query, candidates);
+});
+
+ipcMain.handle('native:search-text-matches-packed', (event, query, candidates) => {
+  if (!senderIsMain(event)) throw new Error('Unauthorized native engine request.');
+  if (typeof query !== 'string' || Buffer.byteLength(query, 'utf8') > 256) {
+    throw new TypeError('The packed local-search query must be ASCII and no longer than 256 bytes.');
+  }
+  for (const character of query) {
+    if (character.codePointAt(0) > 127) throw new TypeError('The packed local-search query must be ASCII.');
+  }
+  if (typeof candidates !== 'string' || Buffer.byteLength(candidates, 'utf8') > 8 * 1024 * 1024) {
+    throw new TypeError('The packed local-search text must be no larger than 8 MiB.');
+  }
+  for (const character of candidates) {
+    if (character.codePointAt(0) > 127) throw new TypeError('The packed local-search text must be ASCII.');
+  }
+  return nativeEngine.searchTextMatchesPacked(query, candidates);
+});
+
 
 function termsFilePath() { return path.join(app.getAppPath(), 'TERMS_AND_CONDITIONS.txt'); }
 async function readTerms() { return fs.readFile(termsFilePath(), 'utf8'); }
