@@ -1131,7 +1131,7 @@ window.brightdesk.onUpdateState?.(updateState => {
 });
 loadLocal();
 if (launchAppId === 'lists') window.BrightdeskProductWindow.start();
-$('platform').textContent=`Desktop app · ${window.brightdesk.platform}`;
+$('platform').textContent=`Brightdesk desktop · ${window.brightdesk.platform}`;
 (async()=>{
   try {
     const version = await window.brightdesk.getVersion();
