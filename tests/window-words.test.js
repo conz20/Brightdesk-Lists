@@ -46,6 +46,31 @@ test('numbers and shortcuts are kept when a word is translated', () => {
   assert.equal(say('New list (Ctrl+Shift+N)'), 'Neue Liste (Ctrl+Shift+N)');
 });
 
+test('messages are translated, and names in them stay as they were written', () => {
+  const say = translatorFor('de-DE');
+  assert.equal(say('3 items moved to the recycle bin'), '3 Elemente in den Papierkorb verschoben');
+  assert.equal(say('1 item changed'), '1 Element geändert');
+  assert.equal(say('12 items brought in to Book club picks'), '12 Elemente in Book club picks übernommen');
+  assert.equal(say('Choose some items first'), 'Wählen Sie zuerst Elemente aus');
+  assert.equal(say('Nothing to undo'), 'Nichts rückgängig zu machen');
+  assert.equal(say('Brightdesk Lists 0.2.0 is available. Download the update when you are ready.'), 'Brightdesk Lists 0.2.0 ist verfügbar. Laden Sie das Update herunter, wenn Sie bereit sind.');
+});
+
+test('the computer’s own small windows ask in the chosen language', () => {
+  const asked = [];
+  const window = { confirm: message => { asked.push(message); return true; } };
+  const document = { querySelectorAll: () => [], body: {} };
+  class MutationObserver { observe() {} disconnect() {} }
+  vm.runInNewContext(read('window-words.js'), { window, document, WeakMap, Set, MutationObserver });
+  const question = 'Delete this comment?';
+  assert.equal(window.confirm(question), true);
+  window.BrightdeskWindowWords.setWords(wordsOf('ja-JP'));
+  window.confirm(question);
+  window.BrightdeskWindowWords.setWords({});
+  window.confirm(question);
+  assert.deepEqual(asked, [question, 'このコメントを削除しますか？', question]);
+});
+
 test('words that are not from the window stay as they are', () => {
   const say = translatorFor('de-DE');
   for (const own of ['Holiday plans', 'Table of the week', 'constructor', 'toString']) assert.equal(say(own), own);
