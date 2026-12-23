@@ -432,5 +432,10 @@
   "What needs attention stands out": "需要注意的事項會突顯出來",
   "Start your first list": "建立你的第一個清單",
   "Create a list for projects, stock, contacts or anything you need to track.": "為專案、庫存、聯絡人或任何需要追蹤的內容建立清單。",
-  "Start from a file": "從檔案開始"
+  "Start from a file": "從檔案開始",
+  "Save this list as CSV…": "將此清單另存為 CSV…",
+  "Dishes you want to cook again, with time, people and stars.": "想再做的菜，附時間、人數與星級。",
+  "What to give, to whom and by when.": "送什麼、送給誰、何時之前。",
+  "Who visits, whom they see, and when they come and go.": "誰來訪、見誰，以及何時來去。",
+  "What you own together, where it is and who looks after it.": "共同擁有的物品、放在哪裡以及由誰照顧。"
 }

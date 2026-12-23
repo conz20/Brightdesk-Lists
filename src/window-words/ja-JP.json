@@ -432,5 +432,10 @@
   "What needs attention stands out": "対応が必要なものが目立ちます",
   "Start your first list": "最初のリストを作りましょう",
   "Create a list for projects, stock, contacts or anything you need to track.": "プロジェクト、在庫、連絡先など、管理したいことのリストを作成します。",
-  "Start from a file": "ファイルから始める"
+  "Start from a file": "ファイルから始める",
+  "Save this list as CSV…": "このリストを CSV として保存…",
+  "Dishes you want to cook again, with time, people and stars.": "また作りたい料理。時間、人数、星付き。",
+  "What to give, to whom and by when.": "何を、誰に、いつまでに贈るか。",
+  "Who visits, whom they see, and when they come and go.": "誰が訪れ、誰に会い、いつ来ていつ帰るか。",
+  "What you own together, where it is and who looks after it.": "共有の持ち物、置き場所、管理する人。"
 }
