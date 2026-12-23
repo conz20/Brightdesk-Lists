@@ -432,5 +432,10 @@
   "What needs attention stands out": "주의가 필요한 것이 눈에 띔",
   "Start your first list": "첫 목록을 시작하세요",
   "Create a list for projects, stock, contacts or anything you need to track.": "프로젝트, 재고, 연락처 등 관리하고 싶은 것의 목록을 만드세요.",
-  "Start from a file": "파일에서 시작"
+  "Start from a file": "파일에서 시작",
+  "Save this list as CSV…": "이 목록을 CSV로 저장…",
+  "Dishes you want to cook again, with time, people and stars.": "다시 만들고 싶은 요리, 시간, 인원, 별점 포함.",
+  "What to give, to whom and by when.": "무엇을, 누구에게, 언제까지 줄지.",
+  "Who visits, whom they see, and when they come and go.": "누가 방문하고, 누구를 만나며, 언제 오가는지.",
+  "What you own together, where it is and who looks after it.": "함께 가진 물건, 어디에 있는지, 누가 관리하는지."
 }

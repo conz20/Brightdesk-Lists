@@ -432,5 +432,10 @@
   "What needs attention stands out": "需要注意的事项会突出显示",
   "Start your first list": "创建你的第一个列表",
   "Create a list for projects, stock, contacts or anything you need to track.": "为项目、库存、联系人或任何需要跟踪的内容创建列表。",
-  "Start from a file": "从文件开始"
+  "Start from a file": "从文件开始",
+  "Save this list as CSV…": "将此列表另存为 CSV…",
+  "Dishes you want to cook again, with time, people and stars.": "想再做的菜，附时间、人数和星级。",
+  "What to give, to whom and by when.": "送什么、送给谁、何时之前。",
+  "Who visits, whom they see, and when they come and go.": "谁来访、见谁，以及何时来去。",
+  "What you own together, where it is and who looks after it.": "共同拥有的物品、放在哪里以及由谁照看。"
 }
