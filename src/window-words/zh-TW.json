@@ -437,5 +437,16 @@
   "Dishes you want to cook again, with time, people and stars.": "想再做的菜，附時間、人數與星級。",
   "What to give, to whom and by when.": "送什麼、送給誰、何時之前。",
   "Who visits, whom they see, and when they come and go.": "誰來訪、見誰，以及何時來去。",
-  "What you own together, where it is and who looks after it.": "共同擁有的物品、放在哪裡以及由誰照顧。"
+  "What you own together, where it is and who looks after it.": "共同擁有的物品、放在哪裡以及由誰照顧。",
+  "Print what is on show": "列印目前顯示的內容",
+  "Print everything": "全部列印",
+  "Also what is hidden or finished": "包括隱藏或已完成的內容",
+  "Print chosen items": "列印所選項目",
+  "Print details": "列印詳細資料",
+  "One after another, with every field": "逐一列印，包含所有欄位",
+  "Fit width": "符合寬度",
+  "Show the whole width": "顯示整個寬度",
+  "Not taking jobs": "不接受工作",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "已傳送，但印表機已暫停。恢復後會列印。",
+  "Sent, but the printer is offline. It prints when the printer is back.": "已傳送，但印表機已離線。重新上線後會列印。"
 }

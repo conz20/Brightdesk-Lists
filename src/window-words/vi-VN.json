@@ -437,5 +437,16 @@
   "Dishes you want to cook again, with time, people and stars.": "Món bạn muốn nấu lại, kèm thời gian, số người và số sao.",
   "What to give, to whom and by when.": "Tặng gì, cho ai và trước khi nào.",
   "Who visits, whom they see, and when they come and go.": "Ai đến thăm, gặp ai và khi nào đến, khi nào về.",
-  "What you own together, where it is and who looks after it.": "Đồ dùng chung, để ở đâu và ai trông coi."
+  "What you own together, where it is and who looks after it.": "Đồ dùng chung, để ở đâu và ai trông coi.",
+  "Print what is on show": "In nội dung đang hiển thị",
+  "Print everything": "In tất cả",
+  "Also what is hidden or finished": "Cả mục bị ẩn hoặc đã xong",
+  "Print chosen items": "In các mục đã chọn",
+  "Print details": "In chi tiết",
+  "One after another, with every field": "Lần lượt từng mục, đủ mọi trường",
+  "Fit width": "Vừa chiều rộng",
+  "Show the whole width": "Hiện toàn bộ chiều rộng",
+  "Not taking jobs": "Không nhận lệnh in",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "Đã gửi, nhưng máy in đang tạm dừng. Máy sẽ in khi hoạt động lại.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "Đã gửi, nhưng máy in đang ngoại tuyến. Máy sẽ in khi kết nối lại."
 }

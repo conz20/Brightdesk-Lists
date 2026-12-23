@@ -437,5 +437,16 @@
   "Dishes you want to cook again, with time, people and stars.": "أطباق تريد طهيها مرة أخرى، مع الوقت والأشخاص والنجوم.",
   "What to give, to whom and by when.": "ماذا تهدي، ولمن، وبحلول متى.",
   "Who visits, whom they see, and when they come and go.": "من يزور، ومن يقابل، ومتى يأتي ويذهب.",
-  "What you own together, where it is and who looks after it.": "ما تملكونه معًا، وأين هو، ومن يعتني به."
+  "What you own together, where it is and who looks after it.": "ما تملكونه معًا، وأين هو، ومن يعتني به.",
+  "Print what is on show": "طباعة ما هو معروض",
+  "Print everything": "طباعة كل شيء",
+  "Also what is hidden or finished": "بما في ذلك المخفي والمكتمل",
+  "Print chosen items": "طباعة العناصر المختارة",
+  "Print details": "طباعة التفاصيل",
+  "One after another, with every field": "الواحد تلو الآخر مع كل الحقول",
+  "Fit width": "ملاءمة العرض",
+  "Show the whole width": "إظهار العرض كاملاً",
+  "Not taking jobs": "لا تقبل المهام",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "أُرسلت، لكن الطابعة متوقفة مؤقتًا. ستطبع عند استئنافها.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "أُرسلت، لكن الطابعة غير متصلة. ستطبع عند عودتها."
 }

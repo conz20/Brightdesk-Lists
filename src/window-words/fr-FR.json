@@ -437,5 +437,16 @@
   "Dishes you want to cook again, with time, people and stars.": "Les plats que vous voulez refaire, avec le temps, les personnes et les étoiles.",
   "What to give, to whom and by when.": "Quoi offrir, à qui et pour quand.",
   "Who visits, whom they see, and when they come and go.": "Qui vient, qui ils voient, et quand ils arrivent et repartent.",
-  "What you own together, where it is and who looks after it.": "Ce que vous possédez ensemble, où c’est et qui s’en occupe."
+  "What you own together, where it is and who looks after it.": "Ce que vous possédez ensemble, où c’est et qui s’en occupe.",
+  "Print what is on show": "Imprimer ce qui est affiché",
+  "Print everything": "Tout imprimer",
+  "Also what is hidden or finished": "Y compris ce qui est masqué ou terminé",
+  "Print chosen items": "Imprimer les éléments choisis",
+  "Print details": "Imprimer les détails",
+  "One after another, with every field": "L’un après l’autre, avec tous les champs",
+  "Fit width": "Ajuster à la largeur",
+  "Show the whole width": "Afficher toute la largeur",
+  "Not taking jobs": "N’accepte pas de travaux",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "Envoyé, mais l’imprimante est en pause. L’impression se fera à la reprise.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "Envoyé, mais l’imprimante est hors ligne. L’impression se fera à son retour."
 }

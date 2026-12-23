@@ -437,5 +437,16 @@
   "Dishes you want to cook again, with time, people and stars.": "Yeniden pişirmek istediğiniz yemekler; süre, kişi ve yıldızlarla.",
   "What to give, to whom and by when.": "Neyi, kime ve ne zamana kadar vereceğiniz.",
   "Who visits, whom they see, and when they come and go.": "Kim ziyarete geliyor, kimi görüyor ve ne zaman gelip gidiyor.",
-  "What you own together, where it is and who looks after it.": "Birlikte sahip olduklarınız, nerede oldukları ve kimin ilgilendiği."
+  "What you own together, where it is and who looks after it.": "Birlikte sahip olduklarınız, nerede oldukları ve kimin ilgilendiği.",
+  "Print what is on show": "Görüneni yazdır",
+  "Print everything": "Her şeyi yazdır",
+  "Also what is hidden or finished": "Gizli ve tamamlanmış olanlar da",
+  "Print chosen items": "Seçilen öğeleri yazdır",
+  "Print details": "Ayrıntıları yazdır",
+  "One after another, with every field": "Art arda, tüm alanlarla",
+  "Fit width": "Genişliğe sığdır",
+  "Show the whole width": "Tüm genişliği göster",
+  "Not taking jobs": "İş kabul etmiyor",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "Gönderildi, ancak yazıcı duraklatılmış. Yeniden başlayınca yazdıracak.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "Gönderildi, ancak yazıcı çevrimdışı. Geri gelince yazdıracak."
 }
