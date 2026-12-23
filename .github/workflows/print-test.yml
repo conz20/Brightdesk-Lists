@@ -1,0 +1,68 @@
+name: Print from all ten products (one-off)
+
+on:
+  push:
+    branches: [test/print-windows-mac-2026-12-24]
+
+permissions:
+  contents: read
+
+jobs:
+  print:
+    name: Print on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.14.0
+      - name: Get the ten products
+        shell: bash
+        run: |
+          mkdir -p apps spool
+          for a in Sheets Pages Decks Notes Database Forms Lists Planner To-Do Workspace; do
+            git clone -q --depth 1 --branch feat/what-to-print-2026-12-24 "https://github.com/conz20/Brightdesk-$a.git" "apps/$a"
+          done
+      - name: Install what they need
+        shell: bash
+        run: cd apps/Sheets && npm ci --ignore-scripts --no-audit --no-fund && node node_modules/electron/install.js
+      - name: Add a print queue on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Start-Service Spooler
+          Get-PrinterDriver | Select-Object Name | Out-String
+          if (-not (Get-PrinterDriver -Name 'Microsoft Print To PDF' -ErrorAction SilentlyContinue)) { Add-PrinterDriver -Name 'Microsoft Print To PDF' }
+          $file = Join-Path (Get-Location) 'spool\lab.pdf'
+          Add-PrinterPort -Name $file
+          Add-Printer -Name Lab -DriverName 'Microsoft Print To PDF' -PortName $file
+          $p = Get-CimInstance Win32_Printer -Filter "Name='Lab'"
+          Invoke-CimMethod -InputObject $p -MethodName SetDefaultPrinter | Out-Null
+          Get-CimInstance Win32_Printer | Select-Object Name, Default, PrinterStatus, WorkOffline, Capabilities | Format-List | Out-String
+      - name: Add a print queue on the Mac
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          which ippeveprinter
+          nohup ippeveprinter -f application/pdf,image/urf,image/pwg-raster -2 -k -d "$PWD/spool" -p 8501 Lab > ipp.log 2>&1 &
+          sleep 4
+          sudo lpadmin -p Lab -E -v ipp://localhost:8501/ipp/print -m everywhere
+          lpoptions -d Lab
+          lpstat -d -l -p -a
+      - name: Print from every product
+        shell: bash
+        run: node test/run.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paper-${{ matrix.os }}
+          path: |
+            out
+            ipp.log
