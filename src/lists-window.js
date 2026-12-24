@@ -573,8 +573,9 @@
           }
         });
       const text = window.BrightdeskDocumentText;
-      addChoice('Font', 150, text.fontChoices(list?.fontFamily), list?.fontFamily, name => ({ fontFamily: text.normalizeFont(name) }));
-      addChoice('Font size', 62, text.sizeChoices(10), list?.fontSize, size => ({ fontSize: text.normalizeSize(size) }));
+      // The shared font list finds these two by this name, because their labels change with the language.
+      addChoice('Font', 150, text.fontChoices(list?.fontFamily), list?.fontFamily, name => ({ fontFamily: text.normalizeFont(name) })).dataset.fontMenu = 'font';
+      addChoice('Font size', 62, text.sizeChoices(10), list?.fontSize, size => ({ fontSize: text.normalizeSize(size) })).dataset.fontMenu = 'size';
       bar(toolbar, 'share', 'Export', () => frame.saveCsv(currentList()?.title || 'List', [headings(), ...sheetRows()]), {
         hint: 'Save this list as a file that spreadsheets can open'
       }).classList.add('is-short');
