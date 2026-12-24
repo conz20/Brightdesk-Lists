@@ -437,5 +437,22 @@
   "Dishes you want to cook again, with time, people and stars.": "Блюда, которые хочется приготовить снова, со временем, числом людей и звёздами.",
   "What to give, to whom and by when.": "Что подарить, кому и к какому сроку.",
   "Who visits, whom they see, and when they come and go.": "Кто приходит, к кому, и когда приходит и уходит.",
-  "What you own together, where it is and who looks after it.": "Ваше общее имущество, где оно и кто за ним следит."
+  "What you own together, where it is and who looks after it.": "Ваше общее имущество, где оно и кто за ним следит.",
+  "Your templates": "Ваши шаблоны",
+  "Import a template…": "Импортировать шаблон…",
+  "Find templates online": "Найти шаблоны в интернете",
+  "Opens template websites in your web browser. Download one there, then import it here.": "Открывает сайты с шаблонами в вашем браузере. Скачайте шаблон там, затем импортируйте его сюда.",
+  "Templates you import appear here. They are kept on this device and work without the internet.": "Здесь появляются импортированные вами шаблоны. Они хранятся на этом устройстве и работают без интернета.",
+  "Template imported": "Шаблон импортирован",
+  "This file was not imported.": "Этот файл не импортирован.",
+  "Getting the preview ready…": "Подготовка предварительного просмотра…",
+  "Imported from {file}": "Импортировано из {file}",
+  "Checked for safety when it was imported, including by {scanner}.": "Проверен на безопасность при импорте, в том числе с помощью {scanner}.",
+  "Checked for safety when it was imported. No virus scanner on this computer could check it as well.": "Проверен на безопасность при импорте. Ни один антивирус на этом компьютере не смог дополнительно его проверить.",
+  "What Brightdesk changed": "Что изменил Brightdesk",
+  "What may look different": "Что может выглядеть иначе",
+  "Remove from your templates": "Удалить из ваших шаблонов",
+  "Your templates are kept on this device and work without the internet.": "Ваши шаблоны хранятся на этом устройстве и работают без интернета.",
+  "Your template": "Ваш шаблон",
+  "Remove this template? The file you downloaded is not changed.": "Удалить этот шаблон? Скачанный файл не изменится."
 }
