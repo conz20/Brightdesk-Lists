@@ -480,7 +480,10 @@ function renderListsWorkspace() {
   $('lists-empty').hidden = Boolean(list);
   $('lists-detail').hidden = !list;
   if (!list) { $('lists-title').textContent = 'Your lists'; $('lists-record-count').textContent = '0 records'; if (window.BrightdeskFrame?.isStarted()) window.BrightdeskProductWindow.arrange(); return; }
-  window.BrightdeskDocumentText.paint($('lists-detail'), list, { font: 'Font', size: 'Font size' });
+  window.BrightdeskDocumentText.paint($('lists-detail'), list);
+  // The menus beside the sort choices show the same font and size, in every language.
+  window.BrightdeskDocumentText.showChoice(document.querySelector('select[data-font-menu="font"]'), window.BrightdeskDocumentText.normalizeFont(list.fontFamily));
+  window.BrightdeskDocumentText.showChoice(document.querySelector('select[data-font-menu="size"]'), window.BrightdeskDocumentText.normalizeSize(list.fontSize));
   $('lists-title').textContent = list.title;
   $('lists-description').textContent = list.description || 'Keep your records organised in one place.';
   const columns = window.BrightdeskListsLook.columns(list);
