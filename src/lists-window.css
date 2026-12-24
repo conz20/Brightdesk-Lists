@@ -35,3 +35,7 @@ html.bd-lists .lists-field :is(input, select) { margin-top: 4px; }
 
 /* Text size chosen for the whole document. Headings keep their proportion to it. */
 html.bd-lists [data-text-size] :is(.lists-table td, .lists-table td :is(input, select), .lists-card) { height: auto; font-size: var(--text-size) !important; }
+
+/* Arabic: words start next to their icon from the right too, and Back points back. */
+html.bd-lists[dir="rtl"] :is(.bd-file-row, .bd-print-box, .bd-print-menu button, .bd-tpl-card) { text-align: right; }
+html.bd-lists[dir="rtl"] .bd-file-rail > button[aria-label]:first-child svg { transform: scaleX(-1); }
