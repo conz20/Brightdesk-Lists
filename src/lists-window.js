@@ -475,6 +475,14 @@
       templates: {
         items: window.BrightdeskListsTemplates.items,
         open: (id, { examples }) => addList(window.BrightdeskListsTemplates.build(window.BrightdeskListsService, id, { withExamples: examples })),
+        own: window.brightdesk.templates && {
+          list: () => window.brightdesk.templates.list(),
+          import: () => window.brightdesk.templates.import(),
+          open: id => starter.importFile(() => window.brightdesk.templates.open(id)),
+          preview: id => window.brightdesk.templates.preview(id),
+          remove: id => window.brightdesk.templates.remove(id),
+          findOnline: () => window.brightdesk.templates.findOnline()
+        },
         examples: 'With a few example items',
         note: 'The picture shows what opens. You can change everything, and delete the examples when you no longer need them.',
         shape: '2 / 1',

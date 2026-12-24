@@ -53,10 +53,11 @@ window.BrightdeskListsNew = (() => {
     const labelled = (text, box) => make('label', { className: 'lists-new-field' }, [text, box]);
 
     /* ---------- a file ---------- */
-    async function importFile() {
+    // `load` gives the rows: the chosen file, or an imported template.
+    async function importFile(load = () => window.brightdesk.readTableFile()) {
       let file;
       try {
-        file = await window.brightdesk.readTableFile();
+        file = await load();
       } catch (error) {
         const words = error.message.replace(/^Error invoking remote method '[^']+': (?:Error: )?/, '');
         dialog({

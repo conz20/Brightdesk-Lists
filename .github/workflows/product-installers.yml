@@ -27,7 +27,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: brightdesk-lists-installers-${{ github.workflow }}-${{ github.ref }}
+  group: brightdesk-lists-installers-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
