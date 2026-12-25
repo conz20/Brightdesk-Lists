@@ -50,7 +50,7 @@ The stylesheet is packaged with the desktop product and does not load from GitHu
 
 ## Languages
 
-The Lists window, with its toolbar, menus, panes, pop-up windows and File area, can be shown in 16 languages: English (Australia), Arabic, Chinese (Simplified and Traditional), French, German, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish, Turkish and Vietnamese.
+The Lists window, with its toolbar, menus, panes, pop-up windows and File area, can be shown in 34 languages: English (Australia), Amharic, Arabic, Bengali, Chinese (Simplified and Traditional), Czech, Dutch, Filipino, French, German, Greek, Hausa, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Malay, Persian, Polish, Portuguese (Brazil), Russian, Spanish, Swahili, Swedish, Tamil, Thai, Turkish, Ukrainian, Urdu, Vietnamese and Yoruba. Arabic, Hebrew, Persian and Urdu are shown right to left.
 
 - The first time it opens, Lists uses the language of the computer when it is one of these, and English otherwise. Another language can be chosen under Help, Languages. It works at once and needs no internet.
 - List names, columns, choices, views and items stay as you typed them, even a column called "Filter" or an item that says "Done".
@@ -60,6 +60,8 @@ The Lists window, with its toolbar, menus, panes, pop-up windows and File area, 
 - Hover tips are translated too, including the longer button tips and the tips inside pop-up windows. A keyboard shortcut in a tip stays as it is, such as (Ctrl+Shift+F).
 - The start page is translated too: every template's name, group, description and list of what is inside. The words inside lists made from a template stay as they are.
 - **Template search in every language:** a template is found by the words shown in the chosen language, and by its English name.
+- The Print page, the other File pages and the Fonts window are translated too. Names of fonts and of their styles stay as they are.
+- The font list, the size list and the Fonts window now open in every language. Before, they appeared only in English.
 - **Menus in every language:** the Share menu's save items and the short line under each template are translated too.
 - **Still in English:** the columns and example items of the ready-made lists, and a few messages of the older shared screens.
 - In Arabic the window runs from right to left.
@@ -174,6 +176,8 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 ## Desktop installer workflow
 
 The `product-installers.yml` quality job is the single automatic quality gate for pull requests and pushes to `main`. It runs the Node.js and Rust checks once on GitHub-hosted Ubuntu. The separate `quality.yml` workflow is now owner-triggered from `main` only, so the same full quality suite is not run twice on every push. The installer workflow starts only when the repository owner dispatches it from `main` with `build_installers=true`. The default is `false` and skips every installer job. It runs its required quality checks on GitHub-hosted Ubuntu before any explicitly requested Windows, macOS and Linux build.
+
+The macOS installer is universal: it runs on Apple-chip and Intel Macs. After the installer matrix, a GitHub-hosted Intel Mac (`macos-15-intel`) takes the same macOS installer, checks that its Rust native engine loads there, and installs it, uses it without internet, installs it again and uninstalls it.
 
 A change merged into `main` never cancels an installer build started by hand: each kind of start (push, pull request, manual) waits in its own lane, and `tests/installer-build-lane.test.js` checks this.
 
