@@ -176,6 +176,8 @@ See [docs/DESIGN_BRIEF.md](docs/DESIGN_BRIEF.md) for the screen designs, navigat
 
 The `product-installers.yml` quality job is the single automatic quality gate for pull requests and pushes to `main`. It runs the Node.js and Rust checks once on GitHub-hosted Ubuntu. The separate `quality.yml` workflow is now owner-triggered from `main` only, so the same full quality suite is not run twice on every push. The installer workflow starts only when the repository owner dispatches it from `main` with `build_installers=true`. The default is `false` and skips every installer job. It runs its required quality checks on GitHub-hosted Ubuntu before any explicitly requested Windows, macOS and Linux build.
 
+The macOS installer is universal: it runs on Apple-chip and Intel Macs. After the installer matrix, a GitHub-hosted Intel Mac (`macos-15-intel`) takes the same macOS installer, checks that its Rust native engine loads there, and installs it, uses it without internet, installs it again and uninstalls it.
+
 A change merged into `main` never cancels an installer build started by hand: each kind of start (push, pull request, manual) waits in its own lane, and `tests/installer-build-lane.test.js` checks this.
 
 Installer files are retained as GitHub Actions artifacts for review. They are not automatically published as customer downloads. Publishing is a separate owner-only action, restricted to an explicit approval from the `main` branch after all platform builds and verification checks pass.
