@@ -610,5 +610,16 @@
   "Remove from your templates": "從您的範本中移除",
   "Your templates are kept on this device and work without the internet.": "您的範本保存在這部裝置上，不需網際網路也能使用。",
   "Your template": "您的範本",
-  "Remove this template? The file you downloaded is not changed.": "要移除此範本嗎？您下載的檔案不會變更。"
+  "Remove this template? The file you downloaded is not changed.": "要移除此範本嗎？您下載的檔案不會變更。",
+  "Print what is on show": "列印目前顯示的內容",
+  "Print everything": "全部列印",
+  "Also what is hidden or finished": "包括隱藏或已完成的內容",
+  "Print chosen items": "列印所選項目",
+  "Print details": "列印詳細資料",
+  "One after another, with every field": "逐一列印，包含所有欄位",
+  "Fit width": "符合寬度",
+  "Show the whole width": "顯示整個寬度",
+  "Not taking jobs": "不接受工作",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "已傳送，但印表機已暫停。恢復後會列印。",
+  "Sent, but the printer is offline. It prints when the printer is back.": "已傳送，但印表機已離線。重新上線後會列印。"
 }

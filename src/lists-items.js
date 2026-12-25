@@ -676,6 +676,7 @@ window.BrightdeskListsItems = (() => {
       columnChoices,
       lookupBoxes,
       totalsRow,
+      chosen: () => [...chosen],
       toggleBin,
       changeChosen,
       deleteChosen,

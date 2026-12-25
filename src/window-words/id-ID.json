@@ -610,5 +610,16 @@
   "Remove from your templates": "Hapus dari templat Anda",
   "Your templates are kept on this device and work without the internet.": "Templat Anda disimpan di perangkat ini dan berfungsi tanpa internet.",
   "Your template": "Templat Anda",
-  "Remove this template? The file you downloaded is not changed.": "Hapus templat ini? File yang Anda unduh tidak berubah."
+  "Remove this template? The file you downloaded is not changed.": "Hapus templat ini? File yang Anda unduh tidak berubah.",
+  "Print what is on show": "Cetak yang ditampilkan",
+  "Print everything": "Cetak semuanya",
+  "Also what is hidden or finished": "Termasuk yang tersembunyi atau selesai",
+  "Print chosen items": "Cetak item yang dipilih",
+  "Print details": "Cetak detail",
+  "One after another, with every field": "Satu per satu, dengan semua bidang",
+  "Fit width": "Paskan lebar",
+  "Show the whole width": "Tampilkan seluruh lebar",
+  "Not taking jobs": "Tidak menerima tugas",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "Terkirim, tetapi printer dijeda. Pencetakan berjalan saat printer dimulai lagi.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "Terkirim, tetapi printer offline. Pencetakan berjalan saat printer kembali."
 }
