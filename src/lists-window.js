@@ -461,6 +461,17 @@
       }
     });
     $('lists-detail').querySelector('header').append(views);
+    const service = window.BrightdeskListsService;
+    const printing = window.BrightdeskListsPrint.create({
+      make,
+      printTable: frame.printTable,
+      current: currentList,
+      columnsOf: look.columns,
+      shownItems,
+      chosen: many.chosen,
+      textOf: (column, item) => (service.kindOf(column) === 'date' ? item.values[column.id] || '' : service.show(column, item.values[column.id])),
+      totalsRow: many.totalsRow
+    });
     frame.start({
       id: 'lists',
       layout: 'bar',
@@ -499,14 +510,9 @@
       },
       subject: () => currentList()?.title || 'Lists',
       emailText: () => [headings(), ...rows()].map(row => row.join('\t')).join('\n'),
-      printed: () => [
-        make('h1', { text: currentList()?.title || 'Lists' }),
-        make('p', { text: currentList()?.description || '' }),
-        frame.printTable(headings(), [
-          ...rows(),
-          ...(currentList() ? [many.totalsRow(look.columns(currentList()), shownItems(currentList()))].filter(Boolean) : [])
-        ])
-      ],
+      scopes: printing.scopes,
+      chooseScope: printing.choose,
+      printed: printing.printed,
       tabs: () => window.BrightdeskProductWindow.tabs,
       currentTab: () => 'home',
       openTab: () => {},
