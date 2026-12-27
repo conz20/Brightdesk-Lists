@@ -306,6 +306,17 @@
   "Move the list “{name}” and its items to the recycle bin?": "“{name}” listesi ve öğeleri geri dönüşüm kutusuna taşınsın mı?",
   "Delete this comment?": "Bu yorum silinsin mi?",
   "Delete the list “{name}” for good?": "“{name}” listesi kalıcı olarak silinsin mi?",
+  "Print what is on show": "Görüneni yazdır",
+  "Print everything": "Her şeyi yazdır",
+  "Also what is hidden or finished": "Gizli ve tamamlanmış olanlar da",
+  "Print chosen items": "Seçilen öğeleri yazdır",
+  "Print details": "Ayrıntıları yazdır",
+  "One after another, with every field": "Art arda, tüm alanlarla",
+  "Fit width": "Genişliğe sığdır",
+  "Show the whole width": "Tüm genişliği göster",
+  "Not taking jobs": "İş kabul etmiyor",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "Gönderildi, ancak yazıcı duraklatılmış. Yeniden başlayınca yazdıracak.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "Gönderildi, ancak yazıcı çevrimdışı. Geri gelince yazdıracak.",
   "Delete everything in the recycle bin for good?": "Geri dönüşüm kutusundaki her şey kalıcı olarak silinsin mi?",
   "Delete the view “{name}”? Your items stay as they are.": "“{name}” görünümü silinsin mi? Öğeleriniz olduğu gibi kalır.",
   "Delete the {name} column and everything in it?": "{name} sütunu ve içindeki her şey silinsin mi?",
@@ -610,5 +621,7 @@
   "Remove from your templates": "Şablonlarınızdan kaldır",
   "Your templates are kept on this device and work without the internet.": "Şablonlarınız bu cihazda saklanır ve internet olmadan çalışır.",
   "Your template": "Şablonunuz",
-  "Remove this template? The file you downloaded is not changed.": "Bu şablon kaldırılsın mı? İndirdiğiniz dosya değişmez."
+  "Remove this template? The file you downloaded is not changed.": "Bu şablon kaldırılsın mı? İndirdiğiniz dosya değişmez.",
+  "Stays on this computer": "Bu bilgisayarda kalır",
+  "Dictation language": "Dikte dili"
 }

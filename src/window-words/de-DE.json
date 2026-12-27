@@ -306,6 +306,17 @@
   "Move the list “{name}” and its items to the recycle bin?": "Die Liste „{name}“ und ihre Elemente in den Papierkorb verschieben?",
   "Delete this comment?": "Diesen Kommentar löschen?",
   "Delete the list “{name}” for good?": "Die Liste „{name}“ endgültig löschen?",
+  "Print what is on show": "Angezeigtes drucken",
+  "Print everything": "Alles drucken",
+  "Also what is hidden or finished": "Auch Ausgeblendetes und Erledigtes",
+  "Print chosen items": "Ausgewählte Elemente drucken",
+  "Print details": "Einzelheiten drucken",
+  "One after another, with every field": "Nacheinander, mit jedem Feld",
+  "Fit width": "Breite anpassen",
+  "Show the whole width": "Die ganze Breite zeigen",
+  "Not taking jobs": "Nimmt keine Aufträge an",
+  "Sent, but the printer is paused. It prints when the printer starts again.": "Gesendet, aber der Drucker ist angehalten. Er druckt, sobald er wieder startet.",
+  "Sent, but the printer is offline. It prints when the printer is back.": "Gesendet, aber der Drucker ist offline. Er druckt, sobald er wieder da ist.",
   "Delete everything in the recycle bin for good?": "Alles im Papierkorb endgültig löschen?",
   "Delete the view “{name}”? Your items stay as they are.": "Die Ansicht „{name}“ löschen? Ihre Elemente bleiben unverändert.",
   "Delete the {name} column and everything in it?": "Die Spalte {name} und ihren gesamten Inhalt löschen?",
@@ -610,5 +621,7 @@
   "Remove from your templates": "Aus Ihren Vorlagen entfernen",
   "Your templates are kept on this device and work without the internet.": "Ihre Vorlagen bleiben auf diesem Gerät und funktionieren ohne Internet.",
   "Your template": "Ihre Vorlage",
-  "Remove this template? The file you downloaded is not changed.": "Diese Vorlage entfernen? Die heruntergeladene Datei bleibt unverändert."
+  "Remove this template? The file you downloaded is not changed.": "Diese Vorlage entfernen? Die heruntergeladene Datei bleibt unverändert.",
+  "Stays on this computer": "Bleibt auf diesem Computer",
+  "Dictation language": "Diktiersprache"
 }
