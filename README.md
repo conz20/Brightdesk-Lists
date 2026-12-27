@@ -26,6 +26,7 @@ The project development and validation runtime is **Node.js 26.14.0 LTS**. The R
 This repository contains the desktop source for Brightdesk Lists. Electron hosts the desktop interface, the product module is maintained in `src/lists-service.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is a vector drawing of the real window.
 
 - **Installed-program check matches the terms change**: the Windows and macOS installer check no longer waits for an in-product Terms screen, because those installers already ask for agreement; Linux still does. `tests/installed-check-terms.test.js` keeps the check in step with `src/installer-terms-policy.js`.
+- The ribbon always fits the window: when it is narrow, small buttons keep only their icons (their names stay as tips), then whole groups fold into one button that opens them.
 - [Desktop interface](src/index.html)
 - [Brightdesk Lists feature module](src/lists-service.js)
 - [Brightdesk visual system](src/design-system.css)
