@@ -147,6 +147,8 @@ The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in
 
 `src/frame/` holds the window shared by the Brightdesk products, and `src/lists-window.js` holds the parts that belong to Lists. Dictation uses `sherpa-onnx` 2.0.4 and the Moonshine Tiny English model, and the multilingual Whisper base model for 18 other languages, which `scripts/prepare-speech-model.js` fetches and checks when Lists is packaged; Lists itself never downloads it. Dictation has been checked on Linux only, with a recording played through a pretend microphone. Real microphones, Windows, macOS and Australian accents are still to be tested.
 
+If Lists' own speech files cannot start, Brightdesk Voice takes over for English. It runs the Moonshine model in its own native host, which the installer carries in `native-host/dictation`, and hears the microphone itself, on this computer. `src/frame/speech-backup.js` decides when Voice may help: only for English, and not when the microphone is missing or not allowed. Copies without that folder, such as Intel Macs, keep Lists' own dictation only. Voice dictation was checked in Brightdesk Voice's own CI on Linux, Windows x64 and Apple Silicon macOS with synthetic speech; it has not been tried inside an installed Lists yet.
+
 ## Current first-use workflows
 
 - Create, rename and delete separate lists.
