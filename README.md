@@ -284,3 +284,7 @@ The installer builds the pinned local RVC CPU host and matching oneDNN THREADPOO
 It needs a display, so `npm test` skips it. To run it on Windows or macOS, use `BRIGHTDESK_OFFLINE_E2E=1 npm run test:offline`. On Linux, put `xvfb-run -a` in front. To keep the evidence files, set `BRIGHTDESK_OFFLINE_REPORT` to a folder. `.github/workflows/offline-acceptance.yml` runs the test on Windows, macOS and Linux for every change to Lists, and keeps the evidence for 30 days.
 
 The test runs Lists from its source code. The installed builds and update checks against a real release have not been tested offline yet, so the offline-first status stays **Not yet evidenced** until they are.
+
+## When the Mac checks run
+
+Windows and Linux checks run on every change to Brightdesk Lists. The Mac checks run once a day, early in the morning Sydney time, and in every run started by hand, which includes every release. The free GitHub plan has few Mac machines, and running them on every change held all work up for more than a day. A fault that affects only Mac can therefore reach `main` and be found the next morning. The project owner approved this on 28 December 2026.
