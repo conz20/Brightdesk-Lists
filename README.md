@@ -219,7 +219,11 @@ Brightdesk is an independent product; these source imports do not imply Microsof
 
 ### Spelling dictionaries and the network
 
-On Windows and Linux, Electron's built-in spell checker used to download dictionaries from a Google server when the program opened. `src/spellcheck-network.js` stops that. The automatic red underlines therefore no longer appear there. Spelling can be checked only with a dictionary installed through Brightdesk, and no Brightdesk dictionary pack has been released yet. macOS keeps its own spell checker.
+On Windows and Linux, Electron's built-in spell checker used to download dictionaries from a Google server when the program opened. `src/spellcheck-network.js` stops that. English word lists (Australia, Canada, United Kingdom and United States) come with Brightdesk Lists in `src/spelling/` instead, and `src/bundled-spelling.js` puts them where the checker looks. Spelling follows the English of the computer. Windows uses its own list where it has one. macOS uses its own spell checker.
+
+Wrong words are underlined in red while somebody types. A right click in a text box offers up to five corrections, with Cut, Copy and Paste (`src/spelling-menu.js`). There is no "add to dictionary" yet. Linux does not check other languages. `tests/spelling.e2e.test.js` checks this in the real program, with the offline checks.
+
+The word lists are the files Electron publishes with version 45.8.2 (`src/spelling/files.json` has their SHA-256). They are made from SCOWL. Their licences are beside them.
 
 ### Saved work after a sudden stop
 
@@ -297,7 +301,7 @@ The test runs Lists from its source code.
 - OF-005: a template import stopped at its write boundary (the half-written `.staging` folder the library leaves before its final move) and an entry with its description cut short are not offered, and the complete template still opens. The lists themselves live in Chromium's local storage, whose journal cannot be stopped at a chosen byte from outside;
 - OF-007 and OF-008: an optional font download and the update check fail cleanly offline while an item added meanwhile is saved; after reconnecting, nothing is repeated by itself and asking for new fonts works again without a restart;
 - OF-010: unique marker words in list and column names, items, the Excel file name and folders appear in no request, and only the update and Brightdesk-Fonts addresses are asked for (the fonts one only after a font is asked for);
-- OF-011: bundled fonts and language packs work offline and a language that is not provided gives only its own message. Spelling is recorded as a **gap** on Windows and Linux, because no dictionary comes with this build (see "Spelling dictionaries and the network"), and as **not run** on macOS, whose own checker the test cannot read;
+- OF-011: bundled fonts and language packs work offline and a language that is not provided gives only its own message. A wrong word typed in a text box gets a correction from the right-click menu;
 - OF-012: lists kept under the earlier storage name (`brightdesk-docs-v2`) are read offline and saved under the current one after a change.
 
 `tests/installed-acceptance.test.js` proves the stand-in internet catches customer words in an address, a header or the start of a secure connection, and that the Excel file and the interrupted template import behave as the check expects. Brightdesk Lists offers no online language-resource download, and the update check is not yet configured in these builds, so a real update feed failing has not been tested, and the offline-first status stays **In progress**.
