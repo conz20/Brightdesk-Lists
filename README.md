@@ -274,6 +274,10 @@ Rust/JavaScript parity, benchmark benefit and packaged Windows/macOS/Linux runti
 
 Search first runs in JavaScript. For very large lists (at least 100 records and 5 MiB of plain English text) the local Rust engine is used, and it looks through the same words. On the test data Rust was about 10 times faster there. If the Rust engine cannot load, JavaScript does all the work and nothing is lost. Every installer build starts the packaged program and checks that Rust answers a search inside it, on Windows, macOS and Linux. Rust works only on this computer and has no network access.
 
+### Readable text
+
+The hint in an empty box can be read in light and dark mode (a contrast of at least 4.5 to 1). `tests/readable-text.test.js` checks this.
+
 ### Mac microphone permission
 
 A signed Mac build blocks the microphone unless the installer declares it. `installer/entitlements.mac.plist` now does, so dictation and local voice conversion can ask for permission once the installers are signed. This has not been tested in a signed build, because signing credentials are not set up yet.

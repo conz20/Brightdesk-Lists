@@ -1,4 +1,6 @@
 /* Brightdesk Lists: side list, item grid and board */
+/* Text that has to stay readable in light and dark mode. */
+html.bd-lists :is(input, textarea)::placeholder { color: var(--bd-quiet); opacity: 1; }
 html.bd-lists :is(#lists-new-list-form, #lists-status, #lists-rename, #lists-delete, #lists-add-record, details, #lists-sort-button) { display: none; }
 html.bd-lists .lists-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 0; background: var(--bd-bar); overflow: hidden; }
 html.bd-lists #lists-detail:not([hidden]) { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 16px 20px 0; }
