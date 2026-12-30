@@ -317,3 +317,7 @@ The test runs Lists from its source code.
 ## When the Mac checks run
 
 Windows and Linux checks run on every change to Brightdesk Lists. The Mac checks run once a day, early in the morning Sydney time, and in every run started by hand, which includes every release. The free GitHub plan has few Mac machines, and running them on every change held all work up for more than a day. A fault that affects only Mac can therefore reach `main` and be found the next morning. The project owner approved this on 28 December 2026.
+
+### App folder tests and build output
+
+The app folder script and its tests copy the repository into ten folders. They leave out `rust/target` and the built `native/*.node`, which git never keeps. After `npm run rust:check` the Rust build folder is about 270 MB, and copying it ten times made the same tests run past the 15-minute CI limit in Brightdesk Sheets on 28 December 2026.
