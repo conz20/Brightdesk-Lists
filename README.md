@@ -331,3 +331,7 @@ The app folder script and its tests copy the repository into ten folders. They l
 ### Intel Mac installed-app acceptance
 
 The installed-app import check opens the newly created list from the sidebar and waits until it is active before searching its imported items. This avoids treating a list-selection transition as a failed search on slower Intel Mac runners. The named `fix/intel-mac-import-acceptance-2026-12-31` repair pull request runs the Apple Silicon installer matrix and the separate Intel Mac check; ordinary pull requests keep the normal Windows/Linux matrix, and scheduled or manually started runs cover all three desktop platforms.
+
+### Dependency security note
+
+The build-time `js-yaml` dependency is locked to patched version `4.3.3` to address GHSA-2xrw-5p2q-h55j. Electron Builder remains pinned at `26.18.1`. This is a dependency and lockfile security update only; it does not change the product UI, customer data formats or application workflows.
