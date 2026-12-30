@@ -7,7 +7,8 @@
 //
 // Cases (see docs/architecture/OFFLINE_FIRST_TEST_EXECUTION_MATRIX.md in Brightdesk-suite):
 //   OF-003 a list, a column of its own, items; editing an item; sorting, filtering and searching; saved on this computer
-//   OF-004 an Excel file brought in as a new list through the product's own import window; the list saved as CSV text
+//   OF-004 an Excel file brought in as a new list through the product's own import window; the list exported as CSV
+//          through the Export button and the system's Save window, and the CSV file read back from disk
 //   OF-005 a template import stopped half way is never offered and the complete one still opens
 //   OF-007 the update check and an optional font download fail cleanly while work carries on and saves
 //   OF-008 after reconnecting, the optional action works again and nothing is repeated by itself
@@ -23,6 +24,46 @@ const os = require('node:os');
 const path = require('node:path');
 
 const { UPDATE_HOSTS, FONT_HOST, Page, until, pause, standInInternet, freePort, start, cutPower, leaveHome } = require('./verify-offline-work.js');
+
+// Answers the system's Save window inside the program's main process, as a person would, with the files this check
+// chose. Lists' Export hands the CSV to the window as a download, and a download asks for the Save window unless its
+// place is already set, so setting the place answers the window. It runs there through Node's inspector (--inspect),
+// so nothing in Brightdesk Lists is changed for the test. Each chosen file answers one download, in order; any other
+// download is cancelled. Every download is noted with how it ended, so the check sees what Lists really wrote.
+function answerSaveWindows(electron, chosen) {
+  const downloads = electron.session.defaultSession;
+  const store = (globalThis.brightdeskTestDownloads ||= {});
+  if (store.listener) downloads.off('will-download', store.listener);
+  store.asked = [];
+  const queue = [...(chosen?.save || [])];
+  store.listener = (event, item) => {
+    const file = queue.shift() || null;
+    const note = { suggested: String(item.getFilename()), type: String(item.getMimeType()), answered: file, state: 'progressing' };
+    store.asked.push(note);
+    if (!file) {
+      note.state = 'cancelled';
+      item.cancel();
+      return;
+    }
+    item.setSavePath(file);
+    item.once('done', (done, state) => {
+      note.state = state;
+    });
+  };
+  downloads.on('will-download', store.listener);
+  return true;
+}
+
+// Gives downloads back their own Save window.
+function restoreSaveWindows(electron) {
+  const store = globalThis.brightdeskTestDownloads;
+  if (!store?.listener) return false;
+  electron.session.defaultSession.off('will-download', store.listener);
+  store.listener = null;
+  return true;
+}
+
+const inMain = action => `value => (${action})(process.mainModule.require('electron'), value)`;
 
 // Looks for any of the words in what the stand-in internet received, in the spellings a request could carry them.
 function findWords(carried, words) {
@@ -105,9 +146,12 @@ class Cases {
 // The window opens on Home, like Word's start screen; "home" keeps it there.
 async function openProduct(program, profile, internet, { home = false } = {}) {
   const port = await freePort();
-  const child = start(program, profile, port, internet.port);
+  const mainPort = await freePort();
+  const child = start(program, profile, port, internet.port, [`--inspect=127.0.0.1:${mainPort}`]);
   try {
-    return await reachWork(child, port, home);
+    const opened = await reachWork(child, port, home);
+    opened.page.mainPort = mainPort;
+    return opened;
   } catch (error) {
     // A program that never finished opening is stopped here, so it cannot hold the customer's folder.
     await cutPower(child);
@@ -332,19 +376,55 @@ async function main() {
     });
 
     await cases.check('OF-004 export', 'Save the list as CSV with the Export button; the text is made on this computer', async () => {
-      // The file is handed to the system's Save window, which an unattended test cannot answer, so the text is
-      // read on its way there and the window is not opened.
+      // The text is read on its way to the Save window here; "OF-004 export file" writes it through that window.
       await page.run(`() => {
         window.__bdExported = [];
+        window.__bdReal = { make: URL.createObjectURL, click: HTMLAnchorElement.prototype.click };
         const make = URL.createObjectURL;
         URL.createObjectURL = blob => { window.__bdExported.push(blob); return make.call(URL, blob); };
         const click = HTMLAnchorElement.prototype.click;
         HTMLAnchorElement.prototype.click = function () { if (this.download && this.href.startsWith('blob:')) { window.__bdSavedAs = this.download; return; } return click.call(this); };
       }`);
-      await page.click('Export');
-      const csv = await until('the CSV text', () => page.run('async () => window.__bdExported.length && { name: window.__bdSavedAs, text: await window.__bdExported.at(-1).text() }'), 15);
+      let csv;
+      try {
+        await page.click('Export');
+        csv = await until('the CSV text', () => page.run('async () => window.__bdExported.length && { name: window.__bdSavedAs, text: await window.__bdExported.at(-1).text() }'), 15);
+      } finally {
+        // The window gets its own downloads back, so the next case uses the real Export.
+        await page.run('() => { URL.createObjectURL = window.__bdReal.make; HTMLAnchorElement.prototype.click = window.__bdReal.click; }');
+      }
       for (const word of [words.column, words.apple, words.banana, words.cherry, '50']) if (!csv.text.includes(word)) throw new Error(`The CSV text lacks "${word}": ${csv.text.slice(0, 300)}`);
-      return { notRun: `the Export button made CSV text on this computer (${csv.text.split(/\r\n/).length} lines, file name "${csv.name}", with the new column and every item), but writing the file opens the system's Save window, which an unattended test cannot answer, so no file was written` };
+      return `the Export button made CSV text on this computer (${csv.text.split(/\r\n/).length} lines, file name "${csv.name}", with the new column and every item), read back here from the window`;
+    });
+
+    await cases.check('OF-004 export file', 'Export the list as a CSV file through the Export button and the system\u2019s Save window, and read the file back from disk', async () => {
+      let main;
+      try {
+        main = await Page.open(page.mainPort, /./, 'node');
+      } catch (error) {
+        return { notRun: `The program's main process could not be reached with --inspect (${error.message}), so the system's Save window could not be answered.` };
+      }
+      const folder = path.join(work, `Exported ${M}`);
+      fs.mkdirSync(folder, { recursive: true });
+      const file = path.join(folder, `List ${M}.csv`);
+      try {
+        await main.run(inMain(answerSaveWindows), { save: [file] });
+        await page.click('Export');
+        const asked = await until("the system's Save window and the file", async () => {
+          const list = await main.run('() => globalThis.brightdeskTestDownloads.asked');
+          return list.length && list.every(item => item.state !== 'progressing') && list;
+        }, 30);
+        if (asked.length !== 1 || asked[0].state !== 'completed') throw new Error(`Lists' Save window was asked for ${JSON.stringify(asked)}`);
+        if (!/\.csv$/i.test(asked[0].suggested)) throw new Error(`The Save window suggested "${asked[0].suggested}", not a CSV file.`);
+        const text = fs.readFileSync(file, 'utf8');
+        for (const word of [words.column, words.apple, words.banana, words.cherry, '50']) if (!text.includes(word)) throw new Error(`The CSV file lacks "${word}": ${text.slice(0, 300)}`);
+        const left = fs.readdirSync(folder).filter(name => name !== path.basename(file));
+        if (left.length) throw new Error(`Exporting left other files beside the CSV: ${JSON.stringify(left)}`);
+        return `in the installed program, the Export button opened the system's Save window for "${asked[0].suggested}" (${asked[0].type || 'no type given'}); the test answered it with "${path.basename(file)}" in a folder of its own, and Lists wrote a CSV file of ${Buffer.byteLength(text)} bytes with the new column and every item, read back here from disk, and nothing else in that folder. The window was answered inside the program's main process, reached with --inspect, because an unattended test cannot click it.`;
+      } finally {
+        await main.run(inMain(restoreSaveWindows)).catch(() => {});
+        main.close();
+      }
     });
 
     // A last word in and a sudden stop.
@@ -539,7 +619,6 @@ async function main() {
     });
 
     report.notRun = [
-      { id: 'OF-004 export file', reason: "Writing the CSV file needs the system's Save window; the CSV text was checked instead." },
       { id: 'OF-004 import through the Open window', reason: "Choosing a file with the Import button needs the system's Open window; the file went through the template library and the product's own import window instead." },
       { id: 'OF-005 lists storage', reason: "The lists live in Chromium's local storage, whose journal cannot be stopped at a chosen byte from outside; a sudden stop after saving is covered by the reopen case." },
       { id: 'OF-007 language-resource download', reason: 'Brightdesk Lists offers no online language-resource download; its language packs are bundled.' },
@@ -569,7 +648,7 @@ async function main() {
   console.log(`No offline acceptance case failed on ${label} (${report.platform}).${open.length ? ` Not passed and recorded as such: ${open.join(', ')}.` : ''}`);
 }
 
-module.exports = { findWords, openProduct, makeWorkbook, placeTemplate, interruptTemplateImport };
+module.exports = { findWords, openProduct, makeWorkbook, placeTemplate, interruptTemplateImport, answerSaveWindows, restoreSaveWindows };
 
 if (require.main === module)
   main().then(
