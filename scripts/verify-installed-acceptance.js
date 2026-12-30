@@ -7,7 +7,8 @@
 //
 // Cases (see docs/architecture/OFFLINE_FIRST_TEST_EXECUTION_MATRIX.md in Brightdesk-suite):
 //   OF-003 a list, a column of its own, items; editing an item; sorting, filtering and searching; saved on this computer
-//   OF-004 an Excel file brought in as a new list through the product's own import window; the list exported as CSV
+//   OF-004 an Excel file chosen in the system's Open window with the Import button, and one brought in through the
+//          product's own import window, become new lists; the list exported as CSV
 //          through the Export button and the system's Save window, and the CSV file read back from disk
 //   OF-005 a template import stopped half way is never offered and the complete one still opens
 //   OF-007 the update check and an optional font download fail cleanly while work carries on and saves
@@ -60,6 +61,31 @@ function restoreSaveWindows(electron) {
   if (!store?.listener) return false;
   electron.session.defaultSession.off('will-download', store.listener);
   store.listener = null;
+  return true;
+}
+
+// Answers the system's Open window the same way: dialog.showOpenDialog is replaced in the main process with an answer
+// of the files this check chose, one per window, in order; any other Open window is cancelled. Every window asked
+// for is noted with the file types it offered.
+function answerOpenWindows(electron, chosen) {
+  const { dialog } = electron;
+  const store = (globalThis.brightdeskTestOpenWindows ||= { own: dialog.showOpenDialog });
+  store.asked = [];
+  const queue = [...(chosen?.open || [])];
+  dialog.showOpenDialog = async (...given) => {
+    const options = (given.length > 1 ? given[given.length - 1] : given[0]) || {};
+    const file = queue.shift() || null;
+    store.asked.push({ extensions: (options.filters || []).flatMap(filter => filter.extensions || []), answered: file });
+    return file ? { canceled: false, filePaths: [file] } : { canceled: true, filePaths: [] };
+  };
+  return true;
+}
+
+// Puts the program's own Open window back.
+function restoreOpenWindows(electron) {
+  const store = globalThis.brightdeskTestOpenWindows;
+  if (!store?.own) return false;
+  electron.dialog.showOpenDialog = store.own;
   return true;
 }
 
@@ -257,6 +283,7 @@ async function main() {
     typedWhileFailing: `Added while offline ${M}`,
     imported: `Imported ${M}-xlsx`,
     importedList: `Stock ${M}`,
+    chosenList: `Chosen ${M}`,
     legacy: `Legacy item ${M}-legacy`
   };
   const work = fs.mkdtempSync(path.join(os.tmpdir(), `brightdesk-accept-${M}-`));
@@ -427,6 +454,33 @@ async function main() {
       }
     });
 
+    await cases.check('OF-004 import through the Open window', "An Excel file chosen in the system's Open window with the Import button becomes a new list", async () => {
+      let main;
+      try {
+        main = await Page.open(page.mainPort, /./, 'node');
+      } catch (error) {
+        return { notRun: `The program's main process could not be reached with --inspect (${error.message}), so the system's Open window could not be answered.` };
+      }
+      const before = fs.readFileSync(importFile);
+      try {
+        await main.run(inMain(answerOpenWindows), { open: [importFile] });
+        await page.click('Import');
+        await until('the import window', () => page.run("() => !!document.querySelector('dialog.bd-dialog[aria-label=\"New list from a file\"]')"), 30);
+        await page.type('dialog.bd-dialog[aria-label="New list from a file"] input[type="text"]', words.chosenList);
+        await page.click('Create list');
+        const list = await until('the list from the chosen file', async () => (await lists(page)).find(item => item.title === words.chosenList && item.items.length === 3), 30);
+        const asked = await main.run('() => globalThis.brightdeskTestOpenWindows.asked');
+        if (asked.length !== 1 || asked[0].answered !== importFile) throw new Error(`Lists' Open window was asked for ${JSON.stringify(asked)}`);
+        if (!asked[0].extensions.includes('xlsx')) throw new Error(`The Open window did not offer Excel files: ${JSON.stringify(asked[0].extensions)}`);
+        if (!fs.readFileSync(importFile).equals(before)) throw new Error('Bringing the file in changed the file itself.');
+        await until('the chosen list to be kept', async () => (await kept(page)).includes(words.chosenList), 15);
+        return `in the installed program, the Import button opened the system's Open window offering ${JSON.stringify(asked[0].extensions)}; the test answered it with "${path.basename(importFile)}", and Lists made "${list.title}" with ${list.items.length} items, kept on this computer, and left the file unchanged. The window was answered inside the program's main process, reached with --inspect, because an unattended test cannot click it.`;
+      } finally {
+        await main.run(inMain(restoreOpenWindows)).catch(() => {});
+        main.close();
+      }
+    });
+
     // A last word in and a sudden stop.
     await pause(4000);
     page.close();
@@ -467,7 +521,7 @@ async function main() {
       await search(page, '');
       if (found.length !== 1) throw new Error(`Search in the imported list showed ${JSON.stringify(found)}`);
       await until('the imported list to be kept', async () => (await kept(page)).includes(`${words.imported} three`), 15);
-      return `the installed program read the Excel file, its import window showed ${JSON.stringify(preview.split('\n').filter(Boolean).slice(0, 4))}..., and made "${list.title}" with ${list.items.length} items and columns ${JSON.stringify(list.columns.map(column => `${column.name} (${column.type})`))}; search found ${JSON.stringify(found)}. The file was put in the template library by the product's own library code, because the Import buttons open the system's Open window.`;
+      return `the installed program read the Excel file, its import window showed ${JSON.stringify(preview.split('\n').filter(Boolean).slice(0, 4))}..., and made "${list.title}" with ${list.items.length} items and columns ${JSON.stringify(list.columns.map(column => `${column.name} (${column.type})`))}; search found ${JSON.stringify(found)}. The file was put in the template library by the product's own library code; the Import button's Open window is its own case.`;
     });
 
     await cases.check('OF-002/OF-003 reopen', 'Everything is there after a sudden stop and a restart', async () => {
@@ -619,7 +673,6 @@ async function main() {
     });
 
     report.notRun = [
-      { id: 'OF-004 import through the Open window', reason: "Choosing a file with the Import button needs the system's Open window; the file went through the template library and the product's own import window instead." },
       { id: 'OF-005 lists storage', reason: "The lists live in Chromium's local storage, whose journal cannot be stopped at a chosen byte from outside; a sudden stop after saving is covered by the reopen case." },
       { id: 'OF-007 language-resource download', reason: 'Brightdesk Lists offers no online language-resource download; its language packs are bundled.' },
       { id: 'OF-012 interrupted migration', reason: 'There is no separate migration write to interrupt: the earlier storage name is read on opening and the current one written by the next save.' },
@@ -648,7 +701,7 @@ async function main() {
   console.log(`No offline acceptance case failed on ${label} (${report.platform}).${open.length ? ` Not passed and recorded as such: ${open.join(', ')}.` : ''}`);
 }
 
-module.exports = { findWords, openProduct, makeWorkbook, placeTemplate, interruptTemplateImport, answerSaveWindows, restoreSaveWindows };
+module.exports = { findWords, openProduct, makeWorkbook, placeTemplate, interruptTemplateImport, answerSaveWindows, restoreSaveWindows, answerOpenWindows, restoreOpenWindows };
 
 if (require.main === module)
   main().then(

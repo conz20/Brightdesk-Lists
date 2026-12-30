@@ -12,7 +12,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const { standInInternet } = require('../scripts/verify-offline-work.js');
-const { findWords, makeWorkbook, placeTemplate, interruptTemplateImport, answerSaveWindows, restoreSaveWindows } = require('../scripts/verify-installed-acceptance.js');
+const { findWords, makeWorkbook, placeTemplate, interruptTemplateImport, answerSaveWindows, restoreSaveWindows, answerOpenWindows, restoreOpenWindows } = require('../scripts/verify-installed-acceptance.js');
 const { createTemplateLibrary } = require('../src/template-library');
 const { readTableFile } = require('../src/table-file');
 
@@ -165,4 +165,34 @@ test('putting the Save window back without having answered it changes nothing', 
   const main = inFreshMainProcess();
   assert.equal(main.run(restoreSaveWindows), false);
   assert.equal(main.defaultSession.listenerCount('will-download'), 0);
+});
+
+function withOpenWindow() {
+  const own = async () => ({ canceled: false, filePaths: ['/the/real/window.xlsx'] });
+  const electron = { dialog: { showOpenDialog: own } };
+  const context = vm.createContext({});
+  const run = (helper, value) => vm.runInContext(`(${helper})`, context)(electron, value);
+  return { electron, own, run, asked: () => plain(vm.runInContext('globalThis.brightdeskTestOpenWindows.asked', context)) };
+}
+
+test('the Open window is answered with the chosen file, then cancelled, and noted with the file types it offered', async () => {
+  const main = withOpenWindow();
+  assert.equal(main.run(answerOpenWindows, { open: ['/work/Stock.xlsx'] }), true);
+  const options = { properties: ['openFile'], filters: [{ name: 'CSV and Excel files', extensions: ['csv', 'xlsx'] }] };
+  assert.deepEqual(plain(await main.electron.dialog.showOpenDialog({ id: 'window' }, options)), { canceled: false, filePaths: ['/work/Stock.xlsx'] });
+  assert.deepEqual(plain(await main.electron.dialog.showOpenDialog(options)), { canceled: true, filePaths: [] });
+  assert.deepEqual(main.asked(), [
+    { extensions: ['csv', 'xlsx'], answered: '/work/Stock.xlsx' },
+    { extensions: ['csv', 'xlsx'], answered: null }
+  ]);
+});
+
+test("the program's own Open window comes back, also after answering twice", () => {
+  const main = withOpenWindow();
+  assert.equal(main.run(restoreOpenWindows), false);
+  main.run(answerOpenWindows, { open: ['/work/one.xlsx'] });
+  main.run(answerOpenWindows, { open: ['/work/two.xlsx'] });
+  assert.notEqual(main.electron.dialog.showOpenDialog, main.own);
+  assert.equal(main.run(restoreOpenWindows), true);
+  assert.equal(main.electron.dialog.showOpenDialog, main.own);
 });
