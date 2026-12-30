@@ -1,0 +1,39 @@
+name: Refresh the locked js-yaml security fix
+
+on:
+  push:
+    branches:
+      - fix/intel-mac-import-acceptance-2026-12-31
+
+permissions:
+  contents: read
+
+jobs:
+  refresh-lock:
+    name: Regenerate package-lock with patched js-yaml
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out isolated Lists repair branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up pinned Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          cache: npm
+      - name: Regenerate package-lock without changing application dependencies
+        run: npm run lock:prepare
+      - name: Confirm patched js-yaml is resolved
+        run: |
+          node -e "const p=require('./package-lock.json'); const v=p.packages['node_modules/js-yaml']?.version; console.log('js-yaml:',v); if(v!=='4.3.3') process.exit(1)"
+      - name: Verify a clean install against the regenerated lockfile
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify the high-severity dependency finding is cleared
+        run: npm audit --audit-level=high
+      - name: Upload regenerated package-lock
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Brightdesk-Lists-patched-package-lock
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 7
