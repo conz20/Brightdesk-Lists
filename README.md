@@ -336,6 +336,10 @@ The test runs Lists from its source code.
 
 `tests/installed-acceptance.test.js` proves the stand-in internet catches customer words in an address, a header or the start of a secure connection, and that the Excel file and the interrupted template import behave as the check expects. Brightdesk Lists offers no online language-resource download, and the update check is not yet configured in these builds, so a real update feed failing has not been tested, and the offline-first status stays **In progress**.
 
+## The former Suite
+
+Brightdesk Lists is a product of its own. The former Suite's welcome page, product list and product centre have been removed. If saved settings cannot be read, Lists still opens.
+
 ## While the window opens
 
 Nothing is drawn until the Brightdesk Lists window has started. Before this, the page the window is built from showed for a moment each time the window opened.
