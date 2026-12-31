@@ -246,10 +246,26 @@ async function addItem(page, values) {
   await until(`the item "${values.title}"`, async () => (await page.run('() => JSON.parse(JSON.stringify(currentList()?.items || []))')).some(item => item.values.title === values.title));
 }
 
-async function search(page, words) {
+// Searches as a person types. With the number of items a search should show, it waits up to 15 seconds for them,
+// because a slow test computer can still be busy just after Lists starts; what it shows in the end is still checked.
+async function search(page, words, expected) {
   await set(page, '#lists-search', words);
-  await pause(600);
-  return shownTitles(page);
+  if (expected === undefined) {
+    await pause(600);
+    return shownTitles(page);
+  }
+  const began = Date.now();
+  let shown = [];
+  try {
+    await until(`the search for "${words}" to show ${expected} item(s)`, async () => {
+      shown = await shownTitles(page);
+      return shown.length === expected;
+    }, 15);
+  } catch {
+    // Not shown in time: the caller's own check reports what was shown.
+  }
+  search.waited = Date.now() - began;
+  return shown;
 }
 
 // One second of a quiet tone, made here, so dictation has real sound to work on without a microphone.
@@ -376,9 +392,9 @@ async function main() {
       await set(page, '#lists-status-filter', '');
 
       // Search.
-      const found = await search(page, words.cherry);
+      const found = await search(page, words.cherry, 1);
       if (found.length !== 1 || found[0] !== words.cherry) throw new Error(`Search showed ${JSON.stringify(found)}`);
-      const byNote = await search(page, `${M} note`);
+      const byNote = await search(page, `${M} note`, 1);
       if (byNote.length !== 1 || byNote[0] !== words.banana) throw new Error(`Searching the notes showed ${JSON.stringify(byNote)}`);
       await search(page, '');
 
@@ -522,11 +538,11 @@ async function main() {
       await page.click(words.importedList);
       await until('the imported list to become the active list', () =>
         page.run(title => currentList()?.title === title && currentList()?.items?.length === 3, words.importedList), 15);
-      const found = await search(page, `${M}-xlsx two`);
+      const found = await search(page, `${M}-xlsx two`, 1);
       await search(page, '');
       if (found.length !== 1) throw new Error(`Search in the imported list showed ${JSON.stringify(found)}`);
       await until('the imported list to be kept', async () => (await kept(page)).includes(`${words.imported} three`), 15);
-      return `the installed program read the Excel file, its import window showed ${JSON.stringify(preview.split('\n').filter(Boolean).slice(0, 4))}..., and made "${list.title}" with ${list.items.length} items and columns ${JSON.stringify(list.columns.map(column => `${column.name} (${column.type})`))}; search found ${JSON.stringify(found)}. The file was put in the template library by the product's own library code; the Import button's Open window is its own case.`;
+      return `the installed program read the Excel file, its import window showed ${JSON.stringify(preview.split('\n').filter(Boolean).slice(0, 4))}..., and made "${list.title}" with ${list.items.length} items and columns ${JSON.stringify(list.columns.map(column => `${column.name} (${column.type})`))}; search found ${JSON.stringify(found)} after ${search.waited} ms. The file was put in the template library by the product's own library code; the Import button's Open window is its own case.`;
     });
 
     await cases.check('OF-002/OF-003 reopen', 'Everything is there after a sudden stop and a restart', async () => {
@@ -539,10 +555,10 @@ async function main() {
       if (Number(banana.values[columnId]) !== 50 || banana.values.notes !== words.edited) throw new Error(`The edit was lost: ${JSON.stringify(banana.values)}`);
       if (!all.columns.some(column => column.name === words.column && column.type === 'number')) throw new Error('The column was lost.');
       await page.run('id => { const button = [...document.querySelectorAll("#lists-sidebar-items button")].find(item => item.textContent === id); button?.click(); }', words.list);
-      const shown = await search(page, words.cherry);
+      const shown = await search(page, words.cherry, 1);
       await search(page, '');
       if (shown.length !== 1) throw new Error(`Search after reopening showed ${JSON.stringify(shown)}`);
-      return `the list, its number column, all three items and the edit were kept; search found ${JSON.stringify(shown)}`;
+      return `the list, its number column, all three items and the edit were kept; search found ${JSON.stringify(shown)} after ${search.waited} ms`;
     });
 
     await cases.check('OF-011', 'Bundled fonts and language packs work offline; a language that is not provided only affects itself', async () => {
