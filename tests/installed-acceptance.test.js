@@ -12,7 +12,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const { standInInternet } = require('../scripts/verify-offline-work.js');
-const { findWords, makeWorkbook, placeTemplate, interruptTemplateImport } = require('../scripts/verify-installed-acceptance.js');
+const { findWords, makeWorkbook, placeTemplate, interruptTemplateImport, answerSaveWindows, restoreSaveWindows, answerOpenWindows, restoreOpenWindows } = require('../scripts/verify-installed-acceptance.js');
 const { createTemplateLibrary } = require('../src/template-library');
 const { readTableFile } = require('../src/table-file');
 
@@ -86,4 +86,113 @@ test('the Excel file is read by Lists and kept as a template; an import stopped 
   } finally {
     fs.rmSync(folder, { recursive: true, force: true });
   }
+});
+
+// The check sends these helpers to the program's main process as text, so they must work on their own there.
+// What they make belongs to that other context, so it is compared as plain values.
+const vm = require('node:vm');
+const { EventEmitter } = require('node:events');
+
+const plain = value => JSON.parse(JSON.stringify(value));
+function inFreshMainProcess() {
+  const defaultSession = new EventEmitter();
+  const electron = { session: { defaultSession } };
+  const context = vm.createContext({});
+  const run = (helper, value) => vm.runInContext(`(${helper})`, context)(electron, value);
+  return { defaultSession, run, asked: () => plain(vm.runInContext('globalThis.brightdeskTestDownloads.asked', context)) };
+}
+
+// A download as Electron gives it to 'will-download': it asks for the Save window unless its place is set first.
+function download(name, type = 'text/csv') {
+  const item = new EventEmitter();
+  item.getFilename = () => name;
+  item.getMimeType = () => type;
+  item.setSavePath = file => {
+    item.savePath = file;
+  };
+  item.cancel = () => {
+    item.cancelled = true;
+    item.emit('done', {}, 'cancelled');
+  };
+  return item;
+}
+
+test('a download is given the chosen file instead of the Save window, and how it ended is noted', () => {
+  const main = inFreshMainProcess();
+  assert.equal(main.run(answerSaveWindows, { save: ['/work/List.csv'] }), true);
+  const item = download('Stock BDL1.csv');
+  main.defaultSession.emit('will-download', {}, item);
+  assert.equal(item.savePath, '/work/List.csv');
+  assert.deepEqual(main.asked(), [{ suggested: 'Stock BDL1.csv', type: 'text/csv', answered: '/work/List.csv', state: 'progressing' }]);
+  item.emit('done', {}, 'completed');
+  assert.equal(main.asked()[0].state, 'completed');
+});
+
+test('a download nobody expected is cancelled, and a failed one is noted as failed', () => {
+  const main = inFreshMainProcess();
+  main.run(answerSaveWindows, { save: ['/work/first.csv'] });
+  const first = download('first.csv');
+  const unexpected = download('picture.png', 'image/png');
+  main.defaultSession.emit('will-download', {}, first);
+  main.defaultSession.emit('will-download', {}, unexpected);
+  first.emit('done', {}, 'interrupted');
+  assert.equal(unexpected.cancelled, true);
+  assert.equal(unexpected.savePath, undefined);
+  assert.deepEqual(
+    main.asked().map(item => [item.suggested, item.answered, item.state]),
+    [
+      ['first.csv', '/work/first.csv', 'interrupted'],
+      ['picture.png', null, 'cancelled']
+    ]
+  );
+});
+
+test('answering again starts a new list with one listener, and downloads get their own Save window back afterwards', () => {
+  const main = inFreshMainProcess();
+  main.run(answerSaveWindows, { save: ['/work/one.csv'] });
+  main.run(answerSaveWindows, { save: ['/work/two.csv'] });
+  assert.equal(main.defaultSession.listenerCount('will-download'), 1);
+  assert.deepEqual(main.asked(), []);
+  const item = download('List.csv');
+  main.defaultSession.emit('will-download', {}, item);
+  assert.equal(item.savePath, '/work/two.csv');
+  assert.equal(main.run(restoreSaveWindows), true);
+  assert.equal(main.defaultSession.listenerCount('will-download'), 0);
+  assert.equal(main.run(restoreSaveWindows), false);
+});
+
+test('putting the Save window back without having answered it changes nothing', () => {
+  const main = inFreshMainProcess();
+  assert.equal(main.run(restoreSaveWindows), false);
+  assert.equal(main.defaultSession.listenerCount('will-download'), 0);
+});
+
+function withOpenWindow() {
+  const own = async () => ({ canceled: false, filePaths: ['/the/real/window.xlsx'] });
+  const electron = { dialog: { showOpenDialog: own } };
+  const context = vm.createContext({});
+  const run = (helper, value) => vm.runInContext(`(${helper})`, context)(electron, value);
+  return { electron, own, run, asked: () => plain(vm.runInContext('globalThis.brightdeskTestOpenWindows.asked', context)) };
+}
+
+test('the Open window is answered with the chosen file, then cancelled, and noted with the file types it offered', async () => {
+  const main = withOpenWindow();
+  assert.equal(main.run(answerOpenWindows, { open: ['/work/Stock.xlsx'] }), true);
+  const options = { properties: ['openFile'], filters: [{ name: 'CSV and Excel files', extensions: ['csv', 'xlsx'] }] };
+  assert.deepEqual(plain(await main.electron.dialog.showOpenDialog({ id: 'window' }, options)), { canceled: false, filePaths: ['/work/Stock.xlsx'] });
+  assert.deepEqual(plain(await main.electron.dialog.showOpenDialog(options)), { canceled: true, filePaths: [] });
+  assert.deepEqual(main.asked(), [
+    { extensions: ['csv', 'xlsx'], answered: '/work/Stock.xlsx' },
+    { extensions: ['csv', 'xlsx'], answered: null }
+  ]);
+});
+
+test("the program's own Open window comes back, also after answering twice", () => {
+  const main = withOpenWindow();
+  assert.equal(main.run(restoreOpenWindows), false);
+  main.run(answerOpenWindows, { open: ['/work/one.xlsx'] });
+  main.run(answerOpenWindows, { open: ['/work/two.xlsx'] });
+  assert.notEqual(main.electron.dialog.showOpenDialog, main.own);
+  assert.equal(main.run(restoreOpenWindows), true);
+  assert.equal(main.electron.dialog.showOpenDialog, main.own);
 });
