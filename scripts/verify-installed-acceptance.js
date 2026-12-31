@@ -383,6 +383,11 @@ async function main() {
       await page.click('Create list');
       const list = await until('the list from the file', async () => (await lists(page)).find(item => item.title === words.importedList && item.items.length === 3));
       await leaveHome(page);
+      // Creating a list from a file persists it before the sidebar selection is necessarily
+      // settled on slower Intel Macs. Select the imported list exactly as a customer can.
+      await page.click(words.importedList);
+      await until('the imported list to become the active list', () =>
+        page.run(title => currentList()?.title === title && currentList()?.items?.length === 3, words.importedList), 15);
       const found = await search(page, `${M}-xlsx two`);
       await search(page, '');
       if (found.length !== 1) throw new Error(`Search in the imported list showed ${JSON.stringify(found)}`);
