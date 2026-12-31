@@ -59,6 +59,7 @@ The Lists window, with its toolbar, menus, panes, pop-up windows and File area, 
 - `src/language-catalogue.json` lists 102 languages: the ones offered by [Microsoft 365 Apps](https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/overview-deploying-languages-microsoft-365-apps) (all 95) and by [Google](https://support.google.com/accounts/answer/32047?hl=en) ([Docs](https://support.google.com/docs/answer/187189?hl=en)), plus Burmese and Khmer, which Brightdesk already had, with the writing systems a font needs for each. Menus are shown in 59 of them so far (56 translated, such as Portuguese (Portugal) using the Brazilian wording, and 3 kinds of English); the other 43 show English menus until their translations are added. The catalogue marks each translated menu as machine-made and not yet checked by a native speaker. `src/language-detection.js` makes the choices and is tested in `tests/language-detection.test.js` and, in the real window, `tests/language-detection.e2e.test.js`.
 - List names, columns, choices, views and items stay as you typed them, even a column called "Filter" or an item that says "Done".
 - Command search finds a command by its name in the chosen language and by its English name. Keyboard shortcuts are the same in every language.
+- When a file cannot be opened, a plain reason is shown in the chosen language, such as that the file is damaged or incomplete.
 - **Not yet read by native speakers.** The translations were written by an AI assistant. Corrections are welcome.
 - Messages are translated too: the notes at the bottom of the window, update messages and the questions and notes Lists shows in a small window, such as "Delete this comment?". A name inside a message, such as a list, a view, a column or an error from the computer, stays as it was written.
 - Hover tips are translated too, including the longer button tips and the tips inside pop-up windows. A keyboard shortcut in a tip stays as it is, such as (Ctrl+Shift+F).
@@ -276,7 +277,7 @@ The installer includes the Brightdesk Voice engine, which is compiled during the
 
 ### Installer icon
 
-The Windows, macOS and Linux installers use the icon files in `installer/icons/`, made from `assets/branding/icons/lists.svg`. Sizes up to 48 pixels use a simpler drawing, so the icon stays clear on a taskbar. The finished installers still need to be looked at on a real Windows, macOS and Linux computer. The small Brightdesk logo, `assets/branding/mark.svg`, matches the new Brightdesk Office Suite icon: the same four panels on a deep ink tile.
+The Windows, macOS and Linux installers use the icon files in `installer/icons/`, made from `assets/branding/icons/lists.svg`. Sizes up to 48 pixels use a simpler drawing, so the icon stays clear on a taskbar. The finished installers still need to be looked at on a real Windows, macOS and Linux computer. The small Brightdesk logo, `assets/branding/mark.svg`, matches the new Brightdesk Office Suite icon: the same four panels on a deep ink tile. The 16 and 32 pixel Mac icons are stored in macOS's classic colour and mask form, because macOS can misread PNG pictures at those sizes. `tests/installer-icon.test.js` checks this, and the daily Mac job asks macOS itself to open every size.
 
 ### Recent work
 
@@ -360,3 +361,7 @@ The installed-app import check opens the newly created list from the sidebar and
 ### Dependency security note
 
 The build-time `js-yaml` dependency is locked to patched version `4.3.3` to address GHSA-2xrw-5p2q-h55j. Electron Builder remains pinned at `26.18.1`. This is a dependency and lockfile security update only; it does not change the product UI, customer data formats or application workflows.
+
+## Ready to type in straight away
+
+Brightdesk Lists shows your work before the computer has finished listing its fonts, which can take many seconds. What you type meanwhile stays when the fonts arrive. `tests/slow-start.e2e.test.js` covers it in the real product.
