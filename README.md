@@ -276,6 +276,10 @@ Rust/JavaScript parity, benchmark benefit and packaged Windows/macOS/Linux runti
 
 Search first runs in JavaScript. For very large lists (at least 100 records and 5 MiB of plain English text) the local Rust engine is used, and it looks through the same words. On the test data Rust was about 10 times faster there. If the Rust engine cannot load, JavaScript does all the work and nothing is lost. Every installer build starts the packaged program and checks that Rust answers a search inside it, on Windows, macOS and Linux. Rust works only on this computer and has no network access.
 
+### Shared local storage
+
+Lists uses the pinned Brightdesk Common-Libs JSON storage helper from a checked-in local copy at `src/vendor/brightdesk-common-libs/json-storage.js`. The exact upstream commit and Git blob SHA are recorded in `src/vendor/brightdesk-common-libs/UPSTREAM.json`; the helper loads locally before `app.js` and does not fetch a package or connect to the network. Existing `brightdesk-docs-v3`, legacy `brightdesk-docs-v2` and `brightdesk-app-setup-v1` keys remain unchanged. Lists keeps ownership of its document data, save status and recovery behavior.
+
 ### Readable text
 
 The hint in an empty box can be read in light and dark mode (a contrast of at least 4.5 to 1). `tests/readable-text.test.js` checks this.
