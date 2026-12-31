@@ -115,6 +115,7 @@ These are configured build targets, not confirmation that a package has passed i
 - Dictate in 19 languages into any text box, and choose the language in the dictation bar. Speech becomes text on this computer, with no internet, and no sound is kept. Accuracy differs between languages. If unclear sound makes the speech files repeat themselves, the repeat is typed once.
 - Use File for New, Info, Save, Print, Share, Export and Options.
 - Print from File or with Ctrl+P. Choose the printer, copies, pages, one or both sides, collating, direction, paper size, margins, pages per sheet and colour, with a preview of the real paper. Choose Save as PDF instead of a printer to keep a file.
+- **Help with printing**, next to the Print button, explains the Print page and what to do when a printer is paused, offline or not taking jobs. It works offline and in every language of the window. A PDF that is saved from the Print page replaces an older one only when it is complete.
 - The Print page starts with the default printer of the computer and says when a printer is paused or offline. It leaves out colour or two-sided printing when the printer has said it cannot do them, takes margins of your own in centimetres, and opens the printer settings of the computer to add a printer. What comes out of the printer is the same paper as the preview.
 - Print what is on show, the ticked items, everything, or the details of each item. Wide lists start sideways. The preview can also fit its width. A printer that refuses jobs is named, nothing is said to be sent to it, and a job for a paused or offline printer is said to wait. The state under the printer's name follows the printer after each job, and a printer that is gone says "Not found".
 - **More kinds of column**: Number, Currency (15 currencies), Yes or No, and Person, next to Text, Date and Choice. Rename, hide or delete a column from its heading.
@@ -195,6 +196,16 @@ See [the desktop installer guide](docs/DESKTOP-INSTALLERS.md) for product-specif
 
 The test job of `desktop-installers.yml` installs the locked dependencies with `npm ci` before its Rust checks and tests. Before 28 December 2026 it skipped that step, so its tests stopped at missing packages and no installer was built. `tests/workflow-dependency-install.test.js` now checks that every workflow job installs the dependencies before it runs the tests.
 
+
+### Opening Brightdesk Lists on a Mac for the first time
+
+The Mac installers are not yet signed by Apple, so the first time you open Brightdesk Lists, macOS stops it and says it cannot check it for harmful software. Brightdesk works the same once it is open, including dictation. To open it the first time:
+
+1. Open **System Settings** and click **Privacy & Security**.
+2. Scroll down to **Security**, find the message about Brightdesk Lists and click **Open Anyway**.
+3. Click **Open Anyway** again and enter your Mac password.
+
+After that, Brightdesk Lists opens normally every time. macOS asks once for the microphone the first time you dictate. Since macOS Sequoia, Control-clicking the product and choosing Open no longer gets past this check, so use the steps above. The same steps appear on the last screen of the Mac installer.
 
 ## Documentation freshness
 
