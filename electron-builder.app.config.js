@@ -35,10 +35,14 @@ if (!appNames[appId]) {
 const appName = appNames[appId];
 const appSlug = appSlugs[appId];
 
+// The macOS install window and the details for Linux software centres belong to Lists only.
+const macWindow = appId === 'lists' ? require('./installer/mac-window/layout') : null;
+const storeDetails = `org.brightdesk.${appId}.metainfo.xml`;
+
 module.exports = {
   appId: `org.brightdesk.${appId}`,
   productName: 'Brightdesk ' + appName,
-  extraMetadata: { brightdeskAppId: appId, productName: 'Brightdesk ' + appName },
+  extraMetadata: { brightdeskAppId: appId, productName: 'Brightdesk ' + appName, desktopName: `org.brightdesk.${appId}.desktop` },
   asar: true,
   files: ['src/**/*', 'native/brightdesk_engine.node', 'package.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'TERMS_AND_CONDITIONS.txt'],
   asarUnpack: ['native/brightdesk_engine.node'],
@@ -78,7 +82,15 @@ module.exports = {
     artifactName: 'Brightdesk-' + appSlug + '-${version}-${arch}.${ext}'
   },
   dmg: {
-    license: 'TERMS_AND_CONDITIONS.txt'
+    license: 'TERMS_AND_CONDITIONS.txt',
+    ...(macWindow
+      ? {
+          // The sharper background@2x.png beside it is found by itself.
+          background: 'installer/mac-window/background.png',
+          iconSize: macWindow.iconSize,
+          contents: [{ ...macWindow.program }, { ...macWindow.applications, type: 'link', path: '/Applications' }]
+        }
+      : {})
   },
   pkg: {
     license: 'TERMS_AND_CONDITIONS.txt',
@@ -88,7 +100,12 @@ module.exports = {
     // Otherwise macOS may put it over a copy it finds elsewhere, such as in Downloads, and leave Applications empty.
     isRelocatable: false
   },
+  deb: {
+    ...(macWindow ? { fpm: [`${path.join(__dirname, 'installer/linux', storeDetails)}=/usr/share/metainfo/${storeDetails}`] } : {})
+  },
   linux: {
+    // The open window belongs to the installed menu entry, so Linux shows the Lists icon for it.
+    syncDesktopName: true,
     icon: 'installer/icons/linux',
     target: ['AppImage', 'deb'],
     category: 'Office',
