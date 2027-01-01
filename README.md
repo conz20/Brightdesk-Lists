@@ -171,6 +171,7 @@ These are configured build targets, not confirmation that a package has passed i
 - **Updates wait for you.** Lists never downloads or installs an update by itself. Choose **Download update**, then **Restart to install** when you are ready. Without internet only the update check stops; your lists keep working.
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
 - See items in a Calendar by their first date column, or in a Gallery of cards. Drag an item to another day to change its date, or double-click a day to add an item.
+- The days at the top of the Calendar are shown in the language you chose.
 - Choose a column heading to sort by it or to group items by it.
 - Choose Edit in grid view to change many items in place, then Exit grid view when you have finished.
 
