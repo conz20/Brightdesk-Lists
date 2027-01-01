@@ -19,7 +19,7 @@
 
 ## Development toolchain
 
-The project development and validation runtime is **Node.js 26.15.1 LTS**. The Rust native-engine toolchain is **Rust 1.100.1**. The checked-in runtime files, package lock metadata, development container and GitHub Actions quality workflow use these same versions. Routine quality checks run on GitHub-hosted Linux and do not depend on the owner's Mac.
+The project development and validation runtime is **Node.js 26.15.1 LTS**. The Rust native-engine toolchain is **Rust 1.101.0**. The checked-in runtime files, package lock metadata, development container and GitHub Actions quality workflow use these same versions. Routine quality checks run on GitHub-hosted Linux and do not depend on the owner's Mac.
 
 ## Desktop implementation
 
@@ -171,6 +171,8 @@ These are configured build targets, not confirmation that a package has passed i
 - **Updates wait for you.** Lists never downloads or installs an update by itself. Choose **Download update**, then **Restart to install** when you are ready. Without internet only the update check stops; your lists keep working.
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
 - See items in a Calendar by their first date column, or in a Gallery of cards. Drag an item to another day to change its date, or double-click a day to add an item.
+- The days at the top of the Calendar are shown in the language you chose.
+- The Calendar shows its month in the chosen language, and the column menu, saved views, comments and empty lists are translated too.
 - Choose a column heading to sort by it or to group items by it.
 - Choose Edit in grid view to change many items in place, then Exit grid view when you have finished.
 
@@ -275,7 +277,7 @@ The test job of `desktop-installers.yml` installs the locked dependencies with `
 
 ### Brightdesk Lists on a Mac
 
-The Mac installers are offered to customers once Apple has approved them and one has opened with no warning on a real Mac. Nobody is asked to change a security setting. macOS asks once for the microphone the first time you dictate.
+The Mac installers are offered to customers once Apple has approved them and one has opened with no warning on a real Mac. Nobody is asked to change a security setting. macOS asks once for the microphone the first time you dictate. The last screen of the Mac installer appears in the language your Mac uses; any language Brightdesk Lists does not offer shows English.
 
 A check for updates sends nothing about you, your work or your computer: `tests/update-privacy.test.js` checks this.
 
@@ -291,7 +293,7 @@ MIT does not grant a general right to present a modified build as an official Br
 
 ## Current desktop runtime
 
-The desktop application uses Electron **45.8.2** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.15.1 LTS**; repositories with the shared native engine also use Rust **1.100.1**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application. Word import previews use Mammoth **1.13.1**. Word export uses the docx library **9.18.0**.
+The desktop application uses Electron **45.8.3** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.15.1 LTS**; repositories with the shared native engine also use Rust **1.101.0**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application. Word import previews use Mammoth **1.13.1**. Word export uses the docx library **9.18.0**.
 
 ## Dependency security
 
@@ -317,7 +319,7 @@ On Windows and Linux, Electron's built-in spell checker used to download diction
 
 Wrong words are underlined in red while somebody types. A right click in a text box offers up to five corrections, with Cut, Copy and Paste (`src/spelling-menu.js`). There is no "add to dictionary" yet. There are also lists for French, German, Spanish, Italian, Russian, Turkish, Dutch, Swedish, Greek, Persian, Hebrew, Romanian and Danish. Windows checks other languages where it has them. Linux does not. `tests/spelling.e2e.test.js` checks this in the real program, with the offline checks.
 
-The word lists are the files Electron publishes with version 45.8.2 (`src/spelling/files.json` has their SHA-256). The English ones are made from SCOWL. Their licences are beside them.
+The word lists are the files Electron publishes with version 45.8.3 (`src/spelling/files.json` has their SHA-256). The English ones are made from SCOWL. Their licences are beside them.
 
 The lists for French, Italian, Russian, Dutch, Swedish, Persian and Romanian are also the files Electron publishes. Those for German, Spanish, Turkish, Greek, Hebrew and Danish are made from the makers' own files with Chromium's converter. `src/spelling/more-languages.json` has their SHA-256 and licences, `README-more-languages.txt` has the notes of their makers, and the source files are in Brightdesk-Localization. `src/more-spelling.js` puts a list where the checker looks when its language is chosen.
 
@@ -428,9 +430,9 @@ Brightdesk Lists is a product of its own. The former Suite's welcome page, produ
 
 Nothing is drawn until the Brightdesk Lists window has started. Before this, the page the window is built from showed for a moment each time the window opened.
 
-## When the Mac checks run
+## When the checks run
 
-The tests run on every change to Brightdesk Lists, on Linux and, for the window and font tests, on Windows too. The Windows and Linux installers and voice parts are built once a day, early in the morning Sydney time, and in runs started by hand. A release always builds its own installers first, and checks them and their voice parts. Building them on every change held all work up for hours, so a fault in an installer can take up to a day to show. The Mac checks run once a day, early in the morning Sydney time, and in every run started by hand, which includes every release. The free GitHub plan has few Mac machines, and running them on every change held all work up for more than a day. A fault that affects only Mac can therefore reach `main` and be found the next morning. The project owner approved this on 28 December 2026.
+Every check runs on every change to Brightdesk Lists, on Windows, on macOS (Apple silicon and an Intel Mac) and on Linux: the tests, and the installers, which are built, installed and used offline, with their voice parts. The same checks also run once a day, early in the morning Sydney time, and in runs started by hand. A release builds and checks its own installers and their voice parts before anything is published. The owner asked for no check to be skipped, so a change can wait longer for GitHub's machines.
 
 ### App folder tests and build output
 
@@ -447,3 +449,4 @@ The build-time `js-yaml` dependency is locked to patched version `4.3.3` to addr
 ## Ready to type in straight away
 
 Brightdesk Lists shows your work before the computer has finished listing its fonts, which can take many seconds. What you type meanwhile stays when the fonts arrive. `tests/slow-start.e2e.test.js` covers it in the real product.
+
