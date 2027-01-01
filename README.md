@@ -180,6 +180,58 @@ The print preview uses PDF.js 6.5.438 from Mozilla (Apache License 2.0), kept in
 
 If Lists' own speech files cannot start, Brightdesk Voice takes over for English. It runs the Moonshine model in its own native host, which the installer carries in `native-host/dictation`, and hears the microphone itself, on this computer. `src/frame/speech-backup.js` decides when Voice may help: only for English, and not when the microphone is missing or not allowed. Copies without that folder, such as Intel Macs, keep Lists' own dictation only. Voice dictation was checked in Brightdesk Voice's own CI on Linux, Windows x64 and Apple Silicon macOS with synthetic speech; it has not been tried inside an installed Lists yet.
 
+## Keyboard shortcuts
+
+Press F1 (Fn+F1 on a Mac) to see this list while you work.
+
+| What it does | Mac | Windows | Linux |
+| --- | --- | --- | --- |
+| **Items** |  |  |  |
+| Add new item | Cmd+N | Ctrl+N | Ctrl+N |
+| Edit in grid view or stop | Cmd+E | Ctrl+E | Ctrl+E |
+| Search this list | Cmd+F | Ctrl+F | Ctrl+F |
+| Change the chosen items | Cmd+Shift+M | Ctrl+Shift+M | Ctrl+Shift+M |
+| Delete the chosen items | Cmd+Fn+Delete | Ctrl+Delete | Ctrl+Delete |
+| New folder | Cmd+Shift+F | Ctrl+Shift+F | Ctrl+Shift+F |
+| Recycle bin | Cmd+Shift+B | Ctrl+Shift+B | Ctrl+Shift+B |
+| **Grid view** |  |  |  |
+| Next item | Down | Down | Down |
+| Previous item | Up | Up | Up |
+| Keep this and go down | Return | Enter | Enter |
+| Copy from the item above | Cmd+D | Ctrl+D | Ctrl+D |
+| First item | Cmd+Fn+Left | Ctrl+Home | Ctrl+Home |
+| Last item | Cmd+Fn+Right | Ctrl+End | Ctrl+End |
+| **Lists** |  |  |  |
+| New list | Cmd+Shift+N | Ctrl+Shift+N | Ctrl+Shift+N |
+| New list from a CSV or Excel file | Cmd+Shift+O | Ctrl+Shift+O | Ctrl+Shift+O |
+| Add column | Cmd+Shift+C | Ctrl+Shift+C | Ctrl+Shift+C |
+| Rename this list | Fn+F2 | F2 | F2 |
+| Filter and columns | Cmd+Shift+L | Ctrl+Shift+L | Ctrl+Shift+L |
+| Colour rules | Cmd+Shift+K | Ctrl+Shift+K | Ctrl+Shift+K |
+| Reminders | Cmd+Shift+R | Ctrl+Shift+R | Ctrl+Shift+R |
+| Export | Cmd+Shift+X | Ctrl+Shift+X | Ctrl+Shift+X |
+| Email as text | Cmd+Shift+E | Ctrl+Shift+E | Ctrl+Shift+E |
+| **Everywhere** |  |  |  |
+| Save | Cmd+S | Ctrl+S | Ctrl+S |
+| Open a file | Cmd+O | Ctrl+O | Ctrl+O |
+| Print | Cmd+P | Ctrl+P | Ctrl+P |
+| Undo | Cmd+Z | Ctrl+Z | Ctrl+Z |
+| Redo | Cmd+Y | Ctrl+Y | Ctrl+Y |
+| Cut | Cmd+X | Ctrl+X | Ctrl+X |
+| Copy | Cmd+C | Ctrl+C | Ctrl+C |
+| Paste | Cmd+V | Ctrl+V | Ctrl+V |
+| Search for a command | Option+Q | Alt+Q | Alt+Q |
+| Show or hide the ribbon | Cmd+Fn+F1 | Ctrl+F1 | Ctrl+F1 |
+| Move to the next part of the window | Fn+F6 | F6 | F6 |
+| Move to the previous part of the window | Shift+Fn+F6 | Shift+F6 | Shift+F6 |
+| Save as, or export | Fn+F12 | F12 | F12 |
+| Close the window | Cmd+W | Ctrl+W | Ctrl+W |
+| Start or stop dictation | Option+\` | Alt+\` | Alt+\` |
+| Show this list | Fn+F1 | F1 | F1 |
+| Open File | No shortcut | Alt+F | Alt+F |
+
+Some Linux desktops also keep a few Alt and Ctrl+Alt keys for themselves. You can change those in the settings of the desktop.
+
 ## Current first-use workflows
 
 - Create, rename and delete separate lists.
