@@ -63,7 +63,7 @@ GitHub does not start jobs for this private repository: its message names failed
 
 Linux x64 was therefore checked by hand with Node.js 26.14.0, Rust 1.97.0 and Electron 45.8.0: the full suite with Rust required (318 passed, 0 failed), the same suite without Rust (318 passed, 0 failed), and Rust answering a search inside the packaged program.
 
-**Outstanding:** Windows, macOS, and the pinned Rust 1.100.1.
+**Outstanding:** Windows, macOS, and the pinned Rust 1.101.0.
 
 Benchmark on Linux x64 (two cores): Local record search: Rust 10.58x faster. Same result.
 
