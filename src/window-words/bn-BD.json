@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "এই ফাইলে 256টির বেশি শিট আছে।",
   "This file could not be imported.": "এই ফাইলটি ইমপোর্ট করা যায়নি।",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name}-এর জন্য বিনামূল্যের ফন্ট ফন্ট তালিকায় আছে, যেমন {name2}। আপনি বেছে নিলেই কেবল ফন্ট ডাউনলোড হয়।",
+  "Change…": "পরিবর্তন করুন…",
+  "Move to folder…": "ফোল্ডারে সরান…",
   "{name} stopped and needs to restart": "{name} বন্ধ হয়ে গেছে এবং আবার চালু করা দরকার",
   "{name} keeps stopping": "{name} বারবার বন্ধ হয়ে যাচ্ছে",
   "Work you have saved is safe.": "আপনার সংরক্ষিত কাজ নিরাপদ আছে।",

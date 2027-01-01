@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "اس فائل میں 256 سے زیادہ شیٹس ہیں۔",
   "This file could not be imported.": "یہ فائل امپورٹ نہیں ہو سکی۔",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} کے لیے مفت فونٹ فونٹ کی فہرست میں ہیں، مثلاً {name2}۔ فونٹ صرف تب ڈاؤن لوڈ ہوتا ہے جب آپ اسے منتخب کریں۔",
+  "Change…": "تبدیل کریں…",
+  "Move to folder…": "فولڈر میں منتقل کریں…",
   "{name} stopped and needs to restart": "{name} رک گیا ہے اور اسے دوبارہ شروع کرنے کی ضرورت ہے",
   "{name} keeps stopping": "{name} بار بار رک رہا ہے",
   "Work you have saved is safe.": "آپ کا محفوظ کردہ کام محفوظ ہے۔",

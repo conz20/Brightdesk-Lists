@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "בקובץ זה יש יותר מ-256 גיליונות.",
   "This file could not be imported.": "לא ניתן היה לייבא קובץ זה.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "ברשימת הגופנים יש גופנים חינמיים ל{name}, למשל {name2}. גופן מורד רק כשבוחרים בו.",
+  "Change…": "שינוי…",
+  "Move to folder…": "העברה לתיקייה…",
   "{name} stopped and needs to restart": "{name} הפסיק לפעול ויש להפעיל אותו מחדש",
   "{name} keeps stopping": "{name} מפסיק לפעול שוב ושוב",
   "Work you have saved is safe.": "העבודה ששמרת בטוחה.",

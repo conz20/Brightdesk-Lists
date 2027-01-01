@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "ไฟล์นี้มีมากกว่า 256 แผ่นงาน",
   "This file could not be imported.": "นำเข้าไฟล์นี้ไม่ได้",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "มีแบบอักษรฟรีสำหรับ{name}ในรายการแบบอักษร เช่น {name2} แบบอักษรจะดาวน์โหลดเมื่อคุณเลือกเท่านั้น",
+  "Change…": "เปลี่ยน…",
+  "Move to folder…": "ย้ายไปยังโฟลเดอร์…",
   "{name} stopped and needs to restart": "{name} หยุดทำงานและต้องเริ่มใหม่",
   "{name} keeps stopping": "{name} หยุดทำงานซ้ำๆ",
   "Work you have saved is safe.": "งานที่คุณบันทึกไว้ปลอดภัย",

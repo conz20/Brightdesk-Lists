@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "Diese Datei hat mehr als 256 Blätter.",
   "This file could not be imported.": "Diese Datei konnte nicht importiert werden.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Kostenlose Schriftarten für {name} finden Sie in der Schriftartenliste, zum Beispiel {name2}. Eine Schriftart wird nur heruntergeladen, wenn Sie sie auswählen.",
+  "Change…": "Ändern…",
+  "Move to folder…": "In Ordner verschieben…",
   "{name} stopped and needs to restart": "{name} funktioniert nicht mehr und muss neu gestartet werden",
   "{name} keeps stopping": "{name} wird wiederholt beendet",
   "Work you have saved is safe.": "Ihre gespeicherte Arbeit ist sicher.",

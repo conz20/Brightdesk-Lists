@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "Wannan fayil yana da takardu fiye da 256.",
   "This file could not be imported.": "Ba a iya shigo da wannan fayil ba.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Akwai rubutun kyauta na {name} a jerin rubutun, misali {name2}. Ana sauke rubutu ne kawai idan ka zaɓe shi.",
+  "Change…": "Canza…",
+  "Move to folder…": "Matsar zuwa babban fayil…",
   "{name} stopped and needs to restart": "{name} ya tsaya kuma yana buƙatar sake farawa",
   "{name} keeps stopping": "{name} yana ta tsayawa",
   "Work you have saved is safe.": "Aikin da ka ajiye yana nan lafiya.",

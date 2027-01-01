@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "Tento súbor má viac ako 256 hárkov.",
   "This file could not be imported.": "Tento súbor sa nepodarilo importovať.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Bezplatné písma pre jazyk {name} sú v zozname písiem, napríklad {name2}. Písmo sa stiahne, len keď ho vyberiete.",
+  "Change…": "Zmeniť…",
+  "Move to folder…": "Presunúť do priečinka…",
   "{name} stopped and needs to restart": "{name} prestal fungovať a je potrebné ho reštartovať",
   "{name} keeps stopping": "{name} opakovane prestáva fungovať",
   "Work you have saved is safe.": "Uložená práca je v bezpečí.",

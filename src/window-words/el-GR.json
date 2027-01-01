@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "Αυτό το αρχείο έχει περισσότερα από 256 φύλλα.",
   "This file could not be imported.": "Δεν ήταν δυνατή η εισαγωγή αυτού του αρχείου.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Δωρεάν γραμματοσειρές για {name} υπάρχουν στη λίστα γραμματοσειρών, για παράδειγμα {name2}. Μια γραμματοσειρά λαμβάνεται μόνο όταν την επιλέξετε.",
+  "Change…": "Αλλαγή…",
+  "Move to folder…": "Μετακίνηση σε φάκελο…",
   "{name} stopped and needs to restart": "Το {name} σταμάτησε και πρέπει να επανεκκινηθεί",
   "{name} keeps stopping": "Το {name} σταματά επανειλημμένα",
   "Work you have saved is safe.": "Η εργασία που έχετε αποθηκεύσει είναι ασφαλής.",

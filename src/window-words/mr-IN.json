@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "या फाइलमध्ये 256 पेक्षा जास्त शीट आहेत.",
   "This file could not be imported.": "ही फाइल आयात करता आली नाही.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} साठी मोफत फॉन्ट फॉन्ट सूचीत आहेत, उदाहरणार्थ {name2}. फॉन्ट तुम्ही निवडल्यावरच डाउनलोड होतो.",
+  "Change…": "बदला…",
+  "Move to folder…": "फोल्डरमध्ये हलवा…",
   "{name} stopped and needs to restart": "{name} बंद पडले आहे आणि पुन्हा सुरू करणे आवश्यक आहे",
   "{name} keeps stopping": "{name} वारंवार बंद पडत आहे",
   "Work you have saved is safe.": "तुम्ही जतन केलेले काम सुरक्षित आहे.",

@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "Leli fayela linamashidi angaphezu kuka-256.",
   "This file could not be imported.": "Leli fayela alikwazanga ukungeniswa.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Amafonti amahhala e-{name} asohlwini lwamafonti, isibonelo {name2}. Ifonti ilandwa kuphela lapho uyikhetha.",
+  "Change…": "Shintsha…",
+  "Move to folder…": "Hambisa kufolda…",
   "{name} stopped and needs to restart": "I-{name} imile futhi idinga ukuqalwa kabusha",
   "{name} keeps stopping": "I-{name} iyaqhubeka nokuma",
   "Work you have saved is safe.": "Umsebenzi owulondolozile uphephile.",

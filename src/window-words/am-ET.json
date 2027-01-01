@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "ይህ ፋይል ከ256 በላይ ሉሆች አሉት።",
   "This file could not be imported.": "ይህን ፋይል ማስመጣት አልተቻለም።",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "ለ{name} ነፃ ፊደላት በፊደል ዝርዝሩ ውስጥ አሉ፤ ለምሳሌ {name2}። ፊደል የሚወርደው ሲመርጡት ብቻ ነው።",
+  "Change…": "ቀይር…",
+  "Move to folder…": "ወደ አቃፊ አንቀሳቅስ…",
   "{name} stopped and needs to restart": "{name} ቆሟል እና እንደገና መጀመር አለበት",
   "{name} keeps stopping": "{name} በተደጋጋሚ ይቆማል",
   "Work you have saved is safe.": "ያስቀመጡት ሥራ ደህንነቱ የተጠበቀ ነው።",

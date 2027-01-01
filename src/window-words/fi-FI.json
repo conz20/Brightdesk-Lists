@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "Tässä tiedostossa on yli 256 taulukkoa.",
   "This file could not be imported.": "Tätä tiedostoa ei voitu tuoda.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Ilmaisia fontteja kielelle {name} on fonttiluettelossa, esimerkiksi {name2}. Fontti ladataan vain, kun valitset sen.",
+  "Change…": "Muuta…",
+  "Move to folder…": "Siirrä kansioon…",
   "{name} stopped and needs to restart": "{name} lakkasi toimimasta ja se on käynnistettävä uudelleen",
   "{name} keeps stopping": "{name} lakkaa toimimasta toistuvasti",
   "Work you have saved is safe.": "Tallentamasi työ on turvassa.",

@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "Acest fișier are mai mult de 256 de foi.",
   "This file could not be imported.": "Acest fișier nu a putut fi importat.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Fonturi gratuite pentru {name} se află în lista de fonturi, de exemplu {name2}. Un font se descarcă doar atunci când îl alegeți.",
+  "Change…": "Modificare…",
+  "Move to folder…": "Mutare în folder…",
   "{name} stopped and needs to restart": "{name} s-a oprit și trebuie repornit",
   "{name} keeps stopping": "{name} se oprește în mod repetat",
   "Work you have saved is safe.": "Lucrările salvate sunt în siguranță.",

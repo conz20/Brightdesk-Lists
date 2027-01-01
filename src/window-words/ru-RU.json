@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "В этом файле больше 256 листов.",
   "This file could not be imported.": "Не удалось импортировать этот файл.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "Бесплатные шрифты для языка «{name}» есть в списке шрифтов, например {name2}. Шрифт скачивается только тогда, когда вы его выбираете.",
+  "Change…": "Изменить…",
+  "Move to folder…": "Переместить в папку…",
   "{name} stopped and needs to restart": "Программа {name} остановилась, и её нужно перезапустить",
   "{name} keeps stopping": "Программа {name} постоянно останавливается",
   "Work you have saved is safe.": "Сохранённая работа в безопасности.",

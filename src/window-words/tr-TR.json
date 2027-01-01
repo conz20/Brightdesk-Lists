@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "Bu dosyada 256’dan fazla sayfa var.",
   "This file could not be imported.": "Bu dosya içe aktarılamadı.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} için ücretsiz yazı tipleri yazı tipi listesinde bulunur, örneğin {name2}. Yazı tipi yalnızca siz seçtiğinizde indirilir.",
+  "Change…": "Düzenle…",
+  "Move to folder…": "Klasöre taşı…",
   "{name} stopped and needs to restart": "{name} durdu ve yeniden başlatılması gerekiyor",
   "{name} keeps stopping": "{name} sürekli duruyor",
   "Work you have saved is safe.": "Kaydettiğiniz çalışmalar güvende.",

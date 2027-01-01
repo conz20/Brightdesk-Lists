@@ -669,6 +669,8 @@
   "This file has more than 256 sheets.": "Mahigit 256 ang sheet ng file na ito.",
   "This file could not be imported.": "Hindi na-import ang file na ito.",
   "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "May mga libreng font para sa {name} sa listahan ng font, halimbawa {name2}. Dina-download lang ang font kapag pinili mo ito.",
+  "Change…": "Baguhin…",
+  "Move to folder…": "Ilipat sa folder…",
   "{name} stopped and needs to restart": "Huminto ang {name} at kailangang i-restart",
   "{name} keeps stopping": "Paulit-ulit na humihinto ang {name}",
   "Work you have saved is safe.": "Ligtas ang gawang na-save mo.",
