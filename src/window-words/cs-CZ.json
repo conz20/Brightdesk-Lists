@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Není nainstalován žádný slovník pravopisu",
   "Open your email program with a new message": "Otevřít e-mailový program s novou zprávou",
   "Getting ready…": "Příprava…",
-  "Dictation stopped": "Diktování ukončeno"
+  "Dictation stopped": "Diktování ukončeno",
+  "Sort or group by {name}": "Seřadit nebo seskupit podle: {name}",
+  "Group by {name}": "Seskupit podle: {name}",
+  "Stop grouping by {name}": "Zrušit seskupení podle: {name}",
+  "Total under this column…": "Souhrn pod tímto sloupcem…",
+  "Check what is filled in…": "Kontrolovat vyplněné údaje…",
+  "Ask only when needed…": "Ptát se jen v případě potřeby…",
+  "Total under {name}": "Souhrn pod sloupcem {name}",
+  "Check for {name}": "Kontrola sloupce {name}",
+  "When to ask for {name}": "Kdy se ptát na {name}",
+  "This has to be true": "Tohle musí platit",
+  "What people read when it does not fit": "Co si lidé přečtou, když to nevyhovuje",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Když není potřeba, pole se při vyplňování položky vynechá. Co bylo vyplněno dříve, zůstane.",
+  "It counts the items on show, so filters and folders change it.": "Počítají se zobrazené položky, takže výsledek mění filtry i složky.",
+  "Always": "Vždy",
+  "Choose again to save, rename or delete this view": "Dalším výběrem toto zobrazení uložíte, přejmenujete nebo odstraníte",
+  "Make folder": "Vytvořit složku",
+  "Days before": "Dnů předem"
 }

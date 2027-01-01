@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Tidak ada kamus ejaan yang terpasang",
   "Open your email program with a new message": "Buka program email Anda dengan pesan baru",
   "Getting ready…": "Menyiapkan…",
-  "Dictation stopped": "Dikte dihentikan"
+  "Dictation stopped": "Dikte dihentikan",
+  "Sort or group by {name}": "Urutkan atau kelompokkan menurut {name}",
+  "Group by {name}": "Kelompokkan menurut {name}",
+  "Stop grouping by {name}": "Berhenti mengelompokkan menurut {name}",
+  "Total under this column…": "Total di bawah kolom ini…",
+  "Check what is filled in…": "Periksa yang diisi…",
+  "Ask only when needed…": "Tanyakan hanya bila perlu…",
+  "Total under {name}": "Total di bawah {name}",
+  "Check for {name}": "Pemeriksaan untuk {name}",
+  "When to ask for {name}": "Kapan menanyakan {name}",
+  "This has to be true": "Ini harus benar",
+  "What people read when it does not fit": "Yang dibaca orang jika tidak sesuai",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Selama tidak diperlukan, kotak ini tidak ditampilkan saat item diisi. Yang sudah diisi sebelumnya tetap disimpan.",
+  "It counts the items on show, so filters and folders change it.": "Yang dihitung adalah item yang ditampilkan, jadi filter dan folder mengubahnya.",
+  "Always": "Selalu",
+  "Choose again to save, rename or delete this view": "Pilih lagi untuk menyimpan, mengganti nama, atau menghapus tampilan ini",
+  "Make folder": "Buat folder",
+  "Days before": "Berapa hari sebelumnya"
 }

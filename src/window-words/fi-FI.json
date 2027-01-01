@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Oikeinkirjoitussanastoa ei ole asennettu",
   "Open your email program with a new message": "Avaa sähköpostiohjelma uudella viestillä",
   "Getting ready…": "Valmistellaan…",
-  "Dictation stopped": "Sanelu lopetettu"
+  "Dictation stopped": "Sanelu lopetettu",
+  "Sort or group by {name}": "Lajittele tai ryhmittele: {name}",
+  "Group by {name}": "Ryhmittele: {name}",
+  "Stop grouping by {name}": "Lopeta ryhmittely: {name}",
+  "Total under this column…": "Summa tämän sarakkeen alle…",
+  "Check what is filled in…": "Tarkista täytetyt tiedot…",
+  "Ask only when needed…": "Kysy vain tarvittaessa…",
+  "Total under {name}": "Summa sarakkeen alla: {name}",
+  "Check for {name}": "Tarkistus: {name}",
+  "When to ask for {name}": "Milloin kysytään: {name}",
+  "This has to be true": "Tämän on pidettävä paikkansa",
+  "What people read when it does not fit": "Mitä käyttäjä lukee, kun arvo ei kelpaa",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Kun kenttää ei tarvita, se jätetään pois kohdetta täytettäessä. Aiemmin täytetty säilyy.",
+  "It counts the items on show, so filters and folders change it.": "Se laskee näkyvät kohteet, joten suodattimet ja kansiot muuttavat sitä.",
+  "Always": "Aina",
+  "Choose again to save, rename or delete this view": "Valitse uudelleen, jos haluat tallentaa, nimetä uudelleen tai poistaa tämän näkymän",
+  "Make folder": "Luo kansio",
+  "Days before": "Päivää ennen"
 }

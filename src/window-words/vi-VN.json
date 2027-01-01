@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Chưa cài từ điển chính tả",
   "Open your email program with a new message": "Mở chương trình email với một thư mới",
   "Getting ready…": "Đang chuẩn bị…",
-  "Dictation stopped": "Đã dừng đọc chính tả"
+  "Dictation stopped": "Đã dừng đọc chính tả",
+  "Sort or group by {name}": "Sắp xếp hoặc nhóm theo {name}",
+  "Group by {name}": "Nhóm theo {name}",
+  "Stop grouping by {name}": "Ngừng nhóm theo {name}",
+  "Total under this column…": "Tổng dưới cột này…",
+  "Check what is filled in…": "Kiểm tra nội dung được điền…",
+  "Ask only when needed…": "Chỉ hỏi khi cần…",
+  "Total under {name}": "Tổng dưới {name}",
+  "Check for {name}": "Kiểm tra {name}",
+  "When to ask for {name}": "Khi nào cần hỏi {name}",
+  "This has to be true": "Điều này phải đúng",
+  "What people read when it does not fit": "Nội dung mọi người đọc khi giá trị không phù hợp",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Khi không cần, ô này không hiện lúc điền một mục. Nội dung đã điền trước đó vẫn được giữ.",
+  "It counts the items on show, so filters and folders change it.": "Chỉ tính các mục đang hiển thị, nên bộ lọc và thư mục làm thay đổi kết quả.",
+  "Always": "Luôn luôn",
+  "Choose again to save, rename or delete this view": "Chọn lại để lưu, đổi tên hoặc xóa dạng xem này",
+  "Make folder": "Tạo thư mục",
+  "Days before": "Số ngày trước"
 }

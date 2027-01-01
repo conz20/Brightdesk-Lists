@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "املا کی کوئی لغت انسٹال نہیں",
   "Open your email program with a new message": "اپنا ای میل پروگرام نئے پیغام کے ساتھ کھولیں",
   "Getting ready…": "تیاری ہو رہی ہے…",
-  "Dictation stopped": "بول کر لکھوانا بند ہو گیا"
+  "Dictation stopped": "بول کر لکھوانا بند ہو گیا",
+  "Sort or group by {name}": "{name} کے لحاظ سے ترتیب دیں یا گروپ بنائیں",
+  "Group by {name}": "{name} کے لحاظ سے گروپ بنائیں",
+  "Stop grouping by {name}": "{name} کے لحاظ سے گروپ بنانا بند کریں",
+  "Total under this column…": "اس کالم کے نیچے کل…",
+  "Check what is filled in…": "بھری گئی معلومات جانچیں…",
+  "Ask only when needed…": "صرف ضرورت پر پوچھیں…",
+  "Total under {name}": "کل: {name}",
+  "Check for {name}": "جانچ: {name}",
+  "When to ask for {name}": "کب پوچھنا ہے: {name}",
+  "This has to be true": "یہ درست ہونا ضروری ہے",
+  "What people read when it does not fit": "مماثل نہ ہونے پر لوگوں کو دکھنے والا پیغام",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "ضرورت نہ ہونے پر آئٹم بھرتے وقت یہ خانہ نہیں دکھایا جاتا۔ پہلے بھری گئی معلومات برقرار رہتی ہیں۔",
+  "It counts the items on show, so filters and folders change it.": "یہ دکھائے گئے آئٹمز گنتا ہے، اس لیے فلٹرز اور فولڈرز اسے بدل دیتے ہیں۔",
+  "Always": "ہمیشہ",
+  "Choose again to save, rename or delete this view": "اس منظر کو محفوظ کرنے، نام بدلنے یا حذف کرنے کے لیے دوبارہ منتخب کریں",
+  "Make folder": "فولڈر بنائیں",
+  "Days before": "کتنے دن پہلے"
 }

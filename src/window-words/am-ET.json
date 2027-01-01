@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "የፊደል አጻጻፍ መዝገበ-ቃላት አልተጫነም",
   "Open your email program with a new message": "የኢሜይል ፕሮግራምዎን ከአዲስ መልእክት ጋር ክፈት",
   "Getting ready…": "በመዘጋጀት ላይ…",
-  "Dictation stopped": "በድምፅ ማጻፍ ቆሟል"
+  "Dictation stopped": "በድምፅ ማጻፍ ቆሟል",
+  "Sort or group by {name}": "ደርድር ወይም መድብ በ፦ {name}",
+  "Group by {name}": "መድብ በ፦ {name}",
+  "Stop grouping by {name}": "በዚህ መመደብ አቁም፦ {name}",
+  "Total under this column…": "በዚህ አምድ ሥር ድምር…",
+  "Check what is filled in…": "የተሞላውን አረጋግጥ…",
+  "Ask only when needed…": "ሲያስፈልግ ብቻ ጠይቅ…",
+  "Total under {name}": "ድምር በዚህ ሥር፦ {name}",
+  "Check for {name}": "ማረጋገጫ ለ፦ {name}",
+  "When to ask for {name}": "መቼ እንደሚጠየቅ፦ {name}",
+  "This has to be true": "ይህ እውነት መሆን አለበት",
+  "What people read when it does not fit": "ሳይስማማ ሲቀር ሰዎች የሚያነቡት",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "በማያስፈልግበት ጊዜ ንጥል ሲሞላ ሳጥኑ አይታይም። ቀደም ሲል የተሞላው ይቆያል።",
+  "It counts the items on show, so filters and folders change it.": "የሚታዩትን ንጥሎች ብቻ ስለሚቆጥር ማጣሪያዎችና አቃፊዎች ይለውጡታል።",
+  "Always": "ሁልጊዜ",
+  "Choose again to save, rename or delete this view": "ይህን ዕይታ ለማስቀመጥ፣ ስሙን ለመቀየር ወይም ለመሰረዝ እንደገና ይምረጡ",
+  "Make folder": "አቃፊ ፍጠር",
+  "Days before": "ከስንት ቀናት በፊት"
 }

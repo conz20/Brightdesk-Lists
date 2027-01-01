@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Nie je nainštalovaný žiadny slovník pravopisu",
   "Open your email program with a new message": "Otvoriť e-mailový program s novou správou",
   "Getting ready…": "Pripravuje sa…",
-  "Dictation stopped": "Diktovanie zastavené"
+  "Dictation stopped": "Diktovanie zastavené",
+  "Sort or group by {name}": "Zoradiť alebo zoskupiť podľa: {name}",
+  "Group by {name}": "Zoskupiť podľa: {name}",
+  "Stop grouping by {name}": "Zrušiť zoskupenie podľa: {name}",
+  "Total under this column…": "Súhrn pod týmto stĺpcom…",
+  "Check what is filled in…": "Kontrolovať vyplnené údaje…",
+  "Ask only when needed…": "Pýtať sa len v prípade potreby…",
+  "Total under {name}": "Súhrn pod stĺpcom {name}",
+  "Check for {name}": "Kontrola stĺpca {name}",
+  "When to ask for {name}": "Kedy sa pýtať na {name}",
+  "This has to be true": "Toto musí platiť",
+  "What people read when it does not fit": "Čo si ľudia prečítajú, keď to nevyhovuje",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Keď pole nie je potrebné, pri vypĺňaní položky sa vynechá. Čo bolo vyplnené predtým, zostane.",
+  "It counts the items on show, so filters and folders change it.": "Počítajú sa zobrazené položky, takže výsledok menia filtre aj priečinky.",
+  "Always": "Vždy",
+  "Choose again to save, rename or delete this view": "Ďalším výberom toto zobrazenie uložíte, premenujete alebo odstránite",
+  "Make folder": "Vytvoriť priečinok",
+  "Days before": "Dní vopred"
 }

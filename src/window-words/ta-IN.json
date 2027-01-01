@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "எழுத்துப்பிழை அகராதி எதுவும் நிறுவப்படவில்லை",
   "Open your email program with a new message": "புதிய செய்தியுடன் உங்கள் மின்னஞ்சல் நிரலைத் திற",
   "Getting ready…": "தயாராகிறது…",
-  "Dictation stopped": "சொல்வதை எழுதுதல் நின்றது"
+  "Dictation stopped": "சொல்வதை எழுதுதல் நின்றது",
+  "Sort or group by {name}": "{name} படி வரிசைப்படுத்து அல்லது குழுவாக்கு",
+  "Group by {name}": "{name} படி குழுவாக்கு",
+  "Stop grouping by {name}": "{name} படி குழுவாக்குவதை நிறுத்து",
+  "Total under this column…": "இந்த நெடுவரிசையின் கீழ் மொத்தம்…",
+  "Check what is filled in…": "நிரப்பியதைச் சரிபார்…",
+  "Ask only when needed…": "தேவைப்படும்போது மட்டும் கேள்…",
+  "Total under {name}": "மொத்தம்: {name}",
+  "Check for {name}": "சரிபார்ப்பு: {name}",
+  "When to ask for {name}": "எப்போது கேட்க வேண்டும்: {name}",
+  "This has to be true": "இது உண்மையாக இருக்க வேண்டும்",
+  "What people read when it does not fit": "பொருந்தாதபோது மக்கள் படிக்கும் செய்தி",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "தேவைப்படாதபோது உருப்படியை நிரப்புகையில் இந்தப் பெட்டி காட்டப்படாது. முன்பு நிரப்பியது அப்படியே இருக்கும்.",
+  "It counts the items on show, so filters and folders change it.": "காட்டப்படும் உருப்படிகளை இது எண்ணுகிறது, எனவே வடிப்பான்களும் கோப்புறைகளும் இதை மாற்றும்.",
+  "Always": "எப்போதும்",
+  "Choose again to save, rename or delete this view": "இந்தக் காட்சியைச் சேமிக்க, பெயர்மாற்ற அல்லது நீக்க மீண்டும் தேர்ந்தெடுக்கவும்",
+  "Make folder": "கோப்புறையை உருவாக்கு",
+  "Days before": "எத்தனை நாட்கள் முன்பு"
 }

@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Er is geen spellingwoordenboek geïnstalleerd",
   "Open your email program with a new message": "Open je e-mailprogramma met een nieuw bericht",
   "Getting ready…": "Voorbereiden…",
-  "Dictation stopped": "Dicteren gestopt"
+  "Dictation stopped": "Dicteren gestopt",
+  "Sort or group by {name}": "Sorteren of groeperen op {name}",
+  "Group by {name}": "Groeperen op {name}",
+  "Stop grouping by {name}": "Niet meer groeperen op {name}",
+  "Total under this column…": "Totaal onder deze kolom…",
+  "Check what is filled in…": "Controleren wat is ingevuld…",
+  "Ask only when needed…": "Alleen vragen als het nodig is…",
+  "Total under {name}": "Totaal onder {name}",
+  "Check for {name}": "Controle voor {name}",
+  "When to ask for {name}": "Wanneer naar {name} wordt gevraagd",
+  "This has to be true": "Dit moet waar zijn",
+  "What people read when it does not fit": "Wat mensen lezen als het niet klopt",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Zolang het niet nodig is, wordt het vak weggelaten bij het invullen van een item. Wat eerder is ingevuld, blijft bewaard.",
+  "It counts the items on show, so filters and folders change it.": "De weergegeven items worden geteld, dus filters en mappen veranderen het resultaat.",
+  "Always": "Altijd",
+  "Choose again to save, rename or delete this view": "Kies opnieuw om deze weergave op te slaan, te hernoemen of te verwijderen",
+  "Make folder": "Map maken",
+  "Days before": "Dagen ervoor"
 }

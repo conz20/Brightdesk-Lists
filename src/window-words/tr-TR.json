@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Yüklü yazım sözlüğü yok",
   "Open your email program with a new message": "E-posta programınızı yeni bir iletiyle açın",
   "Getting ready…": "Hazırlanıyor…",
-  "Dictation stopped": "Dikte durduruldu"
+  "Dictation stopped": "Dikte durduruldu",
+  "Sort or group by {name}": "Sırala veya grupla: {name}",
+  "Group by {name}": "Grupla: {name}",
+  "Stop grouping by {name}": "Gruplamayı kaldır: {name}",
+  "Total under this column…": "Bu sütunun altındaki toplam…",
+  "Check what is filled in…": "Girilenleri denetle…",
+  "Ask only when needed…": "Yalnızca gerektiğinde sor…",
+  "Total under {name}": "Toplam: {name}",
+  "Check for {name}": "Denetim: {name}",
+  "When to ask for {name}": "Ne zaman sorulacak: {name}",
+  "This has to be true": "Bu doğru olmalı",
+  "What people read when it does not fit": "Uygun olmadığında kişilerin okuyacağı ileti",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Gerekmediğinde, öğe doldurulurken bu kutu gösterilmez. Daha önce girilenler korunur.",
+  "It counts the items on show, so filters and folders change it.": "Gösterilen öğeleri sayar; bu yüzden filtreler ve klasörler sonucu değiştirir.",
+  "Always": "Her zaman",
+  "Choose again to save, rename or delete this view": "Bu görünümü kaydetmek, yeniden adlandırmak veya silmek için yeniden seçin",
+  "Make folder": "Klasör oluştur",
+  "Days before": "Kaç gün önce"
 }

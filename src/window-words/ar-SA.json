@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "لا يوجد قاموس إملائي مثبت",
   "Open your email program with a new message": "افتح برنامج البريد برسالة جديدة",
   "Getting ready…": "جارٍ التحضير…",
-  "Dictation stopped": "توقف الإملاء الصوتي"
+  "Dictation stopped": "توقف الإملاء الصوتي",
+  "Sort or group by {name}": "الفرز أو التجميع حسب {name}",
+  "Group by {name}": "التجميع حسب {name}",
+  "Stop grouping by {name}": "إيقاف التجميع حسب {name}",
+  "Total under this column…": "الإجمالي أسفل هذا العمود…",
+  "Check what is filled in…": "التحقق من المدخلات…",
+  "Ask only when needed…": "السؤال عند الحاجة فقط…",
+  "Total under {name}": "الإجمالي أسفل {name}",
+  "Check for {name}": "التحقق من {name}",
+  "When to ask for {name}": "متى يُطلب {name}",
+  "This has to be true": "يجب أن يكون هذا صحيحًا",
+  "What people read when it does not fit": "ما يقرؤه الأشخاص عندما لا تتوافق القيمة",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "عندما لا تكون هناك حاجة إليه، يُخفى المربع عند تعبئة العنصر. ويُحتفظ بما أُدخل من قبل.",
+  "It counts the items on show, so filters and folders change it.": "تُحسب العناصر المعروضة، لذا تغيّر عوامل التصفية والمجلدات النتيجة.",
+  "Always": "دائمًا",
+  "Choose again to save, rename or delete this view": "اختر مرة أخرى لحفظ طريقة العرض هذه أو إعادة تسميتها أو حذفها",
+  "Make folder": "إنشاء مجلد",
+  "Days before": "عدد الأيام قبل الموعد"
 }

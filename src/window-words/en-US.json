@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "No spelling dictionary is installed",
   "Open your email program with a new message": "Open your email program with a new message",
   "Getting ready…": "Getting ready…",
-  "Dictation stopped": "Dictation stopped"
+  "Dictation stopped": "Dictation stopped",
+  "Sort or group by {name}": "Sort or group by {name}",
+  "Group by {name}": "Group by {name}",
+  "Stop grouping by {name}": "Stop grouping by {name}",
+  "Total under this column…": "Total under this column…",
+  "Check what is filled in…": "Check what is filled in…",
+  "Ask only when needed…": "Ask only when needed…",
+  "Total under {name}": "Total under {name}",
+  "Check for {name}": "Check for {name}",
+  "When to ask for {name}": "When to ask for {name}",
+  "This has to be true": "This has to be true",
+  "What people read when it does not fit": "What people read when it does not fit",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.",
+  "It counts the items on show, so filters and folders change it.": "It counts the items on show, so filters and folders change it.",
+  "Always": "Always",
+  "Choose again to save, rename or delete this view": "Choose again to save, rename or delete this view",
+  "Make folder": "Make folder",
+  "Days before": "Days before"
 }

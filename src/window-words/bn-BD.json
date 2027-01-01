@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "কোনো বানান অভিধান ইনস্টল করা নেই",
   "Open your email program with a new message": "নতুন বার্তাসহ আপনার ইমেইল প্রোগ্রাম খুলুন",
   "Getting ready…": "প্রস্তুত হচ্ছে…",
-  "Dictation stopped": "শ্রুতিলিপি থেমেছে"
+  "Dictation stopped": "শ্রুতিলিপি থেমেছে",
+  "Sort or group by {name}": "{name} অনুযায়ী সাজান বা দলবদ্ধ করুন",
+  "Group by {name}": "{name} অনুযায়ী দলবদ্ধ করুন",
+  "Stop grouping by {name}": "{name} অনুযায়ী দলবদ্ধ করা বন্ধ করুন",
+  "Total under this column…": "এই কলামের নিচে মোট…",
+  "Check what is filled in…": "পূরণ করা তথ্য যাচাই করুন…",
+  "Ask only when needed…": "শুধু দরকার হলে জিজ্ঞাসা করুন…",
+  "Total under {name}": "মোট: {name}",
+  "Check for {name}": "যাচাই: {name}",
+  "When to ask for {name}": "কখন জিজ্ঞাসা করতে হবে: {name}",
+  "This has to be true": "এটি সত্য হতে হবে",
+  "What people read when it does not fit": "না মিললে লোকেরা যা পড়বে",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "দরকার না হলে আইটেম পূরণের সময় বাক্সটি দেখানো হয় না। আগে যা পূরণ করা হয়েছিল তা থেকে যায়।",
+  "It counts the items on show, so filters and folders change it.": "এটি দেখানো আইটেমগুলো গোনে, তাই ফিল্টার ও ফোল্ডার বদলালে ফলও বদলায়।",
+  "Always": "সবসময়",
+  "Choose again to save, rename or delete this view": "এই ভিউ সংরক্ষণ, নাম বদল বা মুছতে আবার বেছে নিন",
+  "Make folder": "ফোল্ডার তৈরি করুন",
+  "Days before": "কত দিন আগে"
 }

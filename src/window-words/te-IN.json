@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "స్పెల్లింగ్ నిఘంటువు ఏదీ ఇన్‌స్టాల్ చేయబడలేదు",
   "Open your email program with a new message": "కొత్త సందేశంతో మీ ఇమెయిల్ ప్రోగ్రామ్‌ను తెరువు",
   "Getting ready…": "సిద్ధమవుతోంది…",
-  "Dictation stopped": "డిక్టేషన్ ఆగింది"
+  "Dictation stopped": "డిక్టేషన్ ఆగింది",
+  "Sort or group by {name}": "{name} ప్రకారం క్రమబద్ధీకరించు లేదా సమూహపరచు",
+  "Group by {name}": "{name} ప్రకారం సమూహపరచు",
+  "Stop grouping by {name}": "{name} ప్రకారం సమూహపరచడం ఆపు",
+  "Total under this column…": "ఈ నిలువు వరుస కింద మొత్తం…",
+  "Check what is filled in…": "నింపినదాన్ని తనిఖీ చేయి…",
+  "Ask only when needed…": "అవసరమైనప్పుడు మాత్రమే అడుగు…",
+  "Total under {name}": "మొత్తం: {name}",
+  "Check for {name}": "తనిఖీ: {name}",
+  "When to ask for {name}": "ఎప్పుడు అడగాలి: {name}",
+  "This has to be true": "ఇది నిజం అయి ఉండాలి",
+  "What people read when it does not fit": "సరిపోనప్పుడు వ్యక్తులు చదివే సందేశం",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "అవసరం లేనప్పుడు అంశాన్ని నింపేటప్పుడు ఈ పెట్టె కనిపించదు. ఇంతకు ముందు నింపినది అలాగే ఉంటుంది.",
+  "It counts the items on show, so filters and folders change it.": "ఇది కనిపిస్తున్న అంశాలను లెక్కిస్తుంది, కాబట్టి ఫిల్టర్‌లు మరియు ఫోల్డర్‌లు దీన్ని మారుస్తాయి.",
+  "Always": "ఎల్లప్పుడూ",
+  "Choose again to save, rename or delete this view": "ఈ వీక్షణను సేవ్ చేయడానికి, పేరు మార్చడానికి లేదా తొలగించడానికి మళ్లీ ఎంచుకోండి",
+  "Make folder": "ఫోల్డర్‌ను సృష్టించు",
+  "Days before": "ఎన్ని రోజుల ముందు"
 }

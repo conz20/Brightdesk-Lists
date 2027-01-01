@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "هیچ واژه‌نامه املایی نصب نشده است",
   "Open your email program with a new message": "برنامه ایمیل خود را با یک پیام جدید باز کنید",
   "Getting ready…": "در حال آماده‌سازی…",
-  "Dictation stopped": "دیکته متوقف شد"
+  "Dictation stopped": "دیکته متوقف شد",
+  "Sort or group by {name}": "مرتب‌سازی یا گروه‌بندی بر اساس {name}",
+  "Group by {name}": "گروه‌بندی بر اساس {name}",
+  "Stop grouping by {name}": "توقف گروه‌بندی بر اساس {name}",
+  "Total under this column…": "جمع زیر این ستون…",
+  "Check what is filled in…": "بررسی آنچه وارد می‌شود…",
+  "Ask only when needed…": "پرسیدن فقط هنگام نیاز…",
+  "Total under {name}": "جمع زیر {name}",
+  "Check for {name}": "بررسی {name}",
+  "When to ask for {name}": "زمان پرسیدن {name}",
+  "This has to be true": "این باید درست باشد",
+  "What people read when it does not fit": "آنچه افراد هنگام نادرست بودن می‌خوانند",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "تا وقتی لازم نیست، این کادر هنگام پر کردن مورد نشان داده نمی‌شود. آنچه پیش‌تر وارد شده می‌ماند.",
+  "It counts the items on show, so filters and folders change it.": "موردهای نمایش‌داده‌شده را می‌شمارد، پس پالایه‌ها و پوشه‌ها آن را تغییر می‌دهند.",
+  "Always": "همیشه",
+  "Choose again to save, rename or delete this view": "برای ذخیره، تغییر نام یا حذف این نما دوباره انتخاب کنید",
+  "Make folder": "ساختن پوشه",
+  "Days before": "چند روز پیش از آن"
 }

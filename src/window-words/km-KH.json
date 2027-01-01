@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "មិនបានដំឡើងវចនានុក្រមអក្ខរាវិរុទ្ធទេ",
   "Open your email program with a new message": "បើកកម្មវិធីអ៊ីមែលរបស់អ្នកជាមួយសារថ្មី",
   "Getting ready…": "កំពុងរៀបចំ…",
-  "Dictation stopped": "បានបញ្ឈប់ការសរសេរតាមសំឡេង"
+  "Dictation stopped": "បានបញ្ឈប់ការសរសេរតាមសំឡេង",
+  "Sort or group by {name}": "តម្រៀប ឬដាក់ជាក្រុមតាម {name}",
+  "Group by {name}": "ដាក់ជាក្រុមតាម {name}",
+  "Stop grouping by {name}": "ឈប់ដាក់ជាក្រុមតាម {name}",
+  "Total under this column…": "សរុបនៅក្រោមជួរឈរនេះ…",
+  "Check what is filled in…": "ពិនិត្យអ្វីដែលបានបំពេញ…",
+  "Ask only when needed…": "សួរតែពេលចាំបាច់…",
+  "Total under {name}": "សរុបនៅក្រោម {name}",
+  "Check for {name}": "ការពិនិត្យសម្រាប់ {name}",
+  "When to ask for {name}": "ពេលណាត្រូវសួរអំពី {name}",
+  "This has to be true": "នេះត្រូវតែពិត",
+  "What people read when it does not fit": "អ្វីដែលមនុស្សអាន នៅពេលវាមិនត្រូវ",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "ពេលមិនចាំបាច់ ប្រអប់នេះមិនបង្ហាញពេលបំពេញធាតុទេ។ អ្វីដែលបានបំពេញពីមុននៅរក្សាទុក។",
+  "It counts the items on show, so filters and folders change it.": "វារាប់ធាតុដែលកំពុងបង្ហាញ ដូច្នេះតម្រង និងថតធ្វើឱ្យវាផ្លាស់ប្ដូរ។",
+  "Always": "ជានិច្ច",
+  "Choose again to save, rename or delete this view": "ជ្រើសម្ដងទៀតដើម្បីរក្សាទុក ប្ដូរឈ្មោះ ឬលុបទិដ្ឋភាពនេះ",
+  "Make folder": "បង្កើតថត",
+  "Days before": "ប៉ុន្មានថ្ងៃមុន"
 }

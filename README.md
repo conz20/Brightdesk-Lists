@@ -172,7 +172,7 @@ These are configured build targets, not confirmation that a package has passed i
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
 - See items in a Calendar by their first date column, or in a Gallery of cards. Drag an item to another day to change its date, or double-click a day to add an item.
 - The days at the top of the Calendar are shown in the language you chose.
-- The Calendar shows its month in the chosen language, and the column menu, saved views, comments and empty lists are translated too. Folders, the recycle bin, saved views and calculated columns are translated too. So is most of the keyboard shortcuts window.
+- The Calendar shows its month in the chosen language, and the column menu, saved views, comments and empty lists are translated too. Folders, the recycle bin, saved views and calculated columns are translated too. So is most of the keyboard shortcuts window. Totals, checks and grouping of columns are translated too.
 - Choose a column heading to sort by it or to group items by it.
 - Choose Edit in grid view to change many items in place, then Exit grid view when you have finished.
 

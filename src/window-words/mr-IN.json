@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "कोणताही शुद्धलेखन शब्दकोश स्थापित नाही",
   "Open your email program with a new message": "नवीन संदेशासह तुमचा ईमेल प्रोग्राम उघडा",
   "Getting ready…": "तयारी सुरू आहे…",
-  "Dictation stopped": "श्रुतलेखन थांबले"
+  "Dictation stopped": "श्रुतलेखन थांबले",
+  "Sort or group by {name}": "{name} नुसार क्रमवारी लावा किंवा गट करा",
+  "Group by {name}": "{name} नुसार गट करा",
+  "Stop grouping by {name}": "{name} नुसार गट करणे थांबवा",
+  "Total under this column…": "या स्तंभाखाली एकूण…",
+  "Check what is filled in…": "भरलेली माहिती तपासा…",
+  "Ask only when needed…": "गरज असेल तेव्हाच विचारा…",
+  "Total under {name}": "एकूण: {name}",
+  "Check for {name}": "तपासणी: {name}",
+  "When to ask for {name}": "कधी विचारायचे: {name}",
+  "This has to be true": "हे खरे असले पाहिजे",
+  "What people read when it does not fit": "जुळत नसल्यास लोकांना दिसणारा संदेश",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "गरज नसताना आयटम भरताना हा चौकोन दिसत नाही. आधी भरलेले तसेच राहते.",
+  "It counts the items on show, so filters and folders change it.": "हे दिसणारे आयटम मोजते, त्यामुळे फिल्टर आणि फोल्डरनुसार ते बदलते.",
+  "Always": "नेहमी",
+  "Choose again to save, rename or delete this view": "हे दृश्य जतन करण्यासाठी, नाव बदलण्यासाठी किंवा हटवण्यासाठी पुन्हा निवडा",
+  "Make folder": "फोल्डर तयार करा",
+  "Days before": "किती दिवस आधी"
 }

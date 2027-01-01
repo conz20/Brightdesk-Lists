@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Ba a girka ƙamus ɗin duba rubutu ba",
   "Open your email program with a new message": "Buɗe shirin imel ɗinka da sabon saƙo",
   "Getting ready…": "Ana shiryawa…",
-  "Dictation stopped": "An daina faɗar rubutu"
+  "Dictation stopped": "An daina faɗar rubutu",
+  "Sort or group by {name}": "Jera ko haɗa bisa ga {name}",
+  "Group by {name}": "Haɗa bisa ga {name}",
+  "Stop grouping by {name}": "Dakatar da haɗawa bisa ga {name}",
+  "Total under this column…": "Jimla a ƙarƙashin wannan ginshiƙin…",
+  "Check what is filled in…": "Duba abin da aka cika…",
+  "Ask only when needed…": "Tambaya sai idan an buƙata…",
+  "Total under {name}": "Jimla a ƙarƙashin {name}",
+  "Check for {name}": "Duba don {name}",
+  "When to ask for {name}": "Lokacin tambayar {name}",
+  "This has to be true": "Dole ne wannan ya zama gaskiya",
+  "What people read when it does not fit": "Abin da mutane za su karanta idan bai dace ba",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Idan ba a buƙatarsa, ba a nuna akwatin yayin cika abu. Ana ajiye abin da aka cika a baya.",
+  "It counts the items on show, so filters and folders change it.": "Yana ƙirga abubuwan da ake nunawa, don haka matatu da manyan fayiloli suna canza shi.",
+  "Always": "Koyaushe",
+  "Choose again to save, rename or delete this view": "Sake zaɓa don ajiyewa, sake suna ko share wannan yanayin kallo",
+  "Make folder": "Ƙirƙiri babban fayil",
+  "Days before": "Kwanaki kafin"
 }

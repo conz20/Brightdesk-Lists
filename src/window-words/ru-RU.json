@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Орфографический словарь не установлен",
   "Open your email program with a new message": "Открыть почтовую программу с новым письмом",
   "Getting ready…": "Подготовка…",
-  "Dictation stopped": "Диктовка остановлена"
+  "Dictation stopped": "Диктовка остановлена",
+  "Sort or group by {name}": "Сортировать или группировать по: {name}",
+  "Group by {name}": "Группировать по: {name}",
+  "Stop grouping by {name}": "Не группировать по: {name}",
+  "Total under this column…": "Итог под этим столбцом…",
+  "Check what is filled in…": "Проверять введённые данные…",
+  "Ask only when needed…": "Спрашивать только при необходимости…",
+  "Total under {name}": "Итог под столбцом «{name}»",
+  "Check for {name}": "Проверка столбца «{name}»",
+  "When to ask for {name}": "Когда спрашивать «{name}»",
+  "This has to be true": "Это должно быть верно",
+  "What people read when it does not fit": "Что увидят люди, если значение не подходит",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Пока поле не нужно, оно не показывается при заполнении элемента. Введённое ранее сохраняется.",
+  "It counts the items on show, so filters and folders change it.": "Учитываются показанные элементы, поэтому фильтры и папки меняют результат.",
+  "Always": "Всегда",
+  "Choose again to save, rename or delete this view": "Выберите ещё раз, чтобы сохранить, переименовать или удалить это представление",
+  "Make folder": "Создать папку",
+  "Days before": "За сколько дней"
 }

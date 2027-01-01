@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "ไม่ได้ติดตั้งพจนานุกรมตรวจสอบการสะกด",
   "Open your email program with a new message": "เปิดโปรแกรมอีเมลพร้อมข้อความใหม่",
   "Getting ready…": "กำลังเตรียม…",
-  "Dictation stopped": "หยุดพิมพ์ด้วยเสียงแล้ว"
+  "Dictation stopped": "หยุดพิมพ์ด้วยเสียงแล้ว",
+  "Sort or group by {name}": "เรียงลำดับหรือจัดกลุ่มตาม {name}",
+  "Group by {name}": "จัดกลุ่มตาม {name}",
+  "Stop grouping by {name}": "หยุดจัดกลุ่มตาม {name}",
+  "Total under this column…": "ผลรวมใต้คอลัมน์นี้…",
+  "Check what is filled in…": "ตรวจสอบข้อมูลที่กรอก…",
+  "Ask only when needed…": "ถามเฉพาะเมื่อจำเป็น…",
+  "Total under {name}": "ผลรวมใต้ {name}",
+  "Check for {name}": "การตรวจสอบสำหรับ {name}",
+  "When to ask for {name}": "เมื่อใดที่จะถาม {name}",
+  "This has to be true": "สิ่งนี้ต้องเป็นจริง",
+  "What people read when it does not fit": "ข้อความที่ผู้ใช้เห็นเมื่อค่าไม่ถูกต้อง",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "เมื่อไม่จำเป็น ช่องนี้จะไม่แสดงตอนกรอกรายการ ข้อมูลที่กรอกไว้ก่อนหน้านี้จะยังคงอยู่",
+  "It counts the items on show, so filters and folders change it.": "ระบบนับเฉพาะรายการที่แสดง ตัวกรองและโฟลเดอร์จึงทำให้ผลเปลี่ยนไป",
+  "Always": "เสมอ",
+  "Choose again to save, rename or delete this view": "เลือกอีกครั้งเพื่อบันทึก เปลี่ยนชื่อ หรือลบมุมมองนี้",
+  "Make folder": "สร้างโฟลเดอร์",
+  "Days before": "กี่วันก่อน"
 }

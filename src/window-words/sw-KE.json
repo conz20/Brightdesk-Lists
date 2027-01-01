@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Hakuna kamusi ya tahajia iliyosakinishwa",
   "Open your email program with a new message": "Fungua programu yako ya barua pepe ikiwa na ujumbe mpya",
   "Getting ready…": "Inatayarisha…",
-  "Dictation stopped": "Imla imesimama"
+  "Dictation stopped": "Imla imesimama",
+  "Sort or group by {name}": "Panga au weka katika vikundi kwa {name}",
+  "Group by {name}": "Weka katika vikundi kwa {name}",
+  "Stop grouping by {name}": "Acha kuweka katika vikundi kwa {name}",
+  "Total under this column…": "Jumla chini ya safu wima hii…",
+  "Check what is filled in…": "Kagua kilichojazwa…",
+  "Ask only when needed…": "Uliza inapohitajika tu…",
+  "Total under {name}": "Jumla chini ya {name}",
+  "Check for {name}": "Ukaguzi wa {name}",
+  "When to ask for {name}": "Wakati wa kuuliza {name}",
+  "This has to be true": "Hii lazima iwe kweli",
+  "What people read when it does not fit": "Watu watakachosoma isipofaa",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Isipohitajika, kisanduku hiki hakionyeshwi wakati wa kujaza kipengee. Kilichojazwa awali kinabaki.",
+  "It counts the items on show, so filters and folders change it.": "Huhesabu vipengee vinavyoonyeshwa, kwa hivyo vichujio na folda huibadilisha.",
+  "Always": "Kila wakati",
+  "Choose again to save, rename or delete this view": "Chagua tena ili kuhifadhi, kubadilisha jina au kufuta mwonekano huu",
+  "Make folder": "Unda folda",
+  "Days before": "Siku kabla"
 }

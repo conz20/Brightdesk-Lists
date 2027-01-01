@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "કોઈ જોડણી શબ્દકોશ ઇન્સ્ટોલ કરેલો નથી",
   "Open your email program with a new message": "નવા સંદેશ સાથે તમારો ઇમેઇલ પ્રોગ્રામ ખોલો",
   "Getting ready…": "તૈયારી થઈ રહી છે…",
-  "Dictation stopped": "બોલીને લખાવવું બંધ થયું"
+  "Dictation stopped": "બોલીને લખાવવું બંધ થયું",
+  "Sort or group by {name}": "{name} મુજબ સૉર્ટ કરો અથવા જૂથ બનાવો",
+  "Group by {name}": "{name} મુજબ જૂથ બનાવો",
+  "Stop grouping by {name}": "{name} મુજબ જૂથ બનાવવાનું બંધ કરો",
+  "Total under this column…": "આ કૉલમ નીચે કુલ…",
+  "Check what is filled in…": "ભરેલી માહિતી તપાસો…",
+  "Ask only when needed…": "જરૂર હોય ત્યારે જ પૂછો…",
+  "Total under {name}": "કુલ: {name}",
+  "Check for {name}": "તપાસ: {name}",
+  "When to ask for {name}": "ક્યારે પૂછવું: {name}",
+  "This has to be true": "આ સાચું હોવું જોઈએ",
+  "What people read when it does not fit": "બંધબેસતું ન હોય ત્યારે લોકો જે વાંચે છે",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "જરૂર ન હોય ત્યારે આઇટમ ભરતી વખતે આ ખાનું દેખાતું નથી. પહેલાં ભરેલું રાખવામાં આવે છે.",
+  "It counts the items on show, so filters and folders change it.": "તે દેખાતી આઇટમ ગણે છે, તેથી ફિલ્ટર અને ફોલ્ડરથી પરિણામ બદલાય છે.",
+  "Always": "હંમેશાં",
+  "Choose again to save, rename or delete this view": "આ દૃશ્ય સાચવવા, નામ બદલવા કે કાઢી નાખવા ફરી પસંદ કરો",
+  "Make folder": "ફોલ્ડર બનાવો",
+  "Days before": "કેટલા દિવસ પહેલાં"
 }

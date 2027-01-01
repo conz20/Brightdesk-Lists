@@ -10,7 +10,7 @@ const source = path.join(__dirname, '..', 'src');
 const folder = path.join(source, 'window-words');
 const files = fs.readdirSync(folder).filter(name => name.endsWith('.json'));
 // Borrowed words that some languages write exactly as English does.
-const BORROWED = ['Column', 'Edit item', 'Folder', 'Message'];
+const BORROWED = ['Column', 'Edit item', 'Folder', 'Message', 'Total under {name}'];
 const WORDS = [
   "Month before",
   "Next month",
@@ -64,7 +64,24 @@ const WORDS = [
   "Start or stop dictation",
   "Dictation could not start.",
   "Filter by status",
-  "Message"
+  "Message",
+  "Sort or group by {name}",
+  "Group by {name}",
+  "Stop grouping by {name}",
+  "Total under this column…",
+  "Check what is filled in…",
+  "Ask only when needed…",
+  "Total under {name}",
+  "Check for {name}",
+  "When to ask for {name}",
+  "This has to be true",
+  "What people read when it does not fit",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.",
+  "It counts the items on show, so filters and folders change it.",
+  "Always",
+  "Choose again to save, rename or delete this view",
+  "Make folder",
+  "Days before"
 ];
 
 test('the month title follows the chosen language, on every computer', () => {

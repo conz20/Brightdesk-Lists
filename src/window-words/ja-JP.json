@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "スペル辞書がインストールされていません",
   "Open your email program with a new message": "新しいメッセージでメール プログラムを開きます",
   "Getting ready…": "準備しています…",
-  "Dictation stopped": "ディクテーションを停止しました"
+  "Dictation stopped": "ディクテーションを停止しました",
+  "Sort or group by {name}": "{name} で並べ替えまたはグループ化",
+  "Group by {name}": "{name} でグループ化",
+  "Stop grouping by {name}": "{name} でのグループ化を解除",
+  "Total under this column…": "この列の下の集計…",
+  "Check what is filled in…": "入力内容をチェック…",
+  "Ask only when needed…": "必要なときだけ入力…",
+  "Total under {name}": "{name} の下の集計",
+  "Check for {name}": "{name} のチェック",
+  "When to ask for {name}": "{name} の入力を求める条件",
+  "This has to be true": "これが真である必要があります",
+  "What people read when it does not fit": "条件に合わないときに表示する文",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "不要な間は、項目の入力時にこの欄は表示されません。以前に入力した内容は残ります。",
+  "It counts the items on show, so filters and folders change it.": "表示中の項目を集計するため、フィルターやフォルダーによって変わります。",
+  "Always": "常に",
+  "Choose again to save, rename or delete this view": "もう一度選ぶと、このビューの保存、名前の変更、削除ができます",
+  "Make folder": "フォルダーを作成",
+  "Days before": "何日前"
 }

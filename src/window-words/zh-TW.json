@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "沒有安裝拼字字典",
   "Open your email program with a new message": "以新郵件開啟你的電子郵件程式",
   "Getting ready…": "正在準備…",
-  "Dictation stopped": "聽寫已停止"
+  "Dictation stopped": "聽寫已停止",
+  "Sort or group by {name}": "依 {name} 排序或分組",
+  "Group by {name}": "依 {name} 分組",
+  "Stop grouping by {name}": "取消依 {name} 分組",
+  "Total under this column…": "此欄下方的總計…",
+  "Check what is filled in…": "檢查填寫的內容…",
+  "Ask only when needed…": "僅在需要時詢問…",
+  "Total under {name}": "{name} 下方的總計",
+  "Check for {name}": "{name} 的檢查",
+  "When to ask for {name}": "何時詢問 {name}",
+  "This has to be true": "此條件必須成立",
+  "What people read when it does not fit": "不符合時顯示的提示",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "不需要時，填寫項目時不會顯示此方塊。先前填寫的內容會保留。",
+  "It counts the items on show, so filters and folders change it.": "只計算顯示的項目，因此篩選條件和資料夾會改變結果。",
+  "Always": "一律",
+  "Choose again to save, rename or delete this view": "再次選擇即可儲存、重新命名或刪除此檢視",
+  "Make folder": "建立資料夾",
+  "Days before": "提前天數"
 }

@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "未安装拼写词典",
   "Open your email program with a new message": "用新邮件打开你的电子邮件程序",
   "Getting ready…": "正在准备…",
-  "Dictation stopped": "听写已停止"
+  "Dictation stopped": "听写已停止",
+  "Sort or group by {name}": "按 {name} 排序或分组",
+  "Group by {name}": "按 {name} 分组",
+  "Stop grouping by {name}": "取消按 {name} 分组",
+  "Total under this column…": "此列下方的汇总…",
+  "Check what is filled in…": "检查填写的内容…",
+  "Ask only when needed…": "仅在需要时询问…",
+  "Total under {name}": "{name} 下方的汇总",
+  "Check for {name}": "{name} 的检查",
+  "When to ask for {name}": "何时询问 {name}",
+  "This has to be true": "此条件必须成立",
+  "What people read when it does not fit": "不符合时显示的提示",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "不需要时，填写项目时不会显示此框。之前填写的内容会保留。",
+  "It counts the items on show, so filters and folders change it.": "只统计显示的项目，因此筛选条件和文件夹会改变结果。",
+  "Always": "始终",
+  "Choose again to save, rename or delete this view": "再次选择可保存、重命名或删除此视图",
+  "Make folder": "创建文件夹",
+  "Days before": "提前天数"
 }

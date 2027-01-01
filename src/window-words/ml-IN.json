@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "അക്ഷരത്തെറ്റ് നിഘണ്ടുവൊന്നും ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല",
   "Open your email program with a new message": "ഒരു പുതിയ സന്ദേശവുമായി നിങ്ങളുടെ ഇമെയിൽ പ്രോഗ്രാം തുറക്കുക",
   "Getting ready…": "തയ്യാറാകുന്നു…",
-  "Dictation stopped": "ഡിക്റ്റേഷൻ നിർത്തി"
+  "Dictation stopped": "ഡിക്റ്റേഷൻ നിർത്തി",
+  "Sort or group by {name}": "{name} പ്രകാരം അടുക്കുക അല്ലെങ്കിൽ ഗ്രൂപ്പാക്കുക",
+  "Group by {name}": "{name} പ്രകാരം ഗ്രൂപ്പാക്കുക",
+  "Stop grouping by {name}": "{name} പ്രകാരം ഗ്രൂപ്പാക്കുന്നത് നിർത്തുക",
+  "Total under this column…": "ഈ കോളത്തിന് താഴെ ആകെ…",
+  "Check what is filled in…": "പൂരിപ്പിച്ചത് പരിശോധിക്കുക…",
+  "Ask only when needed…": "ആവശ്യമുള്ളപ്പോൾ മാത്രം ചോദിക്കുക…",
+  "Total under {name}": "ആകെ: {name}",
+  "Check for {name}": "പരിശോധന: {name}",
+  "When to ask for {name}": "എപ്പോൾ ചോദിക്കണം: {name}",
+  "This has to be true": "ഇത് ശരിയായിരിക്കണം",
+  "What people read when it does not fit": "യോജിക്കാത്തപ്പോൾ ആളുകൾ വായിക്കുന്നത്",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "ആവശ്യമില്ലാത്തപ്പോൾ ഇനം പൂരിപ്പിക്കുമ്പോൾ ഈ കള്ളി കാണിക്കില്ല. മുമ്പ് പൂരിപ്പിച്ചത് നിലനിർത്തും.",
+  "It counts the items on show, so filters and folders change it.": "കാണിക്കുന്ന ഇനങ്ങളാണ് ഇത് എണ്ണുന്നത്, അതിനാൽ ഫിൽട്ടറുകളും ഫോൾഡറുകളും ഇത് മാറ്റും.",
+  "Always": "എല്ലായ്പ്പോഴും",
+  "Choose again to save, rename or delete this view": "ഈ കാഴ്ച സംരക്ഷിക്കാനോ പേരുമാറ്റാനോ ഇല്ലാതാക്കാനോ വീണ്ടും തിരഞ്ഞെടുക്കുക",
+  "Make folder": "ഫോൾഡർ ഉണ്ടാക്കുക",
+  "Days before": "എത്ര ദിവസം മുമ്പ്"
 }

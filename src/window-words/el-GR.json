@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Δεν είναι εγκατεστημένο ορθογραφικό λεξικό",
   "Open your email program with a new message": "Άνοιγμα του προγράμματος email με νέο μήνυμα",
   "Getting ready…": "Προετοιμασία…",
-  "Dictation stopped": "Η υπαγόρευση διακόπηκε"
+  "Dictation stopped": "Η υπαγόρευση διακόπηκε",
+  "Sort or group by {name}": "Ταξινόμηση ή ομαδοποίηση κατά {name}",
+  "Group by {name}": "Ομαδοποίηση κατά {name}",
+  "Stop grouping by {name}": "Διακοπή ομαδοποίησης κατά {name}",
+  "Total under this column…": "Σύνολο κάτω από αυτή τη στήλη…",
+  "Check what is filled in…": "Έλεγχος όσων συμπληρώνονται…",
+  "Ask only when needed…": "Ερώτηση μόνο όταν χρειάζεται…",
+  "Total under {name}": "Σύνολο κάτω από: {name}",
+  "Check for {name}": "Έλεγχος για: {name}",
+  "When to ask for {name}": "Πότε θα ζητείται: {name}",
+  "This has to be true": "Αυτό πρέπει να ισχύει",
+  "What people read when it does not fit": "Τι διαβάζουν οι χρήστες όταν δεν ταιριάζει",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Όσο δεν χρειάζεται, το πεδίο παραλείπεται κατά τη συμπλήρωση ενός στοιχείου. Ό,τι είχε συμπληρωθεί πριν διατηρείται.",
+  "It counts the items on show, so filters and folders change it.": "Μετρά τα στοιχεία που εμφανίζονται, επομένως τα φίλτρα και οι φάκελοι το αλλάζουν.",
+  "Always": "Πάντα",
+  "Choose again to save, rename or delete this view": "Επιλέξτε ξανά για αποθήκευση, μετονομασία ή διαγραφή αυτής της προβολής",
+  "Make folder": "Δημιουργία φακέλου",
+  "Days before": "Ημέρες πριν"
 }

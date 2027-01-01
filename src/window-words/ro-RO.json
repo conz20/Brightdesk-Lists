@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Nu este instalat niciun dicționar ortografic",
   "Open your email program with a new message": "Deschideți programul de e-mail cu un mesaj nou",
   "Getting ready…": "Se pregătește…",
-  "Dictation stopped": "Dictarea s-a oprit"
+  "Dictation stopped": "Dictarea s-a oprit",
+  "Sort or group by {name}": "Sortare sau grupare după {name}",
+  "Group by {name}": "Grupare după {name}",
+  "Stop grouping by {name}": "Oprire grupare după {name}",
+  "Total under this column…": "Total sub această coloană…",
+  "Check what is filled in…": "Verificarea datelor completate…",
+  "Ask only when needed…": "Întreabă doar când este necesar…",
+  "Total under {name}": "Total sub {name}",
+  "Check for {name}": "Verificare pentru {name}",
+  "When to ask for {name}": "Când se cere {name}",
+  "This has to be true": "Acest lucru trebuie să fie adevărat",
+  "What people read when it does not fit": "Ce citesc oamenii când valoarea nu se potrivește",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Cât timp nu este necesară, caseta nu apare la completarea unui element. Ce s-a completat înainte se păstrează.",
+  "It counts the items on show, so filters and folders change it.": "Se numără elementele afișate, așa că filtrele și folderele modifică rezultatul.",
+  "Always": "Întotdeauna",
+  "Choose again to save, rename or delete this view": "Alegeți din nou pentru a salva, a redenumi sau a șterge această vizualizare",
+  "Make folder": "Creare folder",
+  "Days before": "Zile înainte"
 }

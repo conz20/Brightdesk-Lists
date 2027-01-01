@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Словник правопису не встановлено",
   "Open your email program with a new message": "Відкрити поштову програму з новим листом",
   "Getting ready…": "Підготовка…",
-  "Dictation stopped": "Диктування припинено"
+  "Dictation stopped": "Диктування припинено",
+  "Sort or group by {name}": "Сортувати або групувати за: {name}",
+  "Group by {name}": "Групувати за: {name}",
+  "Stop grouping by {name}": "Не групувати за: {name}",
+  "Total under this column…": "Підсумок під цим стовпцем…",
+  "Check what is filled in…": "Перевіряти введені дані…",
+  "Ask only when needed…": "Запитувати лише за потреби…",
+  "Total under {name}": "Підсумок під стовпцем «{name}»",
+  "Check for {name}": "Перевірка стовпця «{name}»",
+  "When to ask for {name}": "Коли запитувати «{name}»",
+  "This has to be true": "Це має бути правдою",
+  "What people read when it does not fit": "Що побачать люди, якщо значення не підходить",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Поки поле не потрібне, воно не показується під час заповнення елемента. Введене раніше зберігається.",
+  "It counts the items on show, so filters and folders change it.": "Враховуються показані елементи, тому фільтри й папки змінюють результат.",
+  "Always": "Завжди",
+  "Choose again to save, rename or delete this view": "Виберіть ще раз, щоб зберегти, перейменувати або видалити це подання",
+  "Make folder": "Створити папку",
+  "Days before": "За скільки днів"
 }

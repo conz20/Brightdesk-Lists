@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Nincs telepítve helyesírási szótár",
   "Open your email program with a new message": "Az e-mail-program megnyitása új üzenettel",
   "Getting ready…": "Előkészítés…",
-  "Dictation stopped": "Diktálás leállítva"
+  "Dictation stopped": "Diktálás leállítva",
+  "Sort or group by {name}": "Rendezés vagy csoportosítás: {name}",
+  "Group by {name}": "Csoportosítás: {name}",
+  "Stop grouping by {name}": "Csoportosítás megszüntetése: {name}",
+  "Total under this column…": "Összesítés az oszlop alatt…",
+  "Check what is filled in…": "A beírt adatok ellenőrzése…",
+  "Ask only when needed…": "Kérdezés csak szükség esetén…",
+  "Total under {name}": "Összesítés itt: {name}",
+  "Check for {name}": "Ellenőrzés: {name}",
+  "When to ask for {name}": "Mikor kérdezzen rá: {name}",
+  "This has to be true": "Ennek igaznak kell lennie",
+  "What people read when it does not fit": "Ezt olvassák, ha az érték nem megfelelő",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Amíg nincs rá szükség, a mező kimarad az elem kitöltésekor. A korábban beírtak megmaradnak.",
+  "It counts the items on show, so filters and folders change it.": "A látható elemeket számolja, ezért a szűrők és a mappák megváltoztatják.",
+  "Always": "Mindig",
+  "Choose again to save, rename or delete this view": "Válassza ki újra a nézet mentéséhez, átnevezéséhez vagy törléséhez",
+  "Make folder": "Mappa létrehozása",
+  "Days before": "Nappal előtte"
 }

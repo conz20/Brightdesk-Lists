@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "ਕੋਈ ਸ਼ਬਦ-ਜੋੜ ਸ਼ਬਦਕੋਸ਼ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ",
   "Open your email program with a new message": "ਨਵੇਂ ਸੁਨੇਹੇ ਨਾਲ ਆਪਣਾ ਈਮੇਲ ਪ੍ਰੋਗਰਾਮ ਖੋਲ੍ਹੋ",
   "Getting ready…": "ਤਿਆਰੀ ਹੋ ਰਹੀ ਹੈ…",
-  "Dictation stopped": "ਬੋਲ ਕੇ ਲਿਖਵਾਉਣਾ ਬੰਦ ਹੋਇਆ"
+  "Dictation stopped": "ਬੋਲ ਕੇ ਲਿਖਵਾਉਣਾ ਬੰਦ ਹੋਇਆ",
+  "Sort or group by {name}": "{name} ਮੁਤਾਬਕ ਛਾਂਟੋ ਜਾਂ ਗਰੁੱਪ ਬਣਾਓ",
+  "Group by {name}": "{name} ਮੁਤਾਬਕ ਗਰੁੱਪ ਬਣਾਓ",
+  "Stop grouping by {name}": "{name} ਮੁਤਾਬਕ ਗਰੁੱਪ ਬਣਾਉਣਾ ਬੰਦ ਕਰੋ",
+  "Total under this column…": "ਇਸ ਕਾਲਮ ਹੇਠਾਂ ਕੁੱਲ…",
+  "Check what is filled in…": "ਭਰੀ ਜਾਣਕਾਰੀ ਜਾਂਚੋ…",
+  "Ask only when needed…": "ਲੋੜ ਪੈਣ 'ਤੇ ਹੀ ਪੁੱਛੋ…",
+  "Total under {name}": "ਕੁੱਲ: {name}",
+  "Check for {name}": "ਜਾਂਚ: {name}",
+  "When to ask for {name}": "ਕਦੋਂ ਪੁੱਛਣਾ ਹੈ: {name}",
+  "This has to be true": "ਇਹ ਸਹੀ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+  "What people read when it does not fit": "ਮੇਲ ਨਾ ਖਾਣ 'ਤੇ ਲੋਕਾਂ ਨੂੰ ਦਿਸਣ ਵਾਲਾ ਸੁਨੇਹਾ",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "ਲੋੜ ਨਾ ਹੋਣ 'ਤੇ ਆਈਟਮ ਭਰਨ ਵੇਲੇ ਇਹ ਖਾਨਾ ਨਹੀਂ ਦਿਸਦਾ। ਪਹਿਲਾਂ ਭਰਿਆ ਹੋਇਆ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ।",
+  "It counts the items on show, so filters and folders change it.": "ਇਹ ਦਿਸਦੀਆਂ ਆਈਟਮਾਂ ਗਿਣਦਾ ਹੈ, ਇਸ ਲਈ ਫ਼ਿਲਟਰ ਅਤੇ ਫੋਲਡਰ ਇਸ ਨੂੰ ਬਦਲਦੇ ਹਨ।",
+  "Always": "ਹਮੇਸ਼ਾ",
+  "Choose again to save, rename or delete this view": "ਇਸ ਦ੍ਰਿਸ਼ ਨੂੰ ਸੰਭਾਲਣ, ਨਾਮ ਬਦਲਣ ਜਾਂ ਮਿਟਾਉਣ ਲਈ ਦੁਬਾਰਾ ਚੁਣੋ",
+  "Make folder": "ਫੋਲਡਰ ਬਣਾਓ",
+  "Days before": "ਕਿੰਨੇ ਦਿਨ ਪਹਿਲਾਂ"
 }

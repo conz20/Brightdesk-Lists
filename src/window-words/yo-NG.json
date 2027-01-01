@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Kò sí ìwé atúmọ̀ àkọtọ́ lórí ẹ̀rọ",
   "Open your email program with a new message": "Ṣí ètò ímeèlì rẹ pẹ̀lú ìfiránṣẹ́ tuntun",
   "Getting ready…": "Ó ń múra sílẹ̀…",
-  "Dictation stopped": "Ìpèkọsílẹ̀ ti dúró"
+  "Dictation stopped": "Ìpèkọsílẹ̀ ti dúró",
+  "Sort or group by {name}": "Tò tàbí kó jọ nípa {name}",
+  "Group by {name}": "Kó jọ nípa {name}",
+  "Stop grouping by {name}": "Dá kíkójọ nípa {name} dúró",
+  "Total under this column…": "Àpapọ̀ lábẹ́ ọwọ̀n yìí…",
+  "Check what is filled in…": "Ṣàyẹ̀wò ohun tí a kọ sí i…",
+  "Ask only when needed…": "Béèrè nígbà tó bá pọn dandan nìkan…",
+  "Total under {name}": "Àpapọ̀ lábẹ́ {name}",
+  "Check for {name}": "Àyẹ̀wò fún {name}",
+  "When to ask for {name}": "Ìgbà tí a ó béèrè {name}",
+  "This has to be true": "Èyí gbọ́dọ̀ jẹ́ òótọ́",
+  "What people read when it does not fit": "Ohun tí àwọn ènìyàn yóò kà nígbà tí kò bá bá a mu",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Nígbà tí kò bá pọn dandan, a kì í fi àpótí yìí hàn nígbà tí a bá ń kọ ohun kan sí i. Ohun tí a ti kọ tẹ́lẹ̀ máa ń wà níbẹ̀.",
+  "It counts the items on show, so filters and folders change it.": "Ó ń ka àwọn ohun tó hàn, nítorí náà àsẹ́ àti fódà máa ń yí i padà.",
+  "Always": "Nígbà gbogbo",
+  "Choose again to save, rename or delete this view": "Tún un yàn láti fi ìwò yìí pamọ́, yí orúkọ rẹ̀ padà tàbí pa á rẹ́",
+  "Make folder": "Ṣẹ̀dá fódà",
+  "Days before": "Iye ọjọ́ ṣáájú"
 }

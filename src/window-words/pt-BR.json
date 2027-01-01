@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Nenhum dicionário ortográfico está instalado",
   "Open your email program with a new message": "Abrir seu programa de e-mail com uma nova mensagem",
   "Getting ready…": "Preparando…",
-  "Dictation stopped": "Ditado parado"
+  "Dictation stopped": "Ditado parado",
+  "Sort or group by {name}": "Classificar ou agrupar por {name}",
+  "Group by {name}": "Agrupar por {name}",
+  "Stop grouping by {name}": "Parar de agrupar por {name}",
+  "Total under this column…": "Total abaixo desta coluna…",
+  "Check what is filled in…": "Verificar o que é preenchido…",
+  "Ask only when needed…": "Perguntar só quando necessário…",
+  "Total under {name}": "Total abaixo de {name}",
+  "Check for {name}": "Verificação de {name}",
+  "When to ask for {name}": "Quando perguntar por {name}",
+  "This has to be true": "Isto precisa ser verdadeiro",
+  "What people read when it does not fit": "O que as pessoas leem quando o valor não serve",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Enquanto não for necessária, a caixa não aparece ao preencher um item. O que já foi preenchido é mantido.",
+  "It counts the items on show, so filters and folders change it.": "São contados os itens exibidos, portanto os filtros e as pastas mudam o resultado.",
+  "Always": "Sempre",
+  "Choose again to save, rename or delete this view": "Escolha de novo para salvar, renomear ou excluir este modo de exibição",
+  "Make folder": "Criar pasta",
+  "Days before": "Dias antes"
 }

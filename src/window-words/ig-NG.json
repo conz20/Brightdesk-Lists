@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Awụnyeghị akwụkwọ ọkọwa okwu mkpoputa ọ bụla",
   "Open your email program with a new message": "Mepee mmemme email gị ya na ozi ọhụrụ",
   "Getting ready…": "Na-akwadebe…",
-  "Dictation stopped": "Ọgụgụ olu akwụsịla"
+  "Dictation stopped": "Ọgụgụ olu akwụsịla",
+  "Sort or group by {name}": "Hazie ma ọ bụ kewaa site na {name}",
+  "Group by {name}": "Kewaa site na {name}",
+  "Stop grouping by {name}": "Kwụsị ikewa site na {name}",
+  "Total under this column…": "Ngụkọta n'okpuru kọlụm a…",
+  "Check what is filled in…": "Lelee ihe e dejupụtara…",
+  "Ask only when needed…": "Jụọ naanị mgbe ọ dị mkpa…",
+  "Total under {name}": "Ngụkọta n'okpuru {name}",
+  "Check for {name}": "Nlele maka {name}",
+  "When to ask for {name}": "Mgbe a ga-ajụ maka {name}",
+  "This has to be true": "Nke a ga-abụrịrị eziokwu",
+  "What people read when it does not fit": "Ihe ndị mmadụ ga-agụ mgbe o kwekọghị",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Mgbe ọ dịghị mkpa, a naghị egosi igbe a mgbe a na-edejupụta ihe. A na-edebe ihe e dejupụtara na mbụ.",
+  "It counts the items on show, so filters and folders change it.": "Ọ na-agụta ihe ndị a na-egosi, ya mere nzacha na folda na-agbanwe ya.",
+  "Always": "Mgbe niile",
+  "Choose again to save, rename or delete this view": "Họrọ ọzọ iji chekwaa, gbanwee aha ma ọ bụ hichapụ nlele a",
+  "Make folder": "Mepụta folda",
+  "Days before": "Ụbọchị ole tupu"
 }

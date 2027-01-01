@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Walang naka-install na diksiyonaryo sa pagbaybay",
   "Open your email program with a new message": "Buksan ang email program mo na may bagong mensahe",
   "Getting ready…": "Naghahanda…",
-  "Dictation stopped": "Inihinto ang pagdidikta"
+  "Dictation stopped": "Inihinto ang pagdidikta",
+  "Sort or group by {name}": "Pagbukud-bukurin o igrupo ayon sa {name}",
+  "Group by {name}": "Igrupo ayon sa {name}",
+  "Stop grouping by {name}": "Ihinto ang pagpapangkat ayon sa {name}",
+  "Total under this column…": "Kabuuan sa ilalim ng column na ito…",
+  "Check what is filled in…": "Suriin ang inilalagay…",
+  "Ask only when needed…": "Magtanong lang kapag kailangan…",
+  "Total under {name}": "Kabuuan sa ilalim ng {name}",
+  "Check for {name}": "Pagsusuri para sa {name}",
+  "When to ask for {name}": "Kailan itatanong ang {name}",
+  "This has to be true": "Dapat totoo ito",
+  "What people read when it does not fit": "Ang mababasa ng mga tao kapag hindi ito tugma",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Habang hindi ito kailangan, hindi ipapakita ang kahon kapag pinupunan ang item. Mananatili ang nailagay na dati.",
+  "It counts the items on show, so filters and folders change it.": "Binibilang nito ang mga ipinapakitang item, kaya nababago ito ng mga filter at folder.",
+  "Always": "Palagi",
+  "Choose again to save, rename or delete this view": "Piliin muli para i-save, palitan ang pangalan o burahin ang view na ito",
+  "Make folder": "Gumawa ng folder",
+  "Days before": "Ilang araw bago"
 }

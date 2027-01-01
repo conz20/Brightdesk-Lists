@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "맞춤법 사전이 설치되어 있지 않습니다",
   "Open your email program with a new message": "새 메시지로 이메일 프로그램을 엽니다",
   "Getting ready…": "준비 중…",
-  "Dictation stopped": "받아쓰기를 중지했습니다"
+  "Dictation stopped": "받아쓰기를 중지했습니다",
+  "Sort or group by {name}": "{name} 기준으로 정렬 또는 그룹화",
+  "Group by {name}": "{name} 기준으로 그룹화",
+  "Stop grouping by {name}": "{name} 기준 그룹화 해제",
+  "Total under this column…": "이 열 아래의 합계…",
+  "Check what is filled in…": "입력 내용 확인…",
+  "Ask only when needed…": "필요할 때만 묻기…",
+  "Total under {name}": "{name} 아래의 합계",
+  "Check for {name}": "{name} 확인",
+  "When to ask for {name}": "{name} 입력을 요청할 조건",
+  "This has to be true": "이 조건이 참이어야 합니다",
+  "What people read when it does not fit": "맞지 않을 때 표시할 메시지",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "필요하지 않을 때는 항목을 입력할 때 이 칸이 표시되지 않습니다. 이전에 입력한 내용은 유지됩니다.",
+  "It counts the items on show, so filters and folders change it.": "표시된 항목만 계산하므로 필터와 폴더에 따라 달라집니다.",
+  "Always": "항상",
+  "Choose again to save, rename or delete this view": "이 보기를 저장하거나 이름을 바꾸거나 삭제하려면 다시 선택하세요",
+  "Make folder": "폴더 만들기",
+  "Days before": "며칠 전"
 }

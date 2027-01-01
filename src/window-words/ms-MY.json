@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Tiada kamus ejaan dipasang",
   "Open your email program with a new message": "Buka program e-mel anda dengan mesej baharu",
   "Getting ready…": "Sedang bersedia…",
-  "Dictation stopped": "Imlak dihentikan"
+  "Dictation stopped": "Imlak dihentikan",
+  "Sort or group by {name}": "Isih atau kumpulkan mengikut {name}",
+  "Group by {name}": "Kumpulkan mengikut {name}",
+  "Stop grouping by {name}": "Berhenti mengumpulkan mengikut {name}",
+  "Total under this column…": "Jumlah di bawah lajur ini…",
+  "Check what is filled in…": "Semak apa yang diisi…",
+  "Ask only when needed…": "Tanya hanya apabila perlu…",
+  "Total under {name}": "Jumlah di bawah {name}",
+  "Check for {name}": "Semakan untuk {name}",
+  "When to ask for {name}": "Bila hendak bertanya tentang {name}",
+  "This has to be true": "Ini mesti benar",
+  "What people read when it does not fit": "Apa yang dibaca orang apabila ia tidak sesuai",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Semasa tidak diperlukan, kotak ini tidak ditunjukkan apabila item diisi. Apa yang telah diisi sebelum ini dikekalkan.",
+  "It counts the items on show, so filters and folders change it.": "Ia mengira item yang dipaparkan, jadi penapis dan folder mengubahnya.",
+  "Always": "Sentiasa",
+  "Choose again to save, rename or delete this view": "Pilih sekali lagi untuk menyimpan, menamakan semula atau memadam paparan ini",
+  "Make folder": "Cipta folder",
+  "Days before": "Berapa hari sebelum"
 }

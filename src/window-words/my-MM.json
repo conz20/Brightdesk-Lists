@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "စာလုံးပေါင်း အဘိဓာန် ထည့်သွင်းတပ်ဆင်ထားခြင်း မရှိပါ",
   "Open your email program with a new message": "မက်ဆေ့ချ်အသစ်ဖြင့် သင့်အီးမေးလ် ပရိုဂရမ်ကို ဖွင့်ရန်",
   "Getting ready…": "ပြင်ဆင်နေသည်…",
-  "Dictation stopped": "အသံဖြင့်ရိုက်ခြင်း ရပ်ပြီး"
+  "Dictation stopped": "အသံဖြင့်ရိုက်ခြင်း ရပ်ပြီး",
+  "Sort or group by {name}": "{name} အလိုက် စီရန် သို့မဟုတ် အုပ်စုဖွဲ့ရန်",
+  "Group by {name}": "{name} အလိုက် အုပ်စုဖွဲ့ရန်",
+  "Stop grouping by {name}": "{name} အလိုက် အုပ်စုဖွဲ့ခြင်းကို ရပ်ရန်",
+  "Total under this column…": "ဤကော်လံအောက်ရှိ စုစုပေါင်း…",
+  "Check what is filled in…": "ဖြည့်ထားသည်ကို စစ်ဆေးရန်…",
+  "Ask only when needed…": "လိုအပ်မှသာ မေးရန်…",
+  "Total under {name}": "{name} အောက်ရှိ စုစုပေါင်း",
+  "Check for {name}": "{name} အတွက် စစ်ဆေးမှု",
+  "When to ask for {name}": "{name} ကို မေးရမည့်အချိန်",
+  "This has to be true": "ဤအရာသည် မှန်ရမည်",
+  "What people read when it does not fit": "မကိုက်ညီသည့်အခါ လူများ ဖတ်ရမည့်စာ",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "မလိုအပ်သည့်အခါ အရာတစ်ခုကို ဖြည့်စဉ် ဤအကွက်ကို မပြပါ။ ယခင်ဖြည့်ထားသည်များကို ထိန်းသိမ်းထားသည်။",
+  "It counts the items on show, so filters and folders change it.": "ပြထားသော အရာများကို ရေတွက်သောကြောင့် စစ်ထုတ်မှုများနှင့် ဖိုင်တွဲများက ၎င်းကို ပြောင်းလဲစေသည်။",
+  "Always": "အမြဲ",
+  "Choose again to save, rename or delete this view": "ဤမြင်ကွင်းကို သိမ်းရန်၊ အမည်ပြောင်းရန် သို့မဟုတ် ဖျက်ရန် ထပ်ရွေးပါ",
+  "Make folder": "ဖိုင်တွဲ ဖန်တီးရန်",
+  "Days before": "ဘယ်နှစ်ရက် ကြိုတင်၍"
 }

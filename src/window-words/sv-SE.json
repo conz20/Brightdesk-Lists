@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Ingen stavningsordlista är installerad",
   "Open your email program with a new message": "Öppna ditt e-postprogram med ett nytt meddelande",
   "Getting ready…": "Förbereder …",
-  "Dictation stopped": "Dikteringen har stoppats"
+  "Dictation stopped": "Dikteringen har stoppats",
+  "Sort or group by {name}": "Sortera eller gruppera efter {name}",
+  "Group by {name}": "Gruppera efter {name}",
+  "Stop grouping by {name}": "Sluta gruppera efter {name}",
+  "Total under this column…": "Summa under den här kolumnen…",
+  "Check what is filled in…": "Kontrollera det som fylls i…",
+  "Ask only when needed…": "Fråga bara när det behövs…",
+  "Total under {name}": "Summa under {name}",
+  "Check for {name}": "Kontroll av {name}",
+  "When to ask for {name}": "När {name} ska efterfrågas",
+  "This has to be true": "Det här måste vara sant",
+  "What people read when it does not fit": "Det som visas när värdet inte passar",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "När rutan inte behövs utelämnas den när ett objekt fylls i. Det som redan har fyllts i behålls.",
+  "It counts the items on show, so filters and folders change it.": "De objekt som visas räknas, så filter och mappar ändrar resultatet.",
+  "Always": "Alltid",
+  "Choose again to save, rename or delete this view": "Välj igen för att spara, byta namn på eller ta bort den här vyn",
+  "Make folder": "Skapa mapp",
+  "Days before": "Dagar före"
 }

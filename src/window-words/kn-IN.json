@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "ಯಾವುದೇ ಕಾಗುಣಿತ ನಿಘಂಟು ಸ್ಥಾಪಿಸಲಾಗಿಲ್ಲ",
   "Open your email program with a new message": "ಹೊಸ ಸಂದೇಶದೊಂದಿಗೆ ನಿಮ್ಮ ಇಮೇಲ್ ಪ್ರೋಗ್ರಾಂ ತೆರೆಯಿರಿ",
   "Getting ready…": "ಸಿದ್ಧವಾಗುತ್ತಿದೆ…",
-  "Dictation stopped": "ಡಿಕ್ಟೇಶನ್ ನಿಂತಿದೆ"
+  "Dictation stopped": "ಡಿಕ್ಟೇಶನ್ ನಿಂತಿದೆ",
+  "Sort or group by {name}": "{name} ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ ಅಥವಾ ಗುಂಪು ಮಾಡಿ",
+  "Group by {name}": "{name} ಪ್ರಕಾರ ಗುಂಪು ಮಾಡಿ",
+  "Stop grouping by {name}": "{name} ಪ್ರಕಾರ ಗುಂಪು ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸಿ",
+  "Total under this column…": "ಈ ಕಾಲಮ್ ಕೆಳಗೆ ಒಟ್ಟು…",
+  "Check what is filled in…": "ತುಂಬಿದ್ದನ್ನು ಪರಿಶೀಲಿಸಿ…",
+  "Ask only when needed…": "ಅಗತ್ಯವಿದ್ದಾಗ ಮಾತ್ರ ಕೇಳಿ…",
+  "Total under {name}": "ಒಟ್ಟು: {name}",
+  "Check for {name}": "ಪರಿಶೀಲನೆ: {name}",
+  "When to ask for {name}": "ಯಾವಾಗ ಕೇಳಬೇಕು: {name}",
+  "This has to be true": "ಇದು ನಿಜವಾಗಿರಬೇಕು",
+  "What people read when it does not fit": "ಹೊಂದದಿದ್ದಾಗ ಜನರು ಓದುವ ಸಂದೇಶ",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "ಅಗತ್ಯವಿಲ್ಲದಿದ್ದಾಗ ಐಟಂ ತುಂಬುವಾಗ ಈ ಪೆಟ್ಟಿಗೆ ಕಾಣಿಸುವುದಿಲ್ಲ. ಮೊದಲು ತುಂಬಿದ್ದು ಹಾಗೆಯೇ ಇರುತ್ತದೆ.",
+  "It counts the items on show, so filters and folders change it.": "ಇದು ಕಾಣಿಸುತ್ತಿರುವ ಐಟಂಗಳನ್ನು ಎಣಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಫಿಲ್ಟರ್‌ಗಳು ಮತ್ತು ಫೋಲ್ಡರ್‌ಗಳು ಇದನ್ನು ಬದಲಿಸುತ್ತವೆ.",
+  "Always": "ಯಾವಾಗಲೂ",
+  "Choose again to save, rename or delete this view": "ಈ ವೀಕ್ಷಣೆಯನ್ನು ಉಳಿಸಲು, ಮರುಹೆಸರಿಸಲು ಅಥವಾ ಅಳಿಸಲು ಮತ್ತೆ ಆರಿಸಿ",
+  "Make folder": "ಫೋಲ್ಡರ್ ರಚಿಸಿ",
+  "Days before": "ಎಷ್ಟು ದಿನ ಮೊದಲು"
 }

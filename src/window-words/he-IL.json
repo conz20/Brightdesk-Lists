@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "לא מותקן מילון איות",
   "Open your email program with a new message": "פתיחת תוכנת הדוא״ל עם הודעה חדשה",
   "Getting ready…": "בהכנה…",
-  "Dictation stopped": "ההכתבה הופסקה"
+  "Dictation stopped": "ההכתבה הופסקה",
+  "Sort or group by {name}": "מיון או קיבוץ לפי {name}",
+  "Group by {name}": "קיבוץ לפי {name}",
+  "Stop grouping by {name}": "הפסקת הקיבוץ לפי {name}",
+  "Total under this column…": "סיכום מתחת לעמודה הזו…",
+  "Check what is filled in…": "בדיקת מה שממלאים…",
+  "Ask only when needed…": "לשאול רק כשצריך…",
+  "Total under {name}": "סיכום מתחת ל: {name}",
+  "Check for {name}": "בדיקה עבור {name}",
+  "When to ask for {name}": "מתי לשאול על {name}",
+  "This has to be true": "זה חייב להיות נכון",
+  "What people read when it does not fit": "מה אנשים קוראים כשהערך לא מתאים",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "כשאין בה צורך, התיבה לא מוצגת בזמן מילוי פריט. מה שמולא קודם נשמר.",
+  "It counts the items on show, so filters and folders change it.": "הסיכום סופר את הפריטים המוצגים, ולכן מסננים ותיקיות משנים אותו.",
+  "Always": "תמיד",
+  "Choose again to save, rename or delete this view": "יש לבחור שוב כדי לשמור את התצוגה הזו, לשנות את שמה או למחוק אותה",
+  "Make folder": "יצירת תיקייה",
+  "Days before": "ימים לפני"
 }

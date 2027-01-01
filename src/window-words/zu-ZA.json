@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Asikho isichazamazwi sokupela esifakiwe",
   "Open your email program with a new message": "Vula uhlelo lwakho lwe-imeyili nomlayezo omusha",
   "Getting ready…": "Iyalungiselela…",
-  "Dictation stopped": "Ukubhalisa ngezwi kumisiwe"
+  "Dictation stopped": "Ukubhalisa ngezwi kumisiwe",
+  "Sort or group by {name}": "Hlela noma uqoqe nge-{name}",
+  "Group by {name}": "Qoqa nge-{name}",
+  "Stop grouping by {name}": "Yeka ukuqoqa nge-{name}",
+  "Total under this column…": "Isamba ngaphansi kwale kholomu…",
+  "Check what is filled in…": "Hlola okugcwalisiwe…",
+  "Ask only when needed…": "Buza kuphela uma kudingeka…",
+  "Total under {name}": "Isamba ngaphansi kwe-{name}",
+  "Check for {name}": "Ukuhlola kwe-{name}",
+  "When to ask for {name}": "Nini lapho kuzobuzwa nge-{name}",
+  "This has to be true": "Lokhu kumele kube yiqiniso",
+  "What people read when it does not fit": "Okufundwa abantu uma kungahambisani",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Uma lingadingeki, leli bhokisi alikhonjiswa lapho kugcwaliswa into. Okugcwaliswe ngaphambili kuyagcinwa.",
+  "It counts the items on show, so filters and folders change it.": "Kubala izinto eziboniswayo, ngakho izihlungi namafolda kuyakushintsha.",
+  "Always": "Njalo",
+  "Choose again to save, rename or delete this view": "Khetha futhi ukuze ulondoloze, uqambe kabusha noma ususe lokhu kubuka",
+  "Make folder": "Dala ifolda",
+  "Days before": "Izinsuku ngaphambili"
 }

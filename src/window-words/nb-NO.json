@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "Ingen stavekontrollordbok er installert",
   "Open your email program with a new message": "Åpne e-postprogrammet med en ny melding",
   "Getting ready…": "Gjør klar …",
-  "Dictation stopped": "Diktering stoppet"
+  "Dictation stopped": "Diktering stoppet",
+  "Sort or group by {name}": "Sorter eller grupper etter {name}",
+  "Group by {name}": "Grupper etter {name}",
+  "Stop grouping by {name}": "Slutt å gruppere etter {name}",
+  "Total under this column…": "Total under denne kolonnen…",
+  "Check what is filled in…": "Kontroller det som fylles ut…",
+  "Ask only when needed…": "Spør bare når det trengs…",
+  "Total under {name}": "Total under {name}",
+  "Check for {name}": "Kontroll av {name}",
+  "When to ask for {name}": "Når det skal spørres om {name}",
+  "This has to be true": "Dette må være sant",
+  "What people read when it does not fit": "Det folk leser når verdien ikke passer",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "Når feltet ikke trengs, utelates det når et element fylles ut. Det som er fylt ut tidligere, beholdes.",
+  "It counts the items on show, so filters and folders change it.": "Den teller elementene som vises, så filtre og mapper endrer den.",
+  "Always": "Alltid",
+  "Choose again to save, rename or delete this view": "Velg på nytt for å lagre, gi nytt navn til eller slette denne visningen",
+  "Make folder": "Opprett mappe",
+  "Days before": "Dager før"
 }

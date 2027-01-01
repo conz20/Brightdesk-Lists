@@ -739,5 +739,22 @@
   "No spelling dictionary is installed": "අක්ෂර වින්‍යාස ශබ්දකෝෂයක් ස්ථාපනය කර නැත",
   "Open your email program with a new message": "නව පණිවිඩයක් සමඟ ඔබේ ඊමේල් වැඩසටහන විවෘත කරන්න",
   "Getting ready…": "සූදානම් වෙමින්…",
-  "Dictation stopped": "කථනයෙන් ලිවීම නැවතුණා"
+  "Dictation stopped": "කථනයෙන් ලිවීම නැවතුණා",
+  "Sort or group by {name}": "{name} අනුව අනුපිළිවෙළට සකසන්න හෝ කණ්ඩායම් කරන්න",
+  "Group by {name}": "{name} අනුව කණ්ඩායම් කරන්න",
+  "Stop grouping by {name}": "{name} අනුව කණ්ඩායම් කිරීම නවත්වන්න",
+  "Total under this column…": "මෙම තීරුව යට එකතුව…",
+  "Check what is filled in…": "පුරවන ලද දේ පරීක්ෂා කරන්න…",
+  "Ask only when needed…": "අවශ්‍ය විට පමණක් අසන්න…",
+  "Total under {name}": "{name} යට එකතුව",
+  "Check for {name}": "{name} සඳහා පරීක්ෂාව",
+  "When to ask for {name}": "{name} ගැන අසන්නේ කවදාද",
+  "This has to be true": "මෙය සත්‍ය විය යුතුය",
+  "What people read when it does not fit": "නොගැළපෙන විට මිනිසුන් කියවන දේ",
+  "While it is not needed, the box is left out when an item is filled in. What was filled in before is kept.": "අවශ්‍ය නොවන විට අයිතමයක් පුරවද්දී මෙම කොටුව නොපෙන්වයි. කලින් පුරවා ඇති දේ තබා ගනී.",
+  "It counts the items on show, so filters and folders change it.": "එය පෙන්වන අයිතම ගණන් කරයි, එබැවින් පෙරහන් සහ ෆෝල්ඩර එය වෙනස් කරයි.",
+  "Always": "සැමවිට",
+  "Choose again to save, rename or delete this view": "මෙම දසුන සුරැකීමට, නැවත නම් කිරීමට හෝ මැකීමට නැවත තෝරන්න",
+  "Make folder": "ෆෝල්ඩරය සාදන්න",
+  "Days before": "දින කීයකට පෙර"
 }
