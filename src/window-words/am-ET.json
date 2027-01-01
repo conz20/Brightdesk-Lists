@@ -715,5 +715,19 @@
   "Value": "ዋጋ",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "የቆሻሻ መጣያው ባዶ ነው። የተሰረዙ ንጥሎችና ዝርዝሮች እዚህ ለ30 ቀናት ይቆያሉ።",
   "Rename…": "ስም ቀይር…",
-  "Move": "አንቀሳቅስ"
+  "Move": "አንቀሳቅስ",
+  "Find a shortcut": "አቋራጭ ፈልግ",
+  "Open a tab": "ትር ክፈት",
+  "Everywhere": "በሁሉም ቦታ",
+  "Open a file": "ፋይል ክፈት",
+  "Search for a command": "ትእዛዝ ፈልግ",
+  "Show or hide the ribbon": "ሪባኑን አሳይ ወይም ደብቅ",
+  "Move to the next part of the window": "ወደ መስኮቱ ቀጣይ ክፍል ሂድ",
+  "Move to the previous part of the window": "ወደ መስኮቱ ቀዳሚ ክፍል ሂድ",
+  "Save as, or export": "አስቀምጥ እንደ ወይም ላክ",
+  "Close the window": "መስኮቱን ዝጋ",
+  "Start or stop dictation": "በድምፅ ማጻፍ ጀምር ወይም አቁም",
+  "Dictation could not start.": "በድምፅ ማጻፍ መጀመር አልተቻለም።",
+  "Filter by status": "በሁኔታ አጣራ",
+  "Message": "መልእክት"
 }

@@ -715,5 +715,19 @@
   "Value": "Значення",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "Кошик порожній. Видалені елементи та списки зберігаються тут 30 днів.",
   "Rename…": "Перейменувати…",
-  "Move": "Перемістити"
+  "Move": "Перемістити",
+  "Find a shortcut": "Знайти сполучення клавіш",
+  "Open a tab": "Відкрити вкладку",
+  "Everywhere": "Усюди",
+  "Open a file": "Відкрити файл",
+  "Search for a command": "Знайти команду",
+  "Show or hide the ribbon": "Показати або приховати стрічку",
+  "Move to the next part of the window": "Перейти до наступної частини вікна",
+  "Move to the previous part of the window": "Перейти до попередньої частини вікна",
+  "Save as, or export": "Зберегти як або експортувати",
+  "Close the window": "Закрити вікно",
+  "Start or stop dictation": "Почати або припинити диктування",
+  "Dictation could not start.": "Не вдалося почати диктування.",
+  "Filter by status": "Фільтрувати за станом",
+  "Message": "Повідомлення"
 }

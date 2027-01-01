@@ -715,5 +715,19 @@
   "Value": "القيمة",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "سلة المحذوفات فارغة. تبقى العناصر والقوائم المحذوفة هنا لمدة 30 يومًا.",
   "Rename…": "إعادة التسمية…",
-  "Move": "نقل"
+  "Move": "نقل",
+  "Find a shortcut": "البحث عن اختصار",
+  "Open a tab": "فتح علامة تبويب",
+  "Everywhere": "في كل مكان",
+  "Open a file": "فتح ملف",
+  "Search for a command": "البحث عن أمر",
+  "Show or hide the ribbon": "إظهار الشريط أو إخفاؤه",
+  "Move to the next part of the window": "الانتقال إلى الجزء التالي من النافذة",
+  "Move to the previous part of the window": "الانتقال إلى الجزء السابق من النافذة",
+  "Save as, or export": "حفظ باسم أو تصدير",
+  "Close the window": "إغلاق النافذة",
+  "Start or stop dictation": "بدء الإملاء الصوتي أو إيقافه",
+  "Dictation could not start.": "تعذر بدء الإملاء الصوتي.",
+  "Filter by status": "التصفية حسب الحالة",
+  "Message": "رسالة"
 }

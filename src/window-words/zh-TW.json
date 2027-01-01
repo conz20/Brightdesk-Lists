@@ -715,5 +715,19 @@
   "Value": "值",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "資源回收筒是空的。已刪除的項目和清單會在此保留 30 天。",
   "Rename…": "重新命名…",
-  "Move": "移動"
+  "Move": "移動",
+  "Find a shortcut": "尋找快速鍵",
+  "Open a tab": "開啟索引標籤",
+  "Everywhere": "任何位置",
+  "Open a file": "開啟檔案",
+  "Search for a command": "搜尋命令",
+  "Show or hide the ribbon": "顯示或隱藏功能區",
+  "Move to the next part of the window": "移到視窗的下一個部分",
+  "Move to the previous part of the window": "移到視窗的上一個部分",
+  "Save as, or export": "另存新檔或匯出",
+  "Close the window": "關閉視窗",
+  "Start or stop dictation": "開始或停止聽寫",
+  "Dictation could not start.": "無法開始聽寫。",
+  "Filter by status": "依狀態篩選",
+  "Message": "訊息"
 }

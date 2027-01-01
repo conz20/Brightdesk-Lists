@@ -715,5 +715,19 @@
   "Value": "Iye",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "Àpótí ìdọ̀tí ṣófo. Àwọn ohun àti àtòjọ tí a parẹ́ máa ń wà níbí fún ọjọ́ 30.",
   "Rename…": "Tún orúkọ sọ…",
-  "Move": "Gbé"
+  "Move": "Gbé",
+  "Find a shortcut": "Wá ọ̀nà àbùjá kan",
+  "Open a tab": "Ṣí táàbù kan",
+  "Everywhere": "Níbi gbogbo",
+  "Open a file": "Ṣí fáìlì kan",
+  "Search for a command": "Wá àṣẹ kan",
+  "Show or hide the ribbon": "Fi ribbon hàn tàbí pamọ́",
+  "Move to the next part of the window": "Lọ sí apá fèrèsé tó kàn",
+  "Move to the previous part of the window": "Lọ sí apá fèrèsé tó ṣáájú",
+  "Save as, or export": "Fi pamọ́ bí, tàbí kó jáde",
+  "Close the window": "Ti fèrèsé náà",
+  "Start or stop dictation": "Bẹ̀rẹ̀ tàbí dá ìpèkọsílẹ̀ dúró",
+  "Dictation could not start.": "Ìpèkọsílẹ̀ kò lè bẹ̀rẹ̀.",
+  "Filter by status": "Sẹ́ nípa ipò",
+  "Message": "Ìfiránṣẹ́"
 }

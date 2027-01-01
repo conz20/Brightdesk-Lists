@@ -715,5 +715,19 @@
   "Value": "ਮੁੱਲ",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "ਰੀਸਾਈਕਲ ਬਿਨ ਖਾਲੀ ਹੈ। ਮਿਟਾਈਆਂ ਆਈਟਮਾਂ ਅਤੇ ਸੂਚੀਆਂ ਇੱਥੇ 30 ਦਿਨ ਰਹਿੰਦੀਆਂ ਹਨ।",
   "Rename…": "ਨਾਮ ਬਦਲੋ…",
-  "Move": "ਹਿਲਾਓ"
+  "Move": "ਹਿਲਾਓ",
+  "Find a shortcut": "ਸ਼ਾਰਟਕੱਟ ਲੱਭੋ",
+  "Open a tab": "ਟੈਬ ਖੋਲ੍ਹੋ",
+  "Everywhere": "ਹਰ ਥਾਂ",
+  "Open a file": "ਫਾਈਲ ਖੋਲ੍ਹੋ",
+  "Search for a command": "ਕਮਾਂਡ ਖੋਜੋ",
+  "Show or hide the ribbon": "ਰਿਬਨ ਦਿਖਾਓ ਜਾਂ ਲੁਕਾਓ",
+  "Move to the next part of the window": "ਵਿੰਡੋ ਦੇ ਅਗਲੇ ਹਿੱਸੇ ’ਤੇ ਜਾਓ",
+  "Move to the previous part of the window": "ਵਿੰਡੋ ਦੇ ਪਿਛਲੇ ਹਿੱਸੇ ’ਤੇ ਜਾਓ",
+  "Save as, or export": "ਇਸ ਵਜੋਂ ਸੰਭਾਲੋ ਜਾਂ ਨਿਰਯਾਤ ਕਰੋ",
+  "Close the window": "ਵਿੰਡੋ ਬੰਦ ਕਰੋ",
+  "Start or stop dictation": "ਬੋਲ ਕੇ ਲਿਖਵਾਉਣਾ ਸ਼ੁਰੂ ਜਾਂ ਬੰਦ ਕਰੋ",
+  "Dictation could not start.": "ਬੋਲ ਕੇ ਲਿਖਵਾਉਣਾ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ।",
+  "Filter by status": "ਸਥਿਤੀ ਅਨੁਸਾਰ ਫ਼ਿਲਟਰ ਕਰੋ",
+  "Message": "ਸੁਨੇਹਾ"
 }

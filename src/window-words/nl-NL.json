@@ -715,5 +715,19 @@
   "Value": "Waarde",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "De prullenbak is leeg. Verwijderde items en lijsten blijven hier 30 dagen staan.",
   "Rename…": "Naam wijzigen…",
-  "Move": "Verplaatsen"
+  "Move": "Verplaatsen",
+  "Find a shortcut": "Een sneltoets zoeken",
+  "Open a tab": "Een tabblad openen",
+  "Everywhere": "Overal",
+  "Open a file": "Een bestand openen",
+  "Search for a command": "Een opdracht zoeken",
+  "Show or hide the ribbon": "Het lint tonen of verbergen",
+  "Move to the next part of the window": "Naar het volgende deel van het venster",
+  "Move to the previous part of the window": "Naar het vorige deel van het venster",
+  "Save as, or export": "Opslaan als of exporteren",
+  "Close the window": "Het venster sluiten",
+  "Start or stop dictation": "Dicteren starten of stoppen",
+  "Dictation could not start.": "Dicteren kon niet worden gestart.",
+  "Filter by status": "Filteren op status",
+  "Message": "Bericht"
 }

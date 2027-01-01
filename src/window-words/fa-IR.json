@@ -715,5 +715,19 @@
   "Value": "مقدار",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "سطل بازیافت خالی است. موردها و فهرست‌های حذف‌شده ۳۰ روز اینجا می‌مانند.",
   "Rename…": "تغییر نام…",
-  "Move": "جابه‌جایی"
+  "Move": "جابه‌جایی",
+  "Find a shortcut": "یافتن میان‌بر",
+  "Open a tab": "باز کردن زبانه",
+  "Everywhere": "همه‌جا",
+  "Open a file": "باز کردن پرونده",
+  "Search for a command": "جست‌وجوی فرمان",
+  "Show or hide the ribbon": "نمایش یا پنهان کردن نوار ابزار",
+  "Move to the next part of the window": "رفتن به بخش بعدی پنجره",
+  "Move to the previous part of the window": "رفتن به بخش قبلی پنجره",
+  "Save as, or export": "ذخیره با نام یا برون‌برد",
+  "Close the window": "بستن پنجره",
+  "Start or stop dictation": "شروع یا توقف دیکته",
+  "Dictation could not start.": "دیکته آغاز نشد.",
+  "Filter by status": "پالایش بر پایهٔ وضعیت",
+  "Message": "پیام"
 }

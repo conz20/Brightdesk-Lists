@@ -715,5 +715,19 @@
   "Value": "Halaga",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "Walang laman ang recycle bin. Mananatili rito nang 30 araw ang mga binurang item at listahan.",
   "Rename…": "Palitan ang pangalan…",
-  "Move": "Ilipat"
+  "Move": "Ilipat",
+  "Find a shortcut": "Maghanap ng shortcut",
+  "Open a tab": "Magbukas ng tab",
+  "Everywhere": "Kahit saan",
+  "Open a file": "Magbukas ng file",
+  "Search for a command": "Maghanap ng command",
+  "Show or hide the ribbon": "Ipakita o itago ang ribbon",
+  "Move to the next part of the window": "Pumunta sa susunod na bahagi ng window",
+  "Move to the previous part of the window": "Pumunta sa nakaraang bahagi ng window",
+  "Save as, or export": "I-save bilang, o i-export",
+  "Close the window": "Isara ang window",
+  "Start or stop dictation": "Simulan o ihinto ang pagdidikta",
+  "Dictation could not start.": "Hindi nasimulan ang pagdidikta.",
+  "Filter by status": "I-filter ayon sa status",
+  "Message": "Mensahe"
 }

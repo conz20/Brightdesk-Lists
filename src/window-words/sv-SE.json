@@ -715,5 +715,19 @@
   "Value": "Värde",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "Papperskorgen är tom. Borttagna objekt och listor ligger kvar här i 30 dagar.",
   "Rename…": "Byt namn…",
-  "Move": "Flytta"
+  "Move": "Flytta",
+  "Find a shortcut": "Hitta ett kortkommando",
+  "Open a tab": "Öppna en flik",
+  "Everywhere": "Överallt",
+  "Open a file": "Öppna en fil",
+  "Search for a command": "Sök efter ett kommando",
+  "Show or hide the ribbon": "Visa eller dölj menyfliksområdet",
+  "Move to the next part of the window": "Gå till nästa del av fönstret",
+  "Move to the previous part of the window": "Gå till föregående del av fönstret",
+  "Save as, or export": "Spara som eller exportera",
+  "Close the window": "Stäng fönstret",
+  "Start or stop dictation": "Starta eller stoppa diktering",
+  "Dictation could not start.": "Dikteringen kunde inte starta.",
+  "Filter by status": "Filtrera efter status",
+  "Message": "Meddelande"
 }

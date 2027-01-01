@@ -715,5 +715,19 @@
   "Value": "Inani",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "Umgqomo wokulahla awunalutho. Izinto nezinhlu ezisusiwe zihlala lapha izinsuku ezingu-30.",
   "Rename…": "Qamba kabusha…",
-  "Move": "Hambisa"
+  "Move": "Hambisa",
+  "Find a shortcut": "Thola isinqamuleli",
+  "Open a tab": "Vula ithebhu",
+  "Everywhere": "Yonke indawo",
+  "Open a file": "Vula ifayela",
+  "Search for a command": "Sesha umyalo",
+  "Show or hide the ribbon": "Bonisa noma ufihle iribhoni",
+  "Move to the next part of the window": "Yiya engxenyeni elandelayo yewindi",
+  "Move to the previous part of the window": "Yiya engxenyeni edlule yewindi",
+  "Save as, or export": "Londoloza njengo- noma uthekelise",
+  "Close the window": "Vala iwindi",
+  "Start or stop dictation": "Qala noma umise ukubhalisa ngezwi",
+  "Dictation could not start.": "Ukubhalisa ngezwi akukwazanga ukuqala.",
+  "Filter by status": "Hlunga ngesimo",
+  "Message": "Umlayezo"
 }

@@ -715,5 +715,19 @@
   "Value": "අගය",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "කුණු බඳුන හිස් ය. මකන ලද අයිතම සහ ලැයිස්තු දින 30ක් මෙහි තිබේ.",
   "Rename…": "නැවත නම් කරන්න…",
-  "Move": "ගෙන යන්න"
+  "Move": "ගෙන යන්න",
+  "Find a shortcut": "කෙටිමගක් සොයන්න",
+  "Open a tab": "ටැබයක් විවෘත කරන්න",
+  "Everywhere": "සෑම තැනම",
+  "Open a file": "ගොනුවක් විවෘත කරන්න",
+  "Search for a command": "විධානයක් සොයන්න",
+  "Show or hide the ribbon": "රිබනය පෙන්වන්න හෝ සඟවන්න",
+  "Move to the next part of the window": "කවුළුවේ ඊළඟ කොටසට යන්න",
+  "Move to the previous part of the window": "කවුළුවේ පෙර කොටසට යන්න",
+  "Save as, or export": "වෙනත් නමින් සුරකින්න හෝ නිර්යාත කරන්න",
+  "Close the window": "කවුළුව වසන්න",
+  "Start or stop dictation": "කථනයෙන් ලිවීම අරඹන්න හෝ නවත්වන්න",
+  "Dictation could not start.": "කථනයෙන් ලිවීම ආරම්භ කළ නොහැකි විය.",
+  "Filter by status": "තත්ත්වය අනුව පෙරහන් කරන්න",
+  "Message": "පණිවිඩය"
 }

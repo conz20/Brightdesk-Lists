@@ -715,5 +715,19 @@
   "Value": "قدر",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "ری سائیکل بن خالی ہے۔ حذف شدہ آئٹمز اور فہرستیں یہاں 30 دن رہتی ہیں۔",
   "Rename…": "نام بدلیں…",
-  "Move": "منتقل کریں"
+  "Move": "منتقل کریں",
+  "Find a shortcut": "شارٹ کٹ تلاش کریں",
+  "Open a tab": "ٹیب کھولیں",
+  "Everywhere": "ہر جگہ",
+  "Open a file": "فائل کھولیں",
+  "Search for a command": "کمانڈ تلاش کریں",
+  "Show or hide the ribbon": "ربن دکھائیں یا چھپائیں",
+  "Move to the next part of the window": "ونڈو کے اگلے حصے پر جائیں",
+  "Move to the previous part of the window": "ونڈو کے پچھلے حصے پر جائیں",
+  "Save as, or export": "بطور محفوظ کریں یا ایکسپورٹ کریں",
+  "Close the window": "ونڈو بند کریں",
+  "Start or stop dictation": "بول کر لکھوانا شروع یا بند کریں",
+  "Dictation could not start.": "بول کر لکھوانا شروع نہیں ہو سکا۔",
+  "Filter by status": "حالت کے لحاظ سے فلٹر کریں",
+  "Message": "پیغام"
 }

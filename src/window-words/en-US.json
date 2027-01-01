@@ -715,5 +715,19 @@
   "Value": "Value",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "The recycle bin is empty. Deleted items and lists wait here for 30 days.",
   "Rename…": "Rename…",
-  "Move": "Move"
+  "Move": "Move",
+  "Find a shortcut": "Find a shortcut",
+  "Open a tab": "Open a tab",
+  "Everywhere": "Everywhere",
+  "Open a file": "Open a file",
+  "Search for a command": "Search for a command",
+  "Show or hide the ribbon": "Show or hide the ribbon",
+  "Move to the next part of the window": "Move to the next part of the window",
+  "Move to the previous part of the window": "Move to the previous part of the window",
+  "Save as, or export": "Save as, or export",
+  "Close the window": "Close the window",
+  "Start or stop dictation": "Start or stop dictation",
+  "Dictation could not start.": "Dictation could not start.",
+  "Filter by status": "Filter by status",
+  "Message": "Message"
 }

@@ -715,5 +715,19 @@
   "Value": "តម្លៃ",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "ធុងសំរាមទទេ។ ធាតុ និងបញ្ជីដែលបានលុបនៅទីនេះរយៈពេល 30 ថ្ងៃ។",
   "Rename…": "ប្ដូរឈ្មោះ…",
-  "Move": "ផ្លាស់ទី"
+  "Move": "ផ្លាស់ទី",
+  "Find a shortcut": "រកផ្លូវកាត់",
+  "Open a tab": "បើកផ្ទាំង",
+  "Everywhere": "គ្រប់ទីកន្លែង",
+  "Open a file": "បើកឯកសារ",
+  "Search for a command": "ស្វែងរកពាក្យបញ្ជា",
+  "Show or hide the ribbon": "បង្ហាញ ឬលាក់ខ្សែបូ",
+  "Move to the next part of the window": "ទៅផ្នែកបន្ទាប់នៃបង្អួច",
+  "Move to the previous part of the window": "ទៅផ្នែកមុននៃបង្អួច",
+  "Save as, or export": "រក្សាទុកជា ឬនាំចេញ",
+  "Close the window": "បិទបង្អួច",
+  "Start or stop dictation": "ចាប់ផ្ដើម ឬបញ្ឈប់ការសរសេរតាមសំឡេង",
+  "Dictation could not start.": "មិនអាចចាប់ផ្ដើមការសរសេរតាមសំឡេងបានទេ។",
+  "Filter by status": "ត្រងតាមស្ថានភាព",
+  "Message": "សារ"
 }

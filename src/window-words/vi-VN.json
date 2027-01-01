@@ -715,5 +715,19 @@
   "Value": "Giá trị",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "Thùng rác trống. Các mục và danh sách đã xóa được giữ ở đây 30 ngày.",
   "Rename…": "Đổi tên…",
-  "Move": "Di chuyển"
+  "Move": "Di chuyển",
+  "Find a shortcut": "Tìm phím tắt",
+  "Open a tab": "Mở tab",
+  "Everywhere": "Mọi nơi",
+  "Open a file": "Mở tệp",
+  "Search for a command": "Tìm lệnh",
+  "Show or hide the ribbon": "Hiện hoặc ẩn dải băng",
+  "Move to the next part of the window": "Chuyển đến phần tiếp theo của cửa sổ",
+  "Move to the previous part of the window": "Chuyển đến phần trước của cửa sổ",
+  "Save as, or export": "Lưu thành hoặc xuất",
+  "Close the window": "Đóng cửa sổ",
+  "Start or stop dictation": "Bắt đầu hoặc dừng đọc chính tả",
+  "Dictation could not start.": "Không thể bắt đầu đọc chính tả.",
+  "Filter by status": "Lọc theo trạng thái",
+  "Message": "Thông báo"
 }

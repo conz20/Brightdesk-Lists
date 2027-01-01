@@ -715,5 +715,19 @@
   "Value": "মান",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "রিসাইকেল বিন খালি। মুছে ফেলা আইটেম ও তালিকা এখানে ৩০ দিন থাকে।",
   "Rename…": "নাম বদলান…",
-  "Move": "সরান"
+  "Move": "সরান",
+  "Find a shortcut": "শর্টকাট খুঁজুন",
+  "Open a tab": "ট্যাব খুলুন",
+  "Everywhere": "সর্বত্র",
+  "Open a file": "ফাইল খুলুন",
+  "Search for a command": "কমান্ড খুঁজুন",
+  "Show or hide the ribbon": "রিবন দেখান বা লুকান",
+  "Move to the next part of the window": "উইন্ডোর পরের অংশে যান",
+  "Move to the previous part of the window": "উইন্ডোর আগের অংশে যান",
+  "Save as, or export": "নতুন নামে সংরক্ষণ বা এক্সপোর্ট করুন",
+  "Close the window": "উইন্ডো বন্ধ করুন",
+  "Start or stop dictation": "শ্রুতিলিপি শুরু বা বন্ধ করুন",
+  "Dictation could not start.": "শ্রুতিলিপি শুরু করা যায়নি।",
+  "Filter by status": "অবস্থা অনুযায়ী ফিল্টার করুন",
+  "Message": "বার্তা"
 }

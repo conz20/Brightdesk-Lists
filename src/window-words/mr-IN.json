@@ -715,5 +715,19 @@
   "Value": "मूल्य",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "कचरापेटी रिकामी आहे. हटवलेले आयटम आणि याद्या येथे 30 दिवस राहतात.",
   "Rename…": "नाव बदला…",
-  "Move": "हलवा"
+  "Move": "हलवा",
+  "Find a shortcut": "शॉर्टकट शोधा",
+  "Open a tab": "टॅब उघडा",
+  "Everywhere": "सर्वत्र",
+  "Open a file": "फाइल उघडा",
+  "Search for a command": "आदेश शोधा",
+  "Show or hide the ribbon": "रिबन दाखवा किंवा लपवा",
+  "Move to the next part of the window": "विंडोच्या पुढील भागाकडे जा",
+  "Move to the previous part of the window": "विंडोच्या मागील भागाकडे जा",
+  "Save as, or export": "या नावाने जतन करा किंवा निर्यात करा",
+  "Close the window": "विंडो बंद करा",
+  "Start or stop dictation": "श्रुतलेखन सुरू करा किंवा थांबवा",
+  "Dictation could not start.": "श्रुतलेखन सुरू होऊ शकले नाही.",
+  "Filter by status": "स्थितीनुसार फिल्टर करा",
+  "Message": "संदेश"
 }

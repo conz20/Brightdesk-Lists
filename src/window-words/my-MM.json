@@ -715,5 +715,19 @@
   "Value": "တန်ဖိုး",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "အမှိုက်ပုံးတွင် ဘာမျှ မရှိပါ။ ဖျက်ထားသော အရာများနှင့် စာရင်းများသည် ဤနေရာတွင် ရက် 30 ရှိနေမည်။",
   "Rename…": "အမည်ပြောင်းရန်…",
-  "Move": "ရွှေ့ရန်"
+  "Move": "ရွှေ့ရန်",
+  "Find a shortcut": "ဖြတ်လမ်း ရှာရန်",
+  "Open a tab": "တဘ်ဖွင့်ရန်",
+  "Everywhere": "နေရာတိုင်း",
+  "Open a file": "ဖိုင်ဖွင့်ရန်",
+  "Search for a command": "အမိန့်တစ်ခု ရှာရန်",
+  "Show or hide the ribbon": "ဖဲကြိုးကို ပြရန် သို့မဟုတ် ဖျောက်ရန်",
+  "Move to the next part of the window": "ဝင်းဒိုး၏ နောက်အပိုင်းသို့ သွားရန်",
+  "Move to the previous part of the window": "ဝင်းဒိုး၏ ယခင်အပိုင်းသို့ သွားရန်",
+  "Save as, or export": "အမည်သစ်ဖြင့် သိမ်းရန် သို့မဟုတ် ထုတ်ယူရန်",
+  "Close the window": "ဝင်းဒိုးကို ပိတ်ရန်",
+  "Start or stop dictation": "အသံဖြင့်ရိုက်ခြင်း စရန် သို့မဟုတ် ရပ်ရန်",
+  "Dictation could not start.": "အသံဖြင့်ရိုက်ခြင်းကို စတင်၍မရပါ။",
+  "Filter by status": "အခြေအနေအလိုက် စစ်ထုတ်ရန်",
+  "Message": "မက်ဆေ့ချ်"
 }

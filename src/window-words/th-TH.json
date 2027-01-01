@@ -715,5 +715,19 @@
   "Value": "ค่า",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "ถังรีไซเคิลว่างเปล่า รายการและลิสต์ที่ลบจะอยู่ที่นี่ 30 วัน",
   "Rename…": "เปลี่ยนชื่อ…",
-  "Move": "ย้าย"
+  "Move": "ย้าย",
+  "Find a shortcut": "ค้นหาแป้นพิมพ์ลัด",
+  "Open a tab": "เปิดแท็บ",
+  "Everywhere": "ทุกที่",
+  "Open a file": "เปิดไฟล์",
+  "Search for a command": "ค้นหาคำสั่ง",
+  "Show or hide the ribbon": "แสดงหรือซ่อน Ribbon",
+  "Move to the next part of the window": "ไปยังส่วนถัดไปของหน้าต่าง",
+  "Move to the previous part of the window": "ไปยังส่วนก่อนหน้าของหน้าต่าง",
+  "Save as, or export": "บันทึกเป็นหรือส่งออก",
+  "Close the window": "ปิดหน้าต่าง",
+  "Start or stop dictation": "เริ่มหรือหยุดพิมพ์ด้วยเสียง",
+  "Dictation could not start.": "เริ่มพิมพ์ด้วยเสียงไม่ได้",
+  "Filter by status": "กรองตามสถานะ",
+  "Message": "ข้อความ"
 }

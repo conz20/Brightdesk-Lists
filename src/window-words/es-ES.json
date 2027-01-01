@@ -715,5 +715,19 @@
   "Value": "Valor",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "La papelera está vacía. Los elementos y las listas eliminados permanecen aquí 30 días.",
   "Rename…": "Cambiar nombre…",
-  "Move": "Mover"
+  "Move": "Mover",
+  "Find a shortcut": "Buscar un atajo",
+  "Open a tab": "Abrir una pestaña",
+  "Everywhere": "En todas partes",
+  "Open a file": "Abrir un archivo",
+  "Search for a command": "Buscar un comando",
+  "Show or hide the ribbon": "Mostrar u ocultar la cinta de opciones",
+  "Move to the next part of the window": "Ir a la parte siguiente de la ventana",
+  "Move to the previous part of the window": "Ir a la parte anterior de la ventana",
+  "Save as, or export": "Guardar como o exportar",
+  "Close the window": "Cerrar la ventana",
+  "Start or stop dictation": "Iniciar o detener el dictado",
+  "Dictation could not start.": "No se pudo iniciar el dictado.",
+  "Filter by status": "Filtrar por estado",
+  "Message": "Mensaje"
 }

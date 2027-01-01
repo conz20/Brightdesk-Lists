@@ -715,5 +715,19 @@
   "Value": "ערך",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "סל המיחזור ריק. פריטים ורשימות שנמחקו נשארים כאן 30 ימים.",
   "Rename…": "שינוי שם…",
-  "Move": "העברה"
+  "Move": "העברה",
+  "Find a shortcut": "חיפוש קיצור מקשים",
+  "Open a tab": "פתיחת כרטיסייה",
+  "Everywhere": "בכל מקום",
+  "Open a file": "פתיחת קובץ",
+  "Search for a command": "חיפוש פקודה",
+  "Show or hide the ribbon": "הצגה או הסתרה של רצועת הכלים",
+  "Move to the next part of the window": "מעבר לחלק הבא של החלון",
+  "Move to the previous part of the window": "מעבר לחלק הקודם של החלון",
+  "Save as, or export": "שמירה בשם או ייצוא",
+  "Close the window": "סגירת החלון",
+  "Start or stop dictation": "התחלה או הפסקה של ההכתבה",
+  "Dictation could not start.": "לא ניתן היה להתחיל את ההכתבה.",
+  "Filter by status": "סינון לפי סטטוס",
+  "Message": "הודעה"
 }

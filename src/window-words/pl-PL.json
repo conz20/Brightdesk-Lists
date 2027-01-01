@@ -715,5 +715,19 @@
   "Value": "Wartość",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "Kosz jest pusty. Usunięte elementy i listy pozostają tu przez 30 dni.",
   "Rename…": "Zmień nazwę…",
-  "Move": "Przenieś"
+  "Move": "Przenieś",
+  "Find a shortcut": "Znajdź skrót",
+  "Open a tab": "Otwórz kartę",
+  "Everywhere": "Wszędzie",
+  "Open a file": "Otwórz plik",
+  "Search for a command": "Wyszukaj polecenie",
+  "Show or hide the ribbon": "Pokaż lub ukryj wstążkę",
+  "Move to the next part of the window": "Przejdź do następnej części okna",
+  "Move to the previous part of the window": "Przejdź do poprzedniej części okna",
+  "Save as, or export": "Zapisz jako lub eksportuj",
+  "Close the window": "Zamknij okno",
+  "Start or stop dictation": "Rozpocznij lub zakończ dyktowanie",
+  "Dictation could not start.": "Nie udało się rozpocząć dyktowania.",
+  "Filter by status": "Filtruj według stanu",
+  "Message": "Wiadomość"
 }

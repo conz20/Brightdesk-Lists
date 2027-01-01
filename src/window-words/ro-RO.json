@@ -715,5 +715,19 @@
   "Value": "Valoare",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "Coșul de reciclare este gol. Elementele și listele șterse rămân aici 30 de zile.",
   "Rename…": "Redenumire…",
-  "Move": "Mutare"
+  "Move": "Mutare",
+  "Find a shortcut": "Găsiți o comandă rapidă",
+  "Open a tab": "Deschideți o filă",
+  "Everywhere": "Peste tot",
+  "Open a file": "Deschideți un fișier",
+  "Search for a command": "Căutați o comandă",
+  "Show or hide the ribbon": "Afișați sau ascundeți panglica",
+  "Move to the next part of the window": "Treceți la partea următoare a ferestrei",
+  "Move to the previous part of the window": "Treceți la partea anterioară a ferestrei",
+  "Save as, or export": "Salvați ca sau exportați",
+  "Close the window": "Închideți fereastra",
+  "Start or stop dictation": "Porniți sau opriți dictarea",
+  "Dictation could not start.": "Dictarea nu a putut porni.",
+  "Filter by status": "Filtrare după stare",
+  "Message": "Mesaj"
 }

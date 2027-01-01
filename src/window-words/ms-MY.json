@@ -715,5 +715,19 @@
   "Value": "Nilai",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "Tong kitar semula kosong. Item dan senarai yang dipadam kekal di sini selama 30 hari.",
   "Rename…": "Namakan semula…",
-  "Move": "Alih"
+  "Move": "Alih",
+  "Find a shortcut": "Cari pintasan",
+  "Open a tab": "Buka tab",
+  "Everywhere": "Di mana-mana",
+  "Open a file": "Buka fail",
+  "Search for a command": "Cari perintah",
+  "Show or hide the ribbon": "Tunjukkan atau sembunyikan reben",
+  "Move to the next part of the window": "Pergi ke bahagian tetingkap seterusnya",
+  "Move to the previous part of the window": "Pergi ke bahagian tetingkap sebelumnya",
+  "Save as, or export": "Simpan sebagai atau eksport",
+  "Close the window": "Tutup tetingkap",
+  "Start or stop dictation": "Mulakan atau hentikan imlak",
+  "Dictation could not start.": "Imlak tidak dapat dimulakan.",
+  "Filter by status": "Tapis mengikut status",
+  "Message": "Mesej"
 }

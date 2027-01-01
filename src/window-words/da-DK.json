@@ -715,5 +715,19 @@
   "Value": "Værdi",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "Papirkurven er tom. Slettede elementer og lister bliver her i 30 dage.",
   "Rename…": "Omdøb…",
-  "Move": "Flyt"
+  "Move": "Flyt",
+  "Find a shortcut": "Find en genvej",
+  "Open a tab": "Åbn en fane",
+  "Everywhere": "Overalt",
+  "Open a file": "Åbn en fil",
+  "Search for a command": "Søg efter en kommando",
+  "Show or hide the ribbon": "Vis eller skjul båndet",
+  "Move to the next part of the window": "Gå til næste del af vinduet",
+  "Move to the previous part of the window": "Gå til forrige del af vinduet",
+  "Save as, or export": "Gem som eller eksportér",
+  "Close the window": "Luk vinduet",
+  "Start or stop dictation": "Start eller stop diktering",
+  "Dictation could not start.": "Diktering kunne ikke startes.",
+  "Filter by status": "Filtrer efter status",
+  "Message": "Meddelelse"
 }

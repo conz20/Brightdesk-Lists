@@ -715,5 +715,19 @@
   "Value": "값",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "휴지통이 비어 있습니다. 삭제한 항목과 목록은 30일 동안 여기에 보관됩니다.",
   "Rename…": "이름 바꾸기…",
-  "Move": "이동"
+  "Move": "이동",
+  "Find a shortcut": "단축키 찾기",
+  "Open a tab": "탭 열기",
+  "Everywhere": "모든 곳",
+  "Open a file": "파일 열기",
+  "Search for a command": "명령 검색",
+  "Show or hide the ribbon": "리본 표시 또는 숨기기",
+  "Move to the next part of the window": "창의 다음 부분으로 이동",
+  "Move to the previous part of the window": "창의 이전 부분으로 이동",
+  "Save as, or export": "다른 이름으로 저장 또는 내보내기",
+  "Close the window": "창 닫기",
+  "Start or stop dictation": "받아쓰기 시작 또는 중지",
+  "Dictation could not start.": "받아쓰기를 시작할 수 없습니다.",
+  "Filter by status": "상태별 필터",
+  "Message": "메시지"
 }

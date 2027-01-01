@@ -715,5 +715,19 @@
   "Value": "値",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "ごみ箱は空です。削除した項目とリストは 30 日間ここに残ります。",
   "Rename…": "名前の変更…",
-  "Move": "移動"
+  "Move": "移動",
+  "Find a shortcut": "ショートカットを探す",
+  "Open a tab": "タブを開く",
+  "Everywhere": "どこでも",
+  "Open a file": "ファイルを開く",
+  "Search for a command": "コマンドを検索",
+  "Show or hide the ribbon": "リボンの表示と非表示を切り替える",
+  "Move to the next part of the window": "ウィンドウの次の部分に移動",
+  "Move to the previous part of the window": "ウィンドウの前の部分に移動",
+  "Save as, or export": "名前を付けて保存、またはエクスポート",
+  "Close the window": "ウィンドウを閉じる",
+  "Start or stop dictation": "ディクテーションを開始または停止",
+  "Dictation could not start.": "ディクテーションを開始できませんでした。",
+  "Filter by status": "状態で絞り込む",
+  "Message": "メッセージ"
 }

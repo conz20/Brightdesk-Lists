@@ -715,5 +715,19 @@
   "Value": "Thamani",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "Pipa la takataka ni tupu. Vipengee na orodha zilizofutwa hukaa hapa kwa siku 30.",
   "Rename…": "Badilisha jina…",
-  "Move": "Hamisha"
+  "Move": "Hamisha",
+  "Find a shortcut": "Tafuta mkato",
+  "Open a tab": "Fungua kichupo",
+  "Everywhere": "Kila mahali",
+  "Open a file": "Fungua faili",
+  "Search for a command": "Tafuta amri",
+  "Show or hide the ribbon": "Onyesha au ficha utepe",
+  "Move to the next part of the window": "Nenda kwenye sehemu inayofuata ya dirisha",
+  "Move to the previous part of the window": "Nenda kwenye sehemu iliyotangulia ya dirisha",
+  "Save as, or export": "Hifadhi kama au hamisha",
+  "Close the window": "Funga dirisha",
+  "Start or stop dictation": "Anza au simamisha imla",
+  "Dictation could not start.": "Imla haikuweza kuanza.",
+  "Filter by status": "Chuja kwa hali",
+  "Message": "Ujumbe"
 }

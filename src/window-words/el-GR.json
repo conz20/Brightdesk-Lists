@@ -715,5 +715,19 @@
   "Value": "Τιμή",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "Ο κάδος ανακύκλωσης είναι άδειος. Τα διαγραμμένα στοιχεία και οι λίστες μένουν εδώ για 30 ημέρες.",
   "Rename…": "Μετονομασία…",
-  "Move": "Μετακίνηση"
+  "Move": "Μετακίνηση",
+  "Find a shortcut": "Εύρεση συντόμευσης",
+  "Open a tab": "Άνοιγμα καρτέλας",
+  "Everywhere": "Παντού",
+  "Open a file": "Άνοιγμα αρχείου",
+  "Search for a command": "Αναζήτηση εντολής",
+  "Show or hide the ribbon": "Εμφάνιση ή απόκρυψη της κορδέλας",
+  "Move to the next part of the window": "Μετάβαση στο επόμενο μέρος του παραθύρου",
+  "Move to the previous part of the window": "Μετάβαση στο προηγούμενο μέρος του παραθύρου",
+  "Save as, or export": "Αποθήκευση ως ή εξαγωγή",
+  "Close the window": "Κλείσιμο του παραθύρου",
+  "Start or stop dictation": "Έναρξη ή διακοπή υπαγόρευσης",
+  "Dictation could not start.": "Δεν ήταν δυνατή η έναρξη της υπαγόρευσης.",
+  "Filter by status": "Φιλτράρισμα ανά κατάσταση",
+  "Message": "Μήνυμα"
 }

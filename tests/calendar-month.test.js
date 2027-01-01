@@ -10,7 +10,7 @@ const source = path.join(__dirname, '..', 'src');
 const folder = path.join(source, 'window-words');
 const files = fs.readdirSync(folder).filter(name => name.endsWith('.json'));
 // Borrowed words that some languages write exactly as English does.
-const BORROWED = ['Column', 'Edit item', 'Folder'];
+const BORROWED = ['Column', 'Edit item', 'Folder', 'Message'];
 const WORDS = [
   "Month before",
   "Next month",
@@ -50,7 +50,21 @@ const WORDS = [
   "Value",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.",
   "Rename…",
-  "Move"
+  "Move",
+  "Find a shortcut",
+  "Open a tab",
+  "Everywhere",
+  "Open a file",
+  "Search for a command",
+  "Show or hide the ribbon",
+  "Move to the next part of the window",
+  "Move to the previous part of the window",
+  "Save as, or export",
+  "Close the window",
+  "Start or stop dictation",
+  "Dictation could not start.",
+  "Filter by status",
+  "Message"
 ];
 
 test('the month title follows the chosen language, on every computer', () => {

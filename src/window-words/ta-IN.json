@@ -715,5 +715,19 @@
   "Value": "மதிப்பு",
   "The recycle bin is empty. Deleted items and lists wait here for 30 days.": "மறுசுழற்சித் தொட்டி காலியாக உள்ளது. நீக்கிய உருப்படிகளும் பட்டியல்களும் 30 நாட்கள் இங்கே இருக்கும்.",
   "Rename…": "பெயர்மாற்று…",
-  "Move": "நகர்த்து"
+  "Move": "நகர்த்து",
+  "Find a shortcut": "குறுக்குவழியைக் கண்டுபிடி",
+  "Open a tab": "தாவலைத் திற",
+  "Everywhere": "எல்லா இடங்களிலும்",
+  "Open a file": "கோப்பைத் திற",
+  "Search for a command": "கட்டளையைத் தேடு",
+  "Show or hide the ribbon": "ரிப்பனைக் காட்டு அல்லது மறை",
+  "Move to the next part of the window": "சாளரத்தின் அடுத்த பகுதிக்குச் செல்",
+  "Move to the previous part of the window": "சாளரத்தின் முந்தைய பகுதிக்குச் செல்",
+  "Save as, or export": "இவ்வாறு சேமி அல்லது ஏற்றுமதி செய்",
+  "Close the window": "சாளரத்தை மூடு",
+  "Start or stop dictation": "சொல்வதை எழுதுதலைத் தொடங்கு அல்லது நிறுத்து",
+  "Dictation could not start.": "சொல்வதை எழுதுதலைத் தொடங்க முடியவில்லை.",
+  "Filter by status": "நிலைப்படி வடிகட்டு",
+  "Message": "செய்தி"
 }
