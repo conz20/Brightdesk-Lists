@@ -6,6 +6,8 @@
 })(typeof window === 'undefined' ? globalThis : window, () => {
   'use strict';
 
+  const monthTitle = typeof require === 'function' ? require('./month-title.js') : globalThis.BrightdeskMonthTitle;
+
   const EMPTY = '(Empty)';
   const STYLES = `
 @media screen {
@@ -177,10 +179,7 @@ html.bd-lists .lists-chip { display: block; width: 100%; min-height: 0; margin: 
         step('Month before', '‹', shift(-1)),
         step('Next month', '›', shift(1)),
         make('h3', {
-          text: new Date(year, number - 1, 1).toLocaleDateString(undefined, {
-            month: 'long',
-            year: 'numeric'
-          })
+          text: monthTitle.title(year, number)
         })
       ]),
       make(
