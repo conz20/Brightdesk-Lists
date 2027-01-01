@@ -180,6 +180,24 @@ window.BrightdeskListsItems = (() => {
       box.classList.add('lists-change-box');
     }
 
+    /* ---------- the right-click menu of a row ---------- */
+    // A right-clicked item that is not chosen becomes the only chosen one, so the menu always acts on what is ticked.
+    function rowMenu(event, list, item) {
+      event.preventDefault();
+      if (!chosen.has(item.id)) {
+        chosen.clear();
+        chosen.add(item.id);
+        render();
+      }
+      const point = { getBoundingClientRect: () => ({ left: event.clientX, bottom: event.clientY }) };
+      const choices = [];
+      if (chosen.size === 1) choices.push({ caption: 'Open', pick: () => openItem(item) });
+      choices.push({ caption: 'Change…', pick: changeChosen });
+      if (look.hasFolders(list)) choices.push({ caption: 'Move to folder…', pick: moveChosen });
+      choices.push({ caption: 'Delete', pick: deleteChosen });
+      return menu(point, titleOf(list, item), choices, 'lists-row-menu');
+    }
+
     /* ---------- folders ---------- */
     const strip = make('nav', { className: 'lists-folders', hidden: true });
     strip.setAttribute('aria-label', 'Folders');
@@ -680,6 +698,7 @@ window.BrightdeskListsItems = (() => {
       toggleBin,
       changeChosen,
       deleteChosen,
+      rowMenu,
       newFolder,
       whenOpened(action) {
         openItem = action;
@@ -697,6 +716,7 @@ window.BrightdeskListsItems = (() => {
           if (!items[index] || row.querySelector('.lists-cell, .lists-no-records')) return;
           row.draggable = look.hasFolders(list);
           row.addEventListener('dragstart', event => event.dataTransfer.setData(DRAG, items[index].id));
+          row.addEventListener('contextmenu', event => rowMenu(event, list, items[index]));
         });
       },
       drawNothing: () => {

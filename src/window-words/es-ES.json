@@ -668,5 +668,7 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "Esto crearía más de 250 000 celdas.",
   "This file has more than 256 sheets.": "Este archivo tiene más de 256 hojas.",
   "This file could not be imported.": "No se pudo importar este archivo.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "En la lista de fuentes hay fuentes gratuitas para {name}, por ejemplo {name2}. Una fuente solo se descarga cuando la eliges."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "En la lista de fuentes hay fuentes gratuitas para {name}, por ejemplo {name2}. Una fuente solo se descarga cuando la eliges.",
+  "Change…": "Cambiar…",
+  "Move to folder…": "Mover a carpeta…"
 }
