@@ -668,5 +668,7 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "මෙය කොටු 250,000කට වඩා සාදනු ඇත.",
   "This file has more than 256 sheets.": "මෙම ගොනුවේ පත්‍ර 256කට වඩා ඇත.",
   "This file could not be imported.": "මෙම ගොනුව ආයාත කළ නොහැකි විය.",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} සඳහා නොමිලේ අකුරු අකුරු ලැයිස්තුවේ ඇත, උදාහරණයක් ලෙස {name2}. අකුරු බාගත වන්නේ ඔබ එය තෝරා ගත් විට පමණි."
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "{name} සඳහා නොමිලේ අකුරු අකුරු ලැයිස්තුවේ ඇත, උදාහරණයක් ලෙස {name2}. අකුරු බාගත වන්නේ ඔබ එය තෝරා ගත් විට පමණි.",
+  "Change…": "වෙනස් කරන්න…",
+  "Move to folder…": "ෆෝල්ඩරයට ගෙන යන්න…"
 }
