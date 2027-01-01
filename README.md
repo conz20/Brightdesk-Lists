@@ -153,6 +153,7 @@ These are configured build targets, not confirmation that a package has passed i
 - **Long text, Place and Picture columns**: pictures show in the list and on the cards of the Gallery, and stay on this computer.
 - **Reminders** (Ctrl+Shift+R): get a message on this computer some days before a date in the list. They come while Brightdesk Lists is open, and a missed one comes the next time you open it.
 - **Change many items at once**: tick items in the table, or all of them at the top, then change a value, move them to a folder or delete them together (Ctrl+Shift+M and Ctrl+Delete). When one item cannot take a value, none is changed and you read which one it was.
+- **Right-click an item**: choose Open, Change…, Move to folder… or Delete. Right-clicking an item that is not ticked ticks only that item; right-clicking one of several ticked items acts on all of them, and then Open is left out. Delete moves items to the recycle bin, as the Delete button does.
 - **Folders** (Ctrl+Shift+F): put items in folders, and folders in folders, by dragging or with Move to folder. A search or a filter looks in all of them. Deleting a folder keeps what is in it.
 - **From another list**: a column can point at an item of another list, such as a supplier. When that item gets another name, the column follows.
 - **Ask only when needed**: a column can wait until another one has a certain value, such as Buyer only when Sold is Yes.

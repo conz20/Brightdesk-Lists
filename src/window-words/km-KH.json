@@ -668,5 +668,7 @@
   "This file holds more than 250,000 cells, which is the most a workbook can hold.": "ការនេះនឹងបង្កើតក្រឡាលើសពី 250,000។",
   "This file has more than 256 sheets.": "ឯកសារនេះមានសន្លឹកច្រើនជាង 256។",
   "This file could not be imported.": "មិនអាចនាំចូលឯកសារនេះបានទេ។",
-  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "ពុម្ពអក្សរឥតគិតថ្លៃសម្រាប់ {name} មាននៅក្នុងបញ្ជីពុម្ពអក្សរ ឧទាហរណ៍ {name2}។ ពុម្ពអក្សរត្រូវបានទាញយកតែនៅពេលអ្នកជ្រើសរើសវាប៉ុណ្ណោះ។"
+  "Free fonts for {name} are in the font list, for example {name2}. A font is downloaded only when you choose it.": "ពុម្ពអក្សរឥតគិតថ្លៃសម្រាប់ {name} មាននៅក្នុងបញ្ជីពុម្ពអក្សរ ឧទាហរណ៍ {name2}។ ពុម្ពអក្សរត្រូវបានទាញយកតែនៅពេលអ្នកជ្រើសរើសវាប៉ុណ្ណោះ។",
+  "Change…": "ផ្លាស់ប្ដូរ…",
+  "Move to folder…": "ផ្លាស់ទីទៅថត…"
 }
