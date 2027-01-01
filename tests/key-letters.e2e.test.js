@@ -45,6 +45,7 @@ test('every ribbon button can be used with Alt and the letters shown', { skip },
   assert.deepEqual(seen.before, [], 'nothing is shown until Alt is pressed');
   assert.ok(seen.first.includes('F'), `File has its letter: ${seen.first}`);
   assert.equal(new Set(seen.first).size, seen.first.length, 'no letter is shown twice');
+  for (const code of ['1', 'Q', 'ZS', 'ZK']) assert.ok(seen.first.includes(code), `Save, search, Share and the list of shortcuts have letters: ${seen.first}`);
   assert.deepEqual(seen.away, [], 'Alt puts the letters away');
 
   assert.equal(seen.start.overlapping, 0, 'the first letters can all be read');
@@ -69,6 +70,12 @@ test('every ribbon button can be used with Alt and the letters shown', { skip },
   assert.equal(seen.pressed.times, 1, `${seen.pressed.code} presses its button once`);
   assert.deepEqual(seen.pressed.marks, []);
   assert.ok(!hasTabs || seen.together > 0, 'Alt and a tab letter together shows the letters of that tab');
+  assert.deepEqual(seen.search, { letter: true, together: true }, 'Q and Alt+Q go to the search box');
+  if (seen.bold) {
+    assert.equal(seen.bold.before.text, 'hello');
+    assert.equal(seen.bold.after.text, 'hello', 'the words stay chosen');
+    assert.ok(seen.bold.before.weight < 600 && seen.bold.after.weight >= 600, `${seen.bold.code} makes the chosen words bold`);
+  }
   assert.equal(seen.wrongKey.text, 'a', 'nothing is typed while the letters are shown');
   assert.ok(seen.wrongKey.marks > 0, 'a key that means nothing leaves the letters as they are');
   assert.equal(seen.typed, 'ab', 'typing goes on where it was');

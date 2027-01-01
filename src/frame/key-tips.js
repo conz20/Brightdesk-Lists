@@ -118,9 +118,9 @@
       const add = (code, part) => {
         if (part && !letters.has(code[0]) && usable(part)) all.push({ code, part });
       };
-      [...document.querySelectorAll('.bd-quick button')].slice(0, 9).forEach((button, at) => add(String(at + 1), button));
-      add('Q', document.querySelector('.bd-search'));
-      add('ZS', document.querySelector('.bd-share'));
+      [...document.querySelectorAll('.bd-quick button, .pages-quick-access button')].slice(0, 9).forEach((button, at) => add(String(at + 1), button));
+      add('Q', document.querySelector('.bd-search, #pages-command-input'));
+      add('ZS', document.querySelector('.bd-share, #pages-share'));
       add('ZK', document.querySelector('.bd-keys-button'));
       // A window with one bar and no tabs shows the letters of its buttons straight away.
       if (!all.some(tip => tip.tab && tip.part.closest('#ribbon-tabs'))) all.push(...controls([...letters, 'Q', 'Z']));
@@ -130,10 +130,16 @@
       );
     }
 
+    // A font box has no name of its own: it stands in for the plain list before it, which has one.
+    const nameOf = part => {
+      const list = part.matches('.bd-picker input') && part.closest('.bd-picker').previousElementSibling;
+      return caption(part) || (list && caption(list)) || part.title || '';
+    };
+
     function controls(reserved) {
       // Hidden controls count too, so a letter stays the same when the window is made smaller.
-      const parts = [...document.querySelectorAll('#toolbar :is(button, select, input:not([type="hidden"]))')];
-      const codes = codesFor(parts.map(caption), reserved);
+      const parts = [...document.querySelectorAll('#toolbar :is(button, select:not([data-brightdesk-fonts="on"]), input:not([type="hidden"]))')];
+      const codes = codesFor(parts.map(nameOf), reserved);
       return parts.map((part, at) => ({ code: codes[at], part, control: true })).filter(tip => tip.code && usable(tip.part));
     }
 

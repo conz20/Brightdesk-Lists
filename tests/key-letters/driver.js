@@ -66,7 +66,7 @@ async function work(window) {
 
   const result = { filePage: await run(filePage) };
   result.tabs = await run(
-    `[...document.querySelectorAll('.bd-file, #ribbon-tabs button')].filter(button => button.getClientRects().length).map(button => button.textContent.trim())`
+    `[...document.querySelectorAll('.bd-file, #pages-file-button, #ribbon-tabs button')].filter(button => button.getClientRects().length).map(button => button.textContent.trim())`
   );
   result.before = await marks();
 
@@ -79,7 +79,7 @@ async function work(window) {
 
   const look = async () => ({
     buttons: await run(
-      `[...document.querySelectorAll('#toolbar :is(button, select, input)')].filter(part => part.getClientRects().length && !part.disabled).length`
+      `[...document.querySelectorAll('#toolbar :is(button, select, input)')].filter(part => part.getClientRects().length && !part.disabled && part.getAttribute('aria-disabled') !== 'true').length`
     ),
     overlapping: await run(`(() => {
       const places = [...document.querySelectorAll('.bd-key-tips span')].map(mark => mark.getBoundingClientRect());
@@ -141,6 +141,46 @@ async function work(window) {
     result.together = (await marks()).length;
     await press('Escape');
     await press('Escape');
+  }
+
+  // Search opens from its letter, and with Alt and the letter together.
+  const searching = `document.activeElement?.matches('input[type="search"]') === true`;
+  result.search = {};
+  await alt();
+  await press('q');
+  result.search.letter = await run(searching);
+  await run(`document.activeElement.blur(); 1`);
+  await down('Alt', ALT);
+  await down('q', ALT);
+  await up('q', ALT);
+  await up('Alt');
+  await wait(250);
+  result.search.together = await run(searching);
+  await run(`document.activeElement.blur(); 1`);
+
+  // In a program for writing, the letters for Bold change the chosen words and leave them chosen.
+  const page = await run(`(() => {
+    const editor = [...document.querySelectorAll('#editor, #notes-editor')].find(part => part.isContentEditable && part.getClientRects().length);
+    if (!editor || !document.querySelector('#toolbar [aria-label^="Bold"]')) return false;
+    editor.focus();
+    return true;
+  })()`);
+  if (page) {
+    for (const letter of 'hello') await press(letter);
+    await run(`getSelection().modify('extend', 'backward', 'word'); 1`);
+    const weight = `Number(getComputedStyle(getSelection().getRangeAt(0).startContainer.parentElement).fontWeight)`;
+    const chosenWords = () => run(`({ text: String(getSelection()), weight: ${weight} })`);
+    const before = await chosenWords();
+    await alt();
+    await press(home.toLowerCase());
+    const bold = await run(`(() => {
+      const place = document.querySelector('#toolbar [aria-label^="Bold"]').getBoundingClientRect();
+      const marks = [...document.querySelectorAll('.bd-key-tips span')].map(mark => ({ code: mark.textContent, at: mark.getBoundingClientRect() }));
+      const far = mark => Math.hypot(mark.at.left + mark.at.width / 2 - place.left - place.width / 2, mark.at.top - place.bottom);
+      return marks.sort((one, two) => far(one) - far(two))[0].code;
+    })()`);
+    for (const letter of bold.toLowerCase()) await press(letter);
+    result.bold = { code: bold, before, after: await chosenWords() };
   }
 
   // While the letters are shown nothing is typed, and a wrong letter does nothing.
