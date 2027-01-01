@@ -729,5 +729,15 @@
   "Start or stop dictation": "சொல்வதை எழுதுதலைத் தொடங்கு அல்லது நிறுத்து",
   "Dictation could not start.": "சொல்வதை எழுதுதலைத் தொடங்க முடியவில்லை.",
   "Filter by status": "நிலைப்படி வடிகட்டு",
-  "Message": "செய்தி"
+  "Message": "செய்தி",
+  "Change picture": "படத்தை மாற்று",
+  "No template matches this search. Try another word, or start with an empty one above.": "இந்தத் தேடலுடன் எந்த வார்ப்புருவும் பொருந்தவில்லை. வேறு சொல்லை முயலவும், அல்லது மேலே உள்ள காலியானதிலிருந்து தொடங்கவும்.",
+  "Not saved": "சேமிக்கப்படவில்லை",
+  "Save your changes first?": "முதலில் உங்கள் மாற்றங்களைச் சேமிக்கவா?",
+  "This document has changes that are not saved yet.": "இந்த ஆவணத்தில் இன்னும் சேமிக்கப்படாத மாற்றங்கள் உள்ளன.",
+  "Save and go on": "சேமித்துத் தொடர்",
+  "No spelling dictionary is installed": "எழுத்துப்பிழை அகராதி எதுவும் நிறுவப்படவில்லை",
+  "Open your email program with a new message": "புதிய செய்தியுடன் உங்கள் மின்னஞ்சல் நிரலைத் திற",
+  "Getting ready…": "தயாராகிறது…",
+  "Dictation stopped": "சொல்வதை எழுதுதல் நின்றது"
 }

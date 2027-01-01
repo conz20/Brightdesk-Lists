@@ -729,5 +729,15 @@
   "Start or stop dictation": "Mulai atau hentikan dikte",
   "Dictation could not start.": "Dikte tidak dapat dimulai.",
   "Filter by status": "Filter menurut status",
-  "Message": "Pesan"
+  "Message": "Pesan",
+  "Change picture": "Ganti gambar",
+  "No template matches this search. Try another word, or start with an empty one above.": "Tidak ada templat yang cocok dengan pencarian ini. Coba kata lain, atau mulai dengan yang kosong di atas.",
+  "Not saved": "Belum disimpan",
+  "Save your changes first?": "Simpan perubahan Anda dulu?",
+  "This document has changes that are not saved yet.": "Dokumen ini memiliki perubahan yang belum disimpan.",
+  "Save and go on": "Simpan dan lanjutkan",
+  "No spelling dictionary is installed": "Tidak ada kamus ejaan yang terpasang",
+  "Open your email program with a new message": "Buka program email Anda dengan pesan baru",
+  "Getting ready…": "Menyiapkan…",
+  "Dictation stopped": "Dikte dihentikan"
 }

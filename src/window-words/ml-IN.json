@@ -695,7 +695,7 @@
   "No items in this folder.": "ഈ ഫോൾഡറിൽ ഇനങ്ങളൊന്നുമില്ല.",
   "No items fit these filters.": "ഈ ഫിൽട്ടറുകളുമായി പൊരുത്തപ്പെടുന്ന ഇനങ്ങളൊന്നുമില്ല.",
   "Choose none": "ഒന്നും തിരഞ്ഞെടുക്കരുത്",
-  "Write a comment": "ഒരു അഭിപ്രായം എഴുതുക",
+  "Write a comment": "ഒരു കമന്റ് എഴുതുക",
   "Folder": "ഫോൾഡർ",
   "Name of the new folder": "പുതിയ ഫോൾഡറിന്റെ പേര്",
   "Delete the folder, keep what is in it": "ഫോൾഡർ ഇല്ലാതാക്കുക, അതിലുള്ളത് നിലനിർത്തുക",
@@ -729,5 +729,15 @@
   "Start or stop dictation": "ഡിക്റ്റേഷൻ തുടങ്ങുക അല്ലെങ്കിൽ നിർത്തുക",
   "Dictation could not start.": "ഡിക്റ്റേഷൻ തുടങ്ങാനായില്ല.",
   "Filter by status": "സ്റ്റാറ്റസ് അനുസരിച്ച് ഫിൽട്ടർ ചെയ്യുക",
-  "Message": "സന്ദേശം"
+  "Message": "സന്ദേശം",
+  "Change picture": "ചിത്രം മാറ്റുക",
+  "No template matches this search. Try another word, or start with an empty one above.": "ഈ തിരയലുമായി ഒരു ടെംപ്ലേറ്റും യോജിക്കുന്നില്ല. മറ്റൊരു വാക്ക് പരീക്ഷിക്കുക, അല്ലെങ്കിൽ മുകളിലെ ശൂന്യമായതിൽ തുടങ്ങുക.",
+  "Not saved": "സംരക്ഷിച്ചിട്ടില്ല",
+  "Save your changes first?": "ആദ്യം നിങ്ങളുടെ മാറ്റങ്ങൾ സംരക്ഷിക്കണോ?",
+  "This document has changes that are not saved yet.": "ഈ പ്രമാണത്തിൽ ഇനിയും സംരക്ഷിക്കാത്ത മാറ്റങ്ങളുണ്ട്.",
+  "Save and go on": "സംരക്ഷിച്ച് തുടരുക",
+  "No spelling dictionary is installed": "അക്ഷരത്തെറ്റ് നിഘണ്ടുവൊന്നും ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല",
+  "Open your email program with a new message": "ഒരു പുതിയ സന്ദേശവുമായി നിങ്ങളുടെ ഇമെയിൽ പ്രോഗ്രാം തുറക്കുക",
+  "Getting ready…": "തയ്യാറാകുന്നു…",
+  "Dictation stopped": "ഡിക്റ്റേഷൻ നിർത്തി"
 }

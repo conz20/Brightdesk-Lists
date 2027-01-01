@@ -729,5 +729,15 @@
   "Start or stop dictation": "Bắt đầu hoặc dừng đọc chính tả",
   "Dictation could not start.": "Không thể bắt đầu đọc chính tả.",
   "Filter by status": "Lọc theo trạng thái",
-  "Message": "Thông báo"
+  "Message": "Thông báo",
+  "Change picture": "Thay ảnh",
+  "No template matches this search. Try another word, or start with an empty one above.": "Không có mẫu nào khớp với tìm kiếm này. Hãy thử từ khác hoặc bắt đầu bằng mẫu trống ở trên.",
+  "Not saved": "Chưa lưu",
+  "Save your changes first?": "Lưu các thay đổi của bạn trước?",
+  "This document has changes that are not saved yet.": "Tài liệu này có những thay đổi chưa được lưu.",
+  "Save and go on": "Lưu và tiếp tục",
+  "No spelling dictionary is installed": "Chưa cài từ điển chính tả",
+  "Open your email program with a new message": "Mở chương trình email với một thư mới",
+  "Getting ready…": "Đang chuẩn bị…",
+  "Dictation stopped": "Đã dừng đọc chính tả"
 }

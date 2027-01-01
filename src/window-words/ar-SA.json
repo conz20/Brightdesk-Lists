@@ -729,5 +729,15 @@
   "Start or stop dictation": "بدء الإملاء الصوتي أو إيقافه",
   "Dictation could not start.": "تعذر بدء الإملاء الصوتي.",
   "Filter by status": "التصفية حسب الحالة",
-  "Message": "رسالة"
+  "Message": "رسالة",
+  "Change picture": "تغيير الصورة",
+  "No template matches this search. Try another word, or start with an empty one above.": "لا يوجد قالب يطابق هذا البحث. جرّب كلمة أخرى، أو ابدأ بقالب فارغ في الأعلى.",
+  "Not saved": "غير محفوظ",
+  "Save your changes first?": "هل تريد حفظ تغييراتك أولاً؟",
+  "This document has changes that are not saved yet.": "يحتوي هذا المستند على تغييرات لم تُحفظ بعد.",
+  "Save and go on": "حفظ ومتابعة",
+  "No spelling dictionary is installed": "لا يوجد قاموس إملائي مثبت",
+  "Open your email program with a new message": "افتح برنامج البريد برسالة جديدة",
+  "Getting ready…": "جارٍ التحضير…",
+  "Dictation stopped": "توقف الإملاء الصوتي"
 }

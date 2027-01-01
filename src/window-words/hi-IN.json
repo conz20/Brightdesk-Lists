@@ -729,5 +729,15 @@
   "Start or stop dictation": "डिक्टेशन शुरू करें या रोकें",
   "Dictation could not start.": "डिक्टेशन शुरू नहीं हो सका।",
   "Filter by status": "स्थिति के अनुसार फ़िल्टर करें",
-  "Message": "संदेश"
+  "Message": "संदेश",
+  "Change picture": "चित्र बदलें",
+  "No template matches this search. Try another word, or start with an empty one above.": "कोई टेम्पलेट इस खोज से मेल नहीं खाता। कोई दूसरा शब्द आज़माएँ, या ऊपर खाली से शुरू करें।",
+  "Not saved": "सहेजा नहीं गया",
+  "Save your changes first?": "पहले अपने बदलाव सहेजें?",
+  "This document has changes that are not saved yet.": "इस दस्तावेज़ में ऐसे बदलाव हैं जो अभी सहेजे नहीं गए हैं।",
+  "Save and go on": "सहेजें और आगे बढ़ें",
+  "No spelling dictionary is installed": "कोई वर्तनी शब्दकोश इंस्टॉल नहीं है",
+  "Open your email program with a new message": "नए संदेश के साथ अपना ईमेल प्रोग्राम खोलें",
+  "Getting ready…": "तैयारी हो रही है…",
+  "Dictation stopped": "डिक्टेशन रुक गया"
 }

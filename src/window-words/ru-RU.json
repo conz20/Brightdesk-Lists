@@ -729,5 +729,15 @@
   "Start or stop dictation": "Начать или остановить диктовку",
   "Dictation could not start.": "Не удалось начать диктовку.",
   "Filter by status": "Фильтр по статусу",
-  "Message": "Сообщение"
+  "Message": "Сообщение",
+  "Change picture": "Сменить рисунок",
+  "No template matches this search. Try another word, or start with an empty one above.": "Нет шаблонов, подходящих под этот поиск. Попробуйте другое слово или начните с пустого выше.",
+  "Not saved": "Не сохранено",
+  "Save your changes first?": "Сначала сохранить изменения?",
+  "This document has changes that are not saved yet.": "В этом документе есть изменения, которые ещё не сохранены.",
+  "Save and go on": "Сохранить и продолжить",
+  "No spelling dictionary is installed": "Орфографический словарь не установлен",
+  "Open your email program with a new message": "Открыть почтовую программу с новым письмом",
+  "Getting ready…": "Подготовка…",
+  "Dictation stopped": "Диктовка остановлена"
 }

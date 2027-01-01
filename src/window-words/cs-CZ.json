@@ -729,5 +729,15 @@
   "Start or stop dictation": "Spustit nebo ukončit diktování",
   "Dictation could not start.": "Diktování se nepodařilo spustit.",
   "Filter by status": "Filtrovat podle stavu",
-  "Message": "Zpráva"
+  "Message": "Zpráva",
+  "Change picture": "Změnit obrázek",
+  "No template matches this search. Try another word, or start with an empty one above.": "Hledání neodpovídá žádná šablona. Zkuste jiné slovo nebo začněte prázdnou výše.",
+  "Not saved": "Neuloženo",
+  "Save your changes first?": "Uložit nejdřív změny?",
+  "This document has changes that are not saved yet.": "Tento dokument obsahuje změny, které ještě nejsou uložené.",
+  "Save and go on": "Uložit a pokračovat",
+  "No spelling dictionary is installed": "Není nainstalován žádný slovník pravopisu",
+  "Open your email program with a new message": "Otevřít e-mailový program s novou zprávou",
+  "Getting ready…": "Příprava…",
+  "Dictation stopped": "Diktování ukončeno"
 }

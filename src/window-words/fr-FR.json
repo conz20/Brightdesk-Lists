@@ -729,5 +729,15 @@
   "Start or stop dictation": "Démarrer ou arrêter la dictée",
   "Dictation could not start.": "La dictée n’a pas pu démarrer.",
   "Filter by status": "Filtrer par état",
-  "Message": "Message"
+  "Message": "Message",
+  "Change picture": "Changer l’image",
+  "No template matches this search. Try another word, or start with an empty one above.": "Aucun modèle ne correspond à cette recherche. Essayez un autre mot, ou commencez avec un modèle vide ci-dessus.",
+  "Not saved": "Non enregistré",
+  "Save your changes first?": "Enregistrer d’abord vos modifications ?",
+  "This document has changes that are not saved yet.": "Ce document contient des modifications qui ne sont pas encore enregistrées.",
+  "Save and go on": "Enregistrer et continuer",
+  "No spelling dictionary is installed": "Aucun dictionnaire d’orthographe n’est installé",
+  "Open your email program with a new message": "Ouvrir votre messagerie avec un nouveau message",
+  "Getting ready…": "Préparation…",
+  "Dictation stopped": "Dictée arrêtée"
 }

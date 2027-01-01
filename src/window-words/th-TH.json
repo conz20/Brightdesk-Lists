@@ -729,5 +729,15 @@
   "Start or stop dictation": "เริ่มหรือหยุดพิมพ์ด้วยเสียง",
   "Dictation could not start.": "เริ่มพิมพ์ด้วยเสียงไม่ได้",
   "Filter by status": "กรองตามสถานะ",
-  "Message": "ข้อความ"
+  "Message": "ข้อความ",
+  "Change picture": "เปลี่ยนรูปภาพ",
+  "No template matches this search. Try another word, or start with an empty one above.": "ไม่มีเทมเพลตที่ตรงกับการค้นหานี้ ลองใช้คำอื่น หรือเริ่มจากแบบว่างด้านบน",
+  "Not saved": "ยังไม่ได้บันทึก",
+  "Save your changes first?": "บันทึกการเปลี่ยนแปลงก่อนหรือไม่",
+  "This document has changes that are not saved yet.": "เอกสารนี้มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก",
+  "Save and go on": "บันทึกแล้วทำต่อ",
+  "No spelling dictionary is installed": "ไม่ได้ติดตั้งพจนานุกรมตรวจสอบการสะกด",
+  "Open your email program with a new message": "เปิดโปรแกรมอีเมลพร้อมข้อความใหม่",
+  "Getting ready…": "กำลังเตรียม…",
+  "Dictation stopped": "หยุดพิมพ์ด้วยเสียงแล้ว"
 }

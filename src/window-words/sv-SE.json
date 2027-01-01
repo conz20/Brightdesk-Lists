@@ -729,5 +729,15 @@
   "Start or stop dictation": "Starta eller stoppa diktering",
   "Dictation could not start.": "Dikteringen kunde inte starta.",
   "Filter by status": "Filtrera efter status",
-  "Message": "Meddelande"
+  "Message": "Meddelande",
+  "Change picture": "Byt bild",
+  "No template matches this search. Try another word, or start with an empty one above.": "Ingen mall matchar sökningen. Prova ett annat ord, eller börja med en tom ovan.",
+  "Not saved": "Inte sparat",
+  "Save your changes first?": "Vill du spara ändringarna först?",
+  "This document has changes that are not saved yet.": "Det här dokumentet har ändringar som inte har sparats än.",
+  "Save and go on": "Spara och fortsätt",
+  "No spelling dictionary is installed": "Ingen stavningsordlista är installerad",
+  "Open your email program with a new message": "Öppna ditt e-postprogram med ett nytt meddelande",
+  "Getting ready…": "Förbereder …",
+  "Dictation stopped": "Dikteringen har stoppats"
 }

@@ -729,5 +729,15 @@
   "Start or stop dictation": "Έναρξη ή διακοπή υπαγόρευσης",
   "Dictation could not start.": "Δεν ήταν δυνατή η έναρξη της υπαγόρευσης.",
   "Filter by status": "Φιλτράρισμα ανά κατάσταση",
-  "Message": "Μήνυμα"
+  "Message": "Μήνυμα",
+  "Change picture": "Αλλαγή εικόνας",
+  "No template matches this search. Try another word, or start with an empty one above.": "Κανένα πρότυπο δεν ταιριάζει με την αναζήτηση. Δοκιμάστε άλλη λέξη ή ξεκινήστε με ένα κενό παραπάνω.",
+  "Not saved": "Δεν αποθηκεύτηκε",
+  "Save your changes first?": "Να αποθηκευτούν πρώτα οι αλλαγές σας;",
+  "This document has changes that are not saved yet.": "Αυτό το έγγραφο έχει αλλαγές που δεν έχουν αποθηκευτεί ακόμη.",
+  "Save and go on": "Αποθήκευση και συνέχεια",
+  "No spelling dictionary is installed": "Δεν είναι εγκατεστημένο ορθογραφικό λεξικό",
+  "Open your email program with a new message": "Άνοιγμα του προγράμματος email με νέο μήνυμα",
+  "Getting ready…": "Προετοιμασία…",
+  "Dictation stopped": "Η υπαγόρευση διακόπηκε"
 }

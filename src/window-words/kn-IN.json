@@ -729,5 +729,15 @@
   "Start or stop dictation": "ಡಿಕ್ಟೇಶನ್ ಆರಂಭಿಸಿ ಅಥವಾ ನಿಲ್ಲಿಸಿ",
   "Dictation could not start.": "ಡಿಕ್ಟೇಶನ್ ಆರಂಭಿಸಲು ಆಗಲಿಲ್ಲ.",
   "Filter by status": "ಸ್ಥಿತಿಯ ಪ್ರಕಾರ ಫಿಲ್ಟರ್ ಮಾಡಿ",
-  "Message": "ಸಂದೇಶ"
+  "Message": "ಸಂದೇಶ",
+  "Change picture": "ಚಿತ್ರ ಬದಲಾಯಿಸಿ",
+  "No template matches this search. Try another word, or start with an empty one above.": "ಈ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಟೆಂಪ್ಲೇಟ್ ಹೊಂದುವುದಿಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಮೇಲಿನ ಖಾಲಿಯದರಿಂದ ಆರಂಭಿಸಿ.",
+  "Not saved": "ಉಳಿಸಿಲ್ಲ",
+  "Save your changes first?": "ಮೊದಲು ನಿಮ್ಮ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಬೇಕೇ?",
+  "This document has changes that are not saved yet.": "ಈ ಡಾಕ್ಯುಮೆಂಟ್‌ನಲ್ಲಿ ಇನ್ನೂ ಉಳಿಸದ ಬದಲಾವಣೆಗಳಿವೆ.",
+  "Save and go on": "ಉಳಿಸಿ ಮುಂದುವರಿಯಿರಿ",
+  "No spelling dictionary is installed": "ಯಾವುದೇ ಕಾಗುಣಿತ ನಿಘಂಟು ಸ್ಥಾಪಿಸಲಾಗಿಲ್ಲ",
+  "Open your email program with a new message": "ಹೊಸ ಸಂದೇಶದೊಂದಿಗೆ ನಿಮ್ಮ ಇಮೇಲ್ ಪ್ರೋಗ್ರಾಂ ತೆರೆಯಿರಿ",
+  "Getting ready…": "ಸಿದ್ಧವಾಗುತ್ತಿದೆ…",
+  "Dictation stopped": "ಡಿಕ್ಟೇಶನ್ ನಿಂತಿದೆ"
 }

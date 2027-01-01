@@ -729,5 +729,15 @@
   "Start or stop dictation": "အသံဖြင့်ရိုက်ခြင်း စရန် သို့မဟုတ် ရပ်ရန်",
   "Dictation could not start.": "အသံဖြင့်ရိုက်ခြင်းကို စတင်၍မရပါ။",
   "Filter by status": "အခြေအနေအလိုက် စစ်ထုတ်ရန်",
-  "Message": "မက်ဆေ့ချ်"
+  "Message": "မက်ဆေ့ချ်",
+  "Change picture": "ပုံ ပြောင်းရန်",
+  "No template matches this search. Try another word, or start with an empty one above.": "ဤရှာဖွေမှုနှင့် ကိုက်ညီသော နမူနာပုံစံ မရှိပါ။ အခြားစကားလုံးဖြင့် စမ်းကြည့်ပါ သို့မဟုတ် အပေါ်ရှိ ဗလာဖြင့် စတင်ပါ။",
+  "Not saved": "မသိမ်းရသေးပါ",
+  "Save your changes first?": "သင့်ပြောင်းလဲမှုများကို အရင်သိမ်းမလား။",
+  "This document has changes that are not saved yet.": "ဤစာရွက်စာတမ်းတွင် မသိမ်းရသေးသော ပြောင်းလဲမှုများ ရှိသည်။",
+  "Save and go on": "သိမ်းပြီး ဆက်လုပ်ရန်",
+  "No spelling dictionary is installed": "စာလုံးပေါင်း အဘိဓာန် ထည့်သွင်းတပ်ဆင်ထားခြင်း မရှိပါ",
+  "Open your email program with a new message": "မက်ဆေ့ချ်အသစ်ဖြင့် သင့်အီးမေးလ် ပရိုဂရမ်ကို ဖွင့်ရန်",
+  "Getting ready…": "ပြင်ဆင်နေသည်…",
+  "Dictation stopped": "အသံဖြင့်ရိုက်ခြင်း ရပ်ပြီး"
 }

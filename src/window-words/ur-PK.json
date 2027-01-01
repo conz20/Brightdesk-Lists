@@ -729,5 +729,15 @@
   "Start or stop dictation": "بول کر لکھوانا شروع یا بند کریں",
   "Dictation could not start.": "بول کر لکھوانا شروع نہیں ہو سکا۔",
   "Filter by status": "حالت کے لحاظ سے فلٹر کریں",
-  "Message": "پیغام"
+  "Message": "پیغام",
+  "Change picture": "تصویر تبدیل کریں",
+  "No template matches this search. Try another word, or start with an empty one above.": "کوئی ٹیمپلیٹ اس تلاش سے نہیں ملتا۔ کوئی اور لفظ آزمائیں، یا اوپر خالی سے شروع کریں۔",
+  "Not saved": "محفوظ نہیں",
+  "Save your changes first?": "پہلے اپنی تبدیلیاں محفوظ کریں؟",
+  "This document has changes that are not saved yet.": "اس دستاویز میں ایسی تبدیلیاں ہیں جو ابھی محفوظ نہیں ہوئیں۔",
+  "Save and go on": "محفوظ کریں اور آگے بڑھیں",
+  "No spelling dictionary is installed": "املا کی کوئی لغت انسٹال نہیں",
+  "Open your email program with a new message": "اپنا ای میل پروگرام نئے پیغام کے ساتھ کھولیں",
+  "Getting ready…": "تیاری ہو رہی ہے…",
+  "Dictation stopped": "بول کر لکھوانا بند ہو گیا"
 }

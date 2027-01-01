@@ -729,5 +729,15 @@
   "Start or stop dictation": "Почати або припинити диктування",
   "Dictation could not start.": "Не вдалося почати диктування.",
   "Filter by status": "Фільтрувати за станом",
-  "Message": "Повідомлення"
+  "Message": "Повідомлення",
+  "Change picture": "Змінити зображення",
+  "No template matches this search. Try another word, or start with an empty one above.": "Жоден шаблон не відповідає цьому пошуку. Спробуйте інше слово або почніть із порожнього вище.",
+  "Not saved": "Не збережено",
+  "Save your changes first?": "Спочатку зберегти зміни?",
+  "This document has changes that are not saved yet.": "У цьому документі є зміни, які ще не збережено.",
+  "Save and go on": "Зберегти й продовжити",
+  "No spelling dictionary is installed": "Словник правопису не встановлено",
+  "Open your email program with a new message": "Відкрити поштову програму з новим листом",
+  "Getting ready…": "Підготовка…",
+  "Dictation stopped": "Диктування припинено"
 }

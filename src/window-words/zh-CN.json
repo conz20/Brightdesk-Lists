@@ -729,5 +729,15 @@
   "Start or stop dictation": "开始或停止听写",
   "Dictation could not start.": "无法开始听写。",
   "Filter by status": "按状态筛选",
-  "Message": "消息"
+  "Message": "消息",
+  "Change picture": "更改图片",
+  "No template matches this search. Try another word, or start with an empty one above.": "没有与此搜索匹配的模板。请尝试其他字词，或从上方的空白模板开始。",
+  "Not saved": "未保存",
+  "Save your changes first?": "要先保存更改吗？",
+  "This document has changes that are not saved yet.": "此文档有尚未保存的更改。",
+  "Save and go on": "保存并继续",
+  "No spelling dictionary is installed": "未安装拼写词典",
+  "Open your email program with a new message": "用新邮件打开你的电子邮件程序",
+  "Getting ready…": "正在准备…",
+  "Dictation stopped": "听写已停止"
 }

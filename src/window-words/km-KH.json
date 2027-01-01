@@ -729,5 +729,15 @@
   "Start or stop dictation": "ចាប់ផ្ដើម ឬបញ្ឈប់ការសរសេរតាមសំឡេង",
   "Dictation could not start.": "មិនអាចចាប់ផ្ដើមការសរសេរតាមសំឡេងបានទេ។",
   "Filter by status": "ត្រងតាមស្ថានភាព",
-  "Message": "សារ"
+  "Message": "សារ",
+  "Change picture": "ប្ដូររូបភាព",
+  "No template matches this search. Try another word, or start with an empty one above.": "គ្មានគំរូត្រូវនឹងការស្វែងរកនេះទេ។ សាកពាក្យផ្សេង ឬចាប់ផ្ដើមពីគំរូទទេខាងលើ។",
+  "Not saved": "មិនបានរក្សាទុក",
+  "Save your changes first?": "រក្សាទុកការផ្លាស់ប្ដូររបស់អ្នកជាមុនឬ?",
+  "This document has changes that are not saved yet.": "ឯកសារនេះមានការផ្លាស់ប្ដូរដែលមិនទាន់បានរក្សាទុក។",
+  "Save and go on": "រក្សាទុក ហើយបន្ត",
+  "No spelling dictionary is installed": "មិនបានដំឡើងវចនានុក្រមអក្ខរាវិរុទ្ធទេ",
+  "Open your email program with a new message": "បើកកម្មវិធីអ៊ីមែលរបស់អ្នកជាមួយសារថ្មី",
+  "Getting ready…": "កំពុងរៀបចំ…",
+  "Dictation stopped": "បានបញ្ឈប់ការសរសេរតាមសំឡេង"
 }

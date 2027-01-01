@@ -729,5 +729,15 @@
   "Start or stop dictation": "Fara ko daina faɗar rubutu",
   "Dictation could not start.": "Ba a iya fara faɗar rubutu ba.",
   "Filter by status": "Tace bisa matsayi",
-  "Message": "Saƙo"
+  "Message": "Saƙo",
+  "Change picture": "Canza hoto",
+  "No template matches this search. Try another word, or start with an empty one above.": "Babu samfurin da ya dace da wannan bincike. Gwada wata kalma, ko ka fara da marar komai a sama.",
+  "Not saved": "Ba a ajiye ba",
+  "Save your changes first?": "A fara ajiye canje-canjenka?",
+  "This document has changes that are not saved yet.": "Wannan takardar tana da canje-canjen da ba a ajiye ba tukuna.",
+  "Save and go on": "Ajiye ka ci gaba",
+  "No spelling dictionary is installed": "Ba a girka ƙamus ɗin duba rubutu ba",
+  "Open your email program with a new message": "Buɗe shirin imel ɗinka da sabon saƙo",
+  "Getting ready…": "Ana shiryawa…",
+  "Dictation stopped": "An daina faɗar rubutu"
 }

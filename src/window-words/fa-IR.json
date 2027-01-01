@@ -729,5 +729,15 @@
   "Start or stop dictation": "شروع یا توقف دیکته",
   "Dictation could not start.": "دیکته آغاز نشد.",
   "Filter by status": "پالایش بر پایهٔ وضعیت",
-  "Message": "پیام"
+  "Message": "پیام",
+  "Change picture": "تغییر تصویر",
+  "No template matches this search. Try another word, or start with an empty one above.": "هیچ الگویی با این جست‌وجو جور نیست. واژهٔ دیگری را امتحان کنید یا با یک الگوی خالی در بالا شروع کنید.",
+  "Not saved": "ذخیره نشده",
+  "Save your changes first?": "اول تغییرات ذخیره شوند؟",
+  "This document has changes that are not saved yet.": "این سند تغییراتی دارد که هنوز ذخیره نشده‌اند.",
+  "Save and go on": "ذخیره و ادامه",
+  "No spelling dictionary is installed": "هیچ واژه‌نامه املایی نصب نشده است",
+  "Open your email program with a new message": "برنامه ایمیل خود را با یک پیام جدید باز کنید",
+  "Getting ready…": "در حال آماده‌سازی…",
+  "Dictation stopped": "دیکته متوقف شد"
 }

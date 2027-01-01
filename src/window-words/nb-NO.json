@@ -729,5 +729,15 @@
   "Start or stop dictation": "Start eller stopp diktering",
   "Dictation could not start.": "Dikteringen kunne ikke starte.",
   "Filter by status": "Filtrer etter status",
-  "Message": "Melding"
+  "Message": "Melding",
+  "Change picture": "Endre bilde",
+  "No template matches this search. Try another word, or start with an empty one above.": "Ingen mal passer til søket. Prøv et annet ord, eller begynn med en tom ovenfor.",
+  "Not saved": "Ikke lagret",
+  "Save your changes first?": "Vil du lagre endringene først?",
+  "This document has changes that are not saved yet.": "Dette dokumentet har endringer som ikke er lagret ennå.",
+  "Save and go on": "Lagre og fortsett",
+  "No spelling dictionary is installed": "Ingen stavekontrollordbok er installert",
+  "Open your email program with a new message": "Åpne e-postprogrammet med en ny melding",
+  "Getting ready…": "Gjør klar …",
+  "Dictation stopped": "Diktering stoppet"
 }

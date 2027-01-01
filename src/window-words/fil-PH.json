@@ -729,5 +729,15 @@
   "Start or stop dictation": "Simulan o ihinto ang pagdidikta",
   "Dictation could not start.": "Hindi nasimulan ang pagdidikta.",
   "Filter by status": "I-filter ayon sa status",
-  "Message": "Mensahe"
+  "Message": "Mensahe",
+  "Change picture": "Palitan ang larawan",
+  "No template matches this search. Try another word, or start with an empty one above.": "Walang template na tumutugma sa paghahanap na ito. Sumubok ng ibang salita, o magsimula sa walang laman sa itaas.",
+  "Not saved": "Hindi naka-save",
+  "Save your changes first?": "I-save muna ang mga pagbabago mo?",
+  "This document has changes that are not saved yet.": "May mga pagbabago sa dokumentong ito na hindi pa naka-save.",
+  "Save and go on": "I-save at magpatuloy",
+  "No spelling dictionary is installed": "Walang naka-install na diksiyonaryo sa pagbaybay",
+  "Open your email program with a new message": "Buksan ang email program mo na may bagong mensahe",
+  "Getting ready…": "Naghahanda…",
+  "Dictation stopped": "Inihinto ang pagdidikta"
 }

@@ -729,5 +729,15 @@
   "Start or stop dictation": "श्रुतलेखन सुरू करा किंवा थांबवा",
   "Dictation could not start.": "श्रुतलेखन सुरू होऊ शकले नाही.",
   "Filter by status": "स्थितीनुसार फिल्टर करा",
-  "Message": "संदेश"
+  "Message": "संदेश",
+  "Change picture": "चित्र बदला",
+  "No template matches this search. Try another word, or start with an empty one above.": "या शोधाशी कोणताही साचा जुळत नाही. दुसरा शब्द वापरून पहा, किंवा वरील रिकाम्या साच्याने सुरू करा.",
+  "Not saved": "जतन केलेले नाही",
+  "Save your changes first?": "आधी तुमचे बदल जतन करायचे?",
+  "This document has changes that are not saved yet.": "या दस्तऐवजात अजून जतन न केलेले बदल आहेत.",
+  "Save and go on": "जतन करा आणि पुढे जा",
+  "No spelling dictionary is installed": "कोणताही शुद्धलेखन शब्दकोश स्थापित नाही",
+  "Open your email program with a new message": "नवीन संदेशासह तुमचा ईमेल प्रोग्राम उघडा",
+  "Getting ready…": "तयारी सुरू आहे…",
+  "Dictation stopped": "श्रुतलेखन थांबले"
 }

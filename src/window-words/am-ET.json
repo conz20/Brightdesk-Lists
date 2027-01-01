@@ -729,5 +729,15 @@
   "Start or stop dictation": "በድምፅ ማጻፍ ጀምር ወይም አቁም",
   "Dictation could not start.": "በድምፅ ማጻፍ መጀመር አልተቻለም።",
   "Filter by status": "በሁኔታ አጣራ",
-  "Message": "መልእክት"
+  "Message": "መልእክት",
+  "Change picture": "ሥዕል ቀይር",
+  "No template matches this search. Try another word, or start with an empty one above.": "ከዚህ ፍለጋ ጋር የሚዛመድ አብነት የለም። ሌላ ቃል ይሞክሩ፣ ወይም ከላይ ባለው ባዶ ይጀምሩ።",
+  "Not saved": "አልተቀመጠም",
+  "Save your changes first?": "መጀመሪያ ለውጦችዎ ይቀመጡ?",
+  "This document has changes that are not saved yet.": "ይህ ሰነድ ገና ያልተቀመጡ ለውጦች አሉት።",
+  "Save and go on": "አስቀምጥና ቀጥል",
+  "No spelling dictionary is installed": "የፊደል አጻጻፍ መዝገበ-ቃላት አልተጫነም",
+  "Open your email program with a new message": "የኢሜይል ፕሮግራምዎን ከአዲስ መልእክት ጋር ክፈት",
+  "Getting ready…": "በመዘጋጀት ላይ…",
+  "Dictation stopped": "በድምፅ ማጻፍ ቆሟል"
 }

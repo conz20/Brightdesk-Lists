@@ -729,5 +729,15 @@
   "Start or stop dictation": "డిక్టేషన్ ప్రారంభించండి లేదా ఆపండి",
   "Dictation could not start.": "డిక్టేషన్ ప్రారంభం కాలేదు.",
   "Filter by status": "స్థితి ద్వారా ఫిల్టర్ చేయి",
-  "Message": "సందేశం"
+  "Message": "సందేశం",
+  "Change picture": "చిత్రాన్ని మార్చండి",
+  "No template matches this search. Try another word, or start with an empty one above.": "ఈ శోధనకు ఏ టెంప్లేట్ సరిపోలలేదు. మరొక పదాన్ని ప్రయత్నించండి, లేదా పైన ఉన్న ఖాళీ దానితో ప్రారంభించండి.",
+  "Not saved": "సేవ్ చేయలేదు",
+  "Save your changes first?": "ముందుగా మీ మార్పులను సేవ్ చేయాలా?",
+  "This document has changes that are not saved yet.": "ఈ పత్రంలో ఇంకా సేవ్ చేయని మార్పులు ఉన్నాయి.",
+  "Save and go on": "సేవ్ చేసి కొనసాగించు",
+  "No spelling dictionary is installed": "స్పెల్లింగ్ నిఘంటువు ఏదీ ఇన్‌స్టాల్ చేయబడలేదు",
+  "Open your email program with a new message": "కొత్త సందేశంతో మీ ఇమెయిల్ ప్రోగ్రామ్‌ను తెరువు",
+  "Getting ready…": "సిద్ధమవుతోంది…",
+  "Dictation stopped": "డిక్టేషన్ ఆగింది"
 }

@@ -729,5 +729,15 @@
   "Start or stop dictation": "Diktálás indítása vagy leállítása",
   "Dictation could not start.": "A diktálást nem sikerült elindítani.",
   "Filter by status": "Szűrés állapot szerint",
-  "Message": "Üzenet"
+  "Message": "Üzenet",
+  "Change picture": "Kép módosítása",
+  "No template matches this search. Try another word, or start with an empty one above.": "Egyetlen sablon sem felel meg a keresésnek. Próbáljon másik szót, vagy kezdjen fent egy üressel.",
+  "Not saved": "Nincs mentve",
+  "Save your changes first?": "Menti előbb a módosításokat?",
+  "This document has changes that are not saved yet.": "A dokumentumban még nem mentett módosítások vannak.",
+  "Save and go on": "Mentés és folytatás",
+  "No spelling dictionary is installed": "Nincs telepítve helyesírási szótár",
+  "Open your email program with a new message": "Az e-mail-program megnyitása új üzenettel",
+  "Getting ready…": "Előkészítés…",
+  "Dictation stopped": "Diktálás leállítva"
 }

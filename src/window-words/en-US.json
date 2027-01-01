@@ -729,5 +729,15 @@
   "Start or stop dictation": "Start or stop dictation",
   "Dictation could not start.": "Dictation could not start.",
   "Filter by status": "Filter by status",
-  "Message": "Message"
+  "Message": "Message",
+  "Change picture": "Change picture",
+  "No template matches this search. Try another word, or start with an empty one above.": "No template matches this search. Try another word, or start with an empty one above.",
+  "Not saved": "Not saved",
+  "Save your changes first?": "Save your changes first?",
+  "This document has changes that are not saved yet.": "This document has changes that are not saved yet.",
+  "Save and go on": "Save and go on",
+  "No spelling dictionary is installed": "No spelling dictionary is installed",
+  "Open your email program with a new message": "Open your email program with a new message",
+  "Getting ready…": "Getting ready…",
+  "Dictation stopped": "Dictation stopped"
 }

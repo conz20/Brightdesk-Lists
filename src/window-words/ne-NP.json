@@ -729,5 +729,15 @@
   "Start or stop dictation": "बोलेर लेखाउन सुरु वा बन्द गर्नुहोस्",
   "Dictation could not start.": "बोलेर लेखाउन सुरु हुन सकेन।",
   "Filter by status": "स्थितिअनुसार फिल्टर गर्नुहोस्",
-  "Message": "सन्देश"
+  "Message": "सन्देश",
+  "Change picture": "चित्र परिवर्तन गर्नुहोस्",
+  "No template matches this search. Try another word, or start with an empty one above.": "यो खोजीसँग कुनै टेम्प्लेट मिल्दैन। अर्को शब्द प्रयास गर्नुहोस्, वा माथिको खालीबाट सुरु गर्नुहोस्।",
+  "Not saved": "सुरक्षित गरिएको छैन",
+  "Save your changes first?": "पहिले आफ्ना परिवर्तनहरू सुरक्षित गर्ने?",
+  "This document has changes that are not saved yet.": "यो कागजातमा अझै सुरक्षित नगरिएका परिवर्तनहरू छन्।",
+  "Save and go on": "सुरक्षित गरेर अगाडि बढ्नुहोस्",
+  "No spelling dictionary is installed": "कुनै हिज्जे शब्दकोश स्थापना गरिएको छैन",
+  "Open your email program with a new message": "नयाँ सन्देशसहित आफ्नो इमेल प्रोग्राम खोल्नुहोस्",
+  "Getting ready…": "तयारी हुँदै छ…",
+  "Dictation stopped": "बोलेर लेखाउन रोकियो"
 }

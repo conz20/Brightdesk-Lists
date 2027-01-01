@@ -729,5 +729,15 @@
   "Start or stop dictation": "Mulakan atau hentikan imlak",
   "Dictation could not start.": "Imlak tidak dapat dimulakan.",
   "Filter by status": "Tapis mengikut status",
-  "Message": "Mesej"
+  "Message": "Mesej",
+  "Change picture": "Ubah gambar",
+  "No template matches this search. Try another word, or start with an empty one above.": "Tiada templat sepadan dengan carian ini. Cuba perkataan lain, atau mulakan dengan yang kosong di atas.",
+  "Not saved": "Belum disimpan",
+  "Save your changes first?": "Simpan perubahan anda dahulu?",
+  "This document has changes that are not saved yet.": "Dokumen ini mempunyai perubahan yang belum disimpan.",
+  "Save and go on": "Simpan dan teruskan",
+  "No spelling dictionary is installed": "Tiada kamus ejaan dipasang",
+  "Open your email program with a new message": "Buka program e-mel anda dengan mesej baharu",
+  "Getting ready…": "Sedang bersedia…",
+  "Dictation stopped": "Imlak dihentikan"
 }

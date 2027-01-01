@@ -729,5 +729,15 @@
   "Start or stop dictation": "Malite ma ọ bụ kwụsị ọgụgụ olu",
   "Dictation could not start.": "Ọgụgụ olu enweghị ike ịmalite.",
   "Filter by status": "Zachaa site n'ọnọdụ",
-  "Message": "Ozi"
+  "Message": "Ozi",
+  "Change picture": "Gbanwee foto",
+  "No template matches this search. Try another word, or start with an empty one above.": "Enweghị ndebiri dabara na ọchụchọ a. Nwalee okwu ọzọ, ma ọ bụ were nke efu dị n’elu malite.",
+  "Not saved": "Echekwabeghị",
+  "Save your changes first?": "Ị ga-ebu ụzọ chekwaa mgbanwe gị?",
+  "This document has changes that are not saved yet.": "Akwụkwọ a nwere mgbanwe echekwabeghị.",
+  "Save and go on": "Chekwaa ma gaa n'ihu",
+  "No spelling dictionary is installed": "Awụnyeghị akwụkwọ ọkọwa okwu mkpoputa ọ bụla",
+  "Open your email program with a new message": "Mepee mmemme email gị ya na ozi ọhụrụ",
+  "Getting ready…": "Na-akwadebe…",
+  "Dictation stopped": "Ọgụgụ olu akwụsịla"
 }

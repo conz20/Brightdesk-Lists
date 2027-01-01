@@ -729,5 +729,15 @@
   "Start or stop dictation": "Anza au simamisha imla",
   "Dictation could not start.": "Imla haikuweza kuanza.",
   "Filter by status": "Chuja kwa hali",
-  "Message": "Ujumbe"
+  "Message": "Ujumbe",
+  "Change picture": "Badilisha picha",
+  "No template matches this search. Try another word, or start with an empty one above.": "Hakuna kiolezo kinacholingana na utafutaji huu. Jaribu neno lingine, au anza na kilicho tupu hapo juu.",
+  "Not saved": "Haijahifadhiwa",
+  "Save your changes first?": "Ungependa kuhifadhi mabadiliko yako kwanza?",
+  "This document has changes that are not saved yet.": "Hati hii ina mabadiliko ambayo bado hayajahifadhiwa.",
+  "Save and go on": "Hifadhi na uendelee",
+  "No spelling dictionary is installed": "Hakuna kamusi ya tahajia iliyosakinishwa",
+  "Open your email program with a new message": "Fungua programu yako ya barua pepe ikiwa na ujumbe mpya",
+  "Getting ready…": "Inatayarisha…",
+  "Dictation stopped": "Imla imesimama"
 }

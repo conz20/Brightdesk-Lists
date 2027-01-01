@@ -729,5 +729,15 @@
   "Start or stop dictation": "ਬੋਲ ਕੇ ਲਿਖਵਾਉਣਾ ਸ਼ੁਰੂ ਜਾਂ ਬੰਦ ਕਰੋ",
   "Dictation could not start.": "ਬੋਲ ਕੇ ਲਿਖਵਾਉਣਾ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ।",
   "Filter by status": "ਸਥਿਤੀ ਅਨੁਸਾਰ ਫ਼ਿਲਟਰ ਕਰੋ",
-  "Message": "ਸੁਨੇਹਾ"
+  "Message": "ਸੁਨੇਹਾ",
+  "Change picture": "ਤਸਵੀਰ ਬਦਲੋ",
+  "No template matches this search. Try another word, or start with an empty one above.": "ਕੋਈ ਟੈਂਪਲੇਟ ਇਸ ਖੋਜ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ। ਕੋਈ ਹੋਰ ਸ਼ਬਦ ਅਜ਼ਮਾਓ, ਜਾਂ ਉੱਪਰਲੇ ਖਾਲੀ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ।",
+  "Not saved": "ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ",
+  "Save your changes first?": "ਪਹਿਲਾਂ ਆਪਣੀਆਂ ਤਬਦੀਲੀਆਂ ਸੰਭਾਲਣੀਆਂ ਹਨ?",
+  "This document has changes that are not saved yet.": "ਇਸ ਦਸਤਾਵੇਜ਼ ਵਿੱਚ ਅਜਿਹੀਆਂ ਤਬਦੀਲੀਆਂ ਹਨ ਜੋ ਹਾਲੇ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਗਈਆਂ।",
+  "Save and go on": "ਸੰਭਾਲੋ ਅਤੇ ਅੱਗੇ ਵਧੋ",
+  "No spelling dictionary is installed": "ਕੋਈ ਸ਼ਬਦ-ਜੋੜ ਸ਼ਬਦਕੋਸ਼ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ",
+  "Open your email program with a new message": "ਨਵੇਂ ਸੁਨੇਹੇ ਨਾਲ ਆਪਣਾ ਈਮੇਲ ਪ੍ਰੋਗਰਾਮ ਖੋਲ੍ਹੋ",
+  "Getting ready…": "ਤਿਆਰੀ ਹੋ ਰਹੀ ਹੈ…",
+  "Dictation stopped": "ਬੋਲ ਕੇ ਲਿਖਵਾਉਣਾ ਬੰਦ ਹੋਇਆ"
 }

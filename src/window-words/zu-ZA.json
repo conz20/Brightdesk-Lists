@@ -729,5 +729,15 @@
   "Start or stop dictation": "Qala noma umise ukubhalisa ngezwi",
   "Dictation could not start.": "Ukubhalisa ngezwi akukwazanga ukuqala.",
   "Filter by status": "Hlunga ngesimo",
-  "Message": "Umlayezo"
+  "Message": "Umlayezo",
+  "Change picture": "Shintsha isithombe",
+  "No template matches this search. Try another word, or start with an empty one above.": "Asikho isifanekiso esifana nalolu sesho. Zama elinye igama, noma uqale ngesingenalutho ngenhla.",
+  "Not saved": "Akulondoloziwe",
+  "Save your changes first?": "Ulondoloze izinguquko zakho kuqala?",
+  "This document has changes that are not saved yet.": "Le dokhumenti inezinguquko ezingakalondolozwa.",
+  "Save and go on": "Londoloza uqhubeke",
+  "No spelling dictionary is installed": "Asikho isichazamazwi sokupela esifakiwe",
+  "Open your email program with a new message": "Vula uhlelo lwakho lwe-imeyili nomlayezo omusha",
+  "Getting ready…": "Iyalungiselela…",
+  "Dictation stopped": "Ukubhalisa ngezwi kumisiwe"
 }

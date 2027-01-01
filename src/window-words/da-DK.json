@@ -729,5 +729,15 @@
   "Start or stop dictation": "Start eller stop diktering",
   "Dictation could not start.": "Diktering kunne ikke startes.",
   "Filter by status": "Filtrer efter status",
-  "Message": "Meddelelse"
+  "Message": "Meddelelse",
+  "Change picture": "Skift billede",
+  "No template matches this search. Try another word, or start with an empty one above.": "Ingen skabelon passer til søgningen. Prøv et andet ord, eller begynd med en tom ovenfor.",
+  "Not saved": "Ikke gemt",
+  "Save your changes first?": "Vil du gemme dine ændringer først?",
+  "This document has changes that are not saved yet.": "Dette dokument har ændringer, der endnu ikke er gemt.",
+  "Save and go on": "Gem og fortsæt",
+  "No spelling dictionary is installed": "Der er ikke installeret nogen stavekontrolordbog",
+  "Open your email program with a new message": "Åbn dit mailprogram med en ny besked",
+  "Getting ready…": "Gør klar…",
+  "Dictation stopped": "Diktering stoppet"
 }

@@ -729,5 +729,15 @@
   "Start or stop dictation": "התחלה או הפסקה של ההכתבה",
   "Dictation could not start.": "לא ניתן היה להתחיל את ההכתבה.",
   "Filter by status": "סינון לפי סטטוס",
-  "Message": "הודעה"
+  "Message": "הודעה",
+  "Change picture": "החלפת תמונה",
+  "No template matches this search. Try another word, or start with an empty one above.": "אין תבנית שמתאימה לחיפוש. נסו מילה אחרת, או התחילו עם תבנית ריקה למעלה.",
+  "Not saved": "לא נשמר",
+  "Save your changes first?": "לשמור קודם את השינויים?",
+  "This document has changes that are not saved yet.": "במסמך הזה יש שינויים שעדיין לא נשמרו.",
+  "Save and go on": "שמירה והמשך",
+  "No spelling dictionary is installed": "לא מותקן מילון איות",
+  "Open your email program with a new message": "פתיחת תוכנת הדוא״ל עם הודעה חדשה",
+  "Getting ready…": "בהכנה…",
+  "Dictation stopped": "ההכתבה הופסקה"
 }

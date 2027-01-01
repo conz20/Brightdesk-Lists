@@ -729,5 +729,15 @@
   "Start or stop dictation": "Dicteren starten of stoppen",
   "Dictation could not start.": "Dicteren kon niet worden gestart.",
   "Filter by status": "Filteren op status",
-  "Message": "Bericht"
+  "Message": "Bericht",
+  "Change picture": "Afbeelding wijzigen",
+  "No template matches this search. Try another word, or start with an empty one above.": "Geen sjabloon past bij deze zoekopdracht. Probeer een ander woord, of begin hierboven met een leeg sjabloon.",
+  "Not saved": "Niet opgeslagen",
+  "Save your changes first?": "Eerst uw wijzigingen opslaan?",
+  "This document has changes that are not saved yet.": "Dit document bevat wijzigingen die nog niet zijn opgeslagen.",
+  "Save and go on": "Opslaan en doorgaan",
+  "No spelling dictionary is installed": "Er is geen spellingwoordenboek geïnstalleerd",
+  "Open your email program with a new message": "Open je e-mailprogramma met een nieuw bericht",
+  "Getting ready…": "Voorbereiden…",
+  "Dictation stopped": "Dicteren gestopt"
 }

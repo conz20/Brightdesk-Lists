@@ -729,5 +729,15 @@
   "Start or stop dictation": "Dikteyi başlat veya durdur",
   "Dictation could not start.": "Dikte başlatılamadı.",
   "Filter by status": "Duruma göre filtrele",
-  "Message": "İleti"
+  "Message": "İleti",
+  "Change picture": "Resmi değiştir",
+  "No template matches this search. Try another word, or start with an empty one above.": "Bu aramayla eşleşen şablon yok. Başka bir sözcük deneyin veya yukarıdaki boş olanla başlayın.",
+  "Not saved": "Kaydedilmedi",
+  "Save your changes first?": "Önce değişiklikleriniz kaydedilsin mi?",
+  "This document has changes that are not saved yet.": "Bu belgede henüz kaydedilmemiş değişiklikler var.",
+  "Save and go on": "Kaydet ve devam et",
+  "No spelling dictionary is installed": "Yüklü yazım sözlüğü yok",
+  "Open your email program with a new message": "E-posta programınızı yeni bir iletiyle açın",
+  "Getting ready…": "Hazırlanıyor…",
+  "Dictation stopped": "Dikte durduruldu"
 }
