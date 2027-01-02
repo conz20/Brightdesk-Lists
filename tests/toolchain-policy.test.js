@@ -21,8 +21,8 @@ test('Node.js LTS is pinned consistently across manifests, setup files and CI', 
 });
 
 test('Rust and GitHub Actions pins use the reviewed current versions', () => {
-  assert.ok(read('rust-toolchain.toml').includes('channel="1.100.1"'));
-  assert.ok(workflow.includes('toolchain: 1.100.1'));
+  assert.ok(read('rust-toolchain.toml').includes('channel="1.101.0"'));
+  assert.ok(workflow.includes('toolchain: 1.101.0'));
   assert.ok(workflow.includes('actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'));
   assert.ok(workflow.includes('actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'));
   assert.ok(!workflow.includes('self-hosted'));
