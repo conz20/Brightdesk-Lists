@@ -171,7 +171,7 @@ These are configured build targets, not confirmation that a package has passed i
 - **More keyboard shortcuts**: email the list, F12 for Save as or export, Ctrl+W to close, and Alt+` to start dictation.
 - Email your work as text, or save a PDF to attach. Lists opens your own email program; you choose who it goes to and press Send.
 - **Updates wait for you.** Lists never downloads or installs an update by itself. Choose **Download update**, then **Restart to install** when you are ready. Without internet only the update check stops; your lists keep working.
-- Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
+- Choose Light, Dark or Use system setting. The same design is used on Windows, macOS and Linux.
 - See items in a Calendar by their first date column, or in a Gallery of cards. Drag an item to another day to change its date, or double-click a day to add an item.
 - The days at the top of the Calendar are shown in the language you chose.
 - The Calendar shows its month in the chosen language, and the column menu, saved views, comments and empty lists are translated too.
