@@ -19,14 +19,14 @@
 
 ## Development toolchain
 
-The project development and validation runtime is **Node.js 26.15.1 LTS**. The Rust native-engine toolchain is **Rust 1.100.1**. The checked-in runtime files, package lock metadata, development container and GitHub Actions quality workflow use these same versions. Routine quality checks run on GitHub-hosted Linux and do not depend on the owner's Mac.
+The project development and validation runtime is **Node.js 26.15.1 LTS**. The Rust native-engine toolchain is **Rust 1.101.0**. The checked-in runtime files, package lock metadata, development container and GitHub Actions quality workflow use these same versions. Routine quality checks run on GitHub-hosted Linux and do not depend on the owner's Mac.
 
 ## Desktop implementation
 
 This repository contains the desktop source for Brightdesk Lists. Electron hosts the desktop interface, the product module is maintained in `src/lists-service.js`, and the professional visual system is loaded from `src/design-system.css`. The image above is a vector drawing of the real window.
 
 - **Installed-program check matches the terms change**: the Windows and macOS installer check no longer waits for an in-product Terms screen, because those installers already ask for agreement; Linux still does. `tests/installed-check-terms.test.js` keeps the check in step with `src/installer-terms-policy.js`.
-- The ribbon always fits the window: when it is narrow, small buttons keep only their icons (their names stay as tips), then whole groups fold into one button that opens them.
+- The ribbon always fits the window: when it is narrow, small buttons keep only their icons (their names stay as tips), then whole groups fold into one button that opens them. It does this as soon as the ribbon is drawn, so the page under it stays still and a click lands where it was aimed.
 - [Desktop interface](src/index.html)
 - [Brightdesk Lists feature module](src/lists-service.js)
 - [Brightdesk visual system](src/design-system.css)
@@ -133,6 +133,8 @@ These are configured build targets, not confirmation that a package has passed i
 
 - Work in the Lists window: one command row, your lists at the side, coloured choices, and a side pane for adding and changing items. Switch between All items and a Board you can drag cards across.
 - A new item starts with the first choice in each Choice column, so it can be saved straight away. Lists can be saved as a CSV file.
+- **Settings in one place**: **File, Options** shows every setting as groups of pages with a picture, and **Search settings** finds any of them by its name in your language or in English. Cmd+comma on a Mac and Ctrl+comma on Windows and Linux open it too.
+- **Ribbon and toolbar**: under File, Options, **Ribbon** shows everything on the ribbon. An arrow opens each group, and every button has the same picture as on the ribbon. **Quick Access Toolbar** is the same list: a tick puts a button in the title bar, up to 12 of them, and without the tick it is gone. Nothing moves out of its group. The three dots in the title bar go straight there. The choices are kept on this computer.
 - Turn AutoSave on or off at the top left. When it is off, changes wait for Save, the title bar shows "Not saved", and closing asks whether to save.
 - Undo and Redo take back any change, one step at a time.
 - Dictate in 19 languages into any text box, and choose the language in the dictation bar. Speech becomes text on this computer, with no internet, and no sound is kept. Accuracy differs between languages. If unclear sound makes the speech files repeat themselves, the repeat is typed once.
@@ -171,6 +173,8 @@ These are configured build targets, not confirmation that a package has passed i
 - **Updates wait for you.** Lists never downloads or installs an update by itself. Choose **Download update**, then **Restart to install** when you are ready. Without internet only the update check stops; your lists keep working.
 - Choose Light, Dark or Match my computer. The same design is used on Windows, macOS and Linux.
 - See items in a Calendar by their first date column, or in a Gallery of cards. Drag an item to another day to change its date, or double-click a day to add an item.
+- The days at the top of the Calendar are shown in the language you chose.
+- The Calendar shows its month in the chosen language, and the column menu, saved views, comments and empty lists are translated too.
 - Choose a column heading to sort by it or to group items by it.
 - Choose Edit in grid view to change many items in place, then Exit grid view when you have finished.
 
@@ -215,6 +219,7 @@ Press F1 (Fn+F1 on a Mac) to see this list while you work.
 | Save | Cmd+S | Ctrl+S | Ctrl+S |
 | Open a file | Cmd+O | Ctrl+O | Ctrl+O |
 | Print | Cmd+P | Ctrl+P | Ctrl+P |
+| Options | Cmd+, | Ctrl+, | Ctrl+, |
 | Undo | Cmd+Z | Ctrl+Z | Ctrl+Z |
 | Redo | Cmd+Y | Ctrl+Y | Ctrl+Y |
 | Cut | Cmd+X | Ctrl+X | Ctrl+X |
@@ -275,7 +280,7 @@ The test job of `desktop-installers.yml` installs the locked dependencies with `
 
 ### Brightdesk Lists on a Mac
 
-The Mac installers are offered to customers once Apple has approved them and one has opened with no warning on a real Mac. Nobody is asked to change a security setting. macOS asks once for the microphone the first time you dictate.
+The Mac installers are offered to customers once Apple has approved them and one has opened with no warning on a real Mac. Nobody is asked to change a security setting. macOS asks once for the microphone the first time you dictate. The last screen of the Mac installer appears in the language your Mac uses; any language Brightdesk Lists does not offer shows English.
 
 A check for updates sends nothing about you, your work or your computer: `tests/update-privacy.test.js` checks this.
 
@@ -291,7 +296,7 @@ MIT does not grant a general right to present a modified build as an official Br
 
 ## Current desktop runtime
 
-The desktop application uses Electron **45.8.2** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.15.1 LTS**; repositories with the shared native engine also use Rust **1.100.1**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application. Word import previews use Mammoth **1.13.1**. Word export uses the docx library **9.18.0**.
+The desktop application uses Electron **45.8.3** (stable) and electron-builder **26.18.1**. Development and CI use Node.js **26.15.1 LTS**; repositories with the shared native engine also use Rust **1.101.0**. Electron bundles Node.js **24.24.0** internally, separate from the development runtime. Customers do not need Node.js or Rust installed to use the desktop application. Word import previews use Mammoth **1.13.1**. Word export uses the docx library **9.18.0**.
 
 ## Dependency security
 
@@ -315,11 +320,13 @@ Saving and exporting never write into the old file. `src/safe-save.js` writes a 
 
 On Windows and Linux, Electron's built-in spell checker used to download dictionaries from a Google server when the program opened. `src/spellcheck-network.js` stops that. English word lists (Australia, Canada, United Kingdom and United States) come with Brightdesk Lists in `src/spelling/` instead, and `src/bundled-spelling.js` puts them where the checker looks. Spelling follows the English of the computer. Windows uses its own list where it has one. macOS uses its own spell checker.
 
-Wrong words are underlined in red while somebody types. A right click in a text box offers up to five corrections, with Cut, Copy and Paste (`src/spelling-menu.js`). There is no "add to dictionary" yet. There are also lists for French, German, Spanish, Italian, Russian, Turkish, Dutch, Swedish, Greek, Persian, Hebrew, Romanian and Danish. Windows checks other languages where it has them. Linux does not. `tests/spelling.e2e.test.js` checks this in the real program, with the offline checks.
+Wrong words are underlined in red while somebody types. A right click in a text box offers up to five corrections, with Cut, Copy and Paste (`src/spelling-menu.js`). There is no "add to dictionary" yet. There are also lists for French, German, Spanish, Italian, Russian, Turkish, Dutch, Swedish, Greek, Persian, Hebrew, Romanian, Danish, Czech, Indonesian, Korean, Norwegian, Polish, Brazilian Portuguese, Slovak, Ukrainian and Vietnamese. Windows checks other languages where it has them. Linux does not. `tests/spelling.e2e.test.js` checks this in the real program, with the offline checks.
 
-The word lists are the files Electron publishes with version 45.8.2 (`src/spelling/files.json` has their SHA-256). The English ones are made from SCOWL. Their licences are beside them.
+The word lists are the files Electron publishes with version 45.8.3 (`src/spelling/files.json` has their SHA-256). The English ones are made from SCOWL. Their licences are beside them.
 
-The lists for French, Italian, Russian, Dutch, Swedish, Persian and Romanian are also the files Electron publishes. Those for German, Spanish, Turkish, Greek, Hebrew and Danish are made from the makers' own files with Chromium's converter. `src/spelling/more-languages.json` has their SHA-256 and licences, `README-more-languages.txt` has the notes of their makers, and the source files are in Brightdesk-Localization. `src/more-spelling.js` puts a list where the checker looks when its language is chosen.
+The lists for French, Italian, Russian, Dutch, Swedish, Persian and Romanian are also the files Electron publishes. Those for German, Spanish, Turkish, Greek, Hebrew and Danish are made from the makers' own files with Chromium's converter, and so are those for Czech, Indonesian, Korean, Norwegian, Polish, Brazilian Portuguese, Slovak, Ukrainian and Vietnamese, from the packages of Ubuntu 24.04. `src/spelling/more-languages.json` has their SHA-256 and licences, `README-more-languages.txt` has the notes of their makers, and the source files are in Brightdesk-Localization. `src/more-spelling.js` puts a list where the checker looks when its language is chosen.
+
+Arabic, Filipino, Finnish, Hungarian, Malay and Urdu are checked by `src/own-spelling.js` on Windows and Linux, because the built-in checker has no good list for them. It runs Hunspell, the engine LibreOffice and Firefox use, in a thread of its own on this computer. `src/own-spelling/` has the engine, the lists and their licences, and each file's SHA-256 is checked before use. With these, 37 of the 60 languages have spelling.
 
 ### Saved work after a sudden stop
 
@@ -328,6 +335,16 @@ The lists for French, Italian, Russian, Dutch, Swedish, Persian and Romanian are
 ### Linux installer names
 
 Linux builds are named `…-x86_64.AppImage` and `…-amd64.deb`. The installer check and the in-product download expected `x64`, which is never produced, so the check failed and the download address was wrong. Both now use the real names.
+
+### A window that stops
+
+If the Lists window stops working, `src/frame/window-recovery.js` says so and offers **Restart** and **Close**. Before this, the window stayed blank without a word. Restart opens the window again with the saved work. Changes that had not been saved, with AutoSave off, may be lost, and the message says so. After three stops within two minutes, it also says what else to try. The message is in the language chosen for the menus, and in English if those words cannot be read. Nothing is sent anywhere.
+
+`tests/window-recovery.e2e.test.js` stops the real window by force and looks for the saved work afterwards. It runs with the offline acceptance tests.
+
+When a save fails, closing the window says so and keeps it open until the work is saved or the person chooses otherwise. The question is in the language chosen for the menus.
+
+Saved work that cannot be read is never written over. Brightdesk Lists keeps the damaged copy on this computer, starts without it, says so in the chosen language and offers to save the copy as a file. The next damaged copy takes its place.
 
 ### Language files after an update
 
@@ -371,6 +388,10 @@ Search first runs in JavaScript. For very large lists (at least 100 records and 
 ### Shared local storage
 
 Lists uses the pinned Brightdesk Common-Libs JSON storage helper from a checked-in local copy at `src/vendor/brightdesk-common-libs/json-storage.js`. The exact upstream commit and Git blob SHA are recorded in `src/vendor/brightdesk-common-libs/UPSTREAM.json`; the helper loads locally before `app.js` and does not fetch a package or connect to the network. Existing `brightdesk-docs-v3`, legacy `brightdesk-docs-v2` and `brightdesk-app-setup-v1` keys remain unchanged. Lists keeps ownership of its document data, save status and recovery behavior.
+
+### Words in every language
+
+The messages about saving, the keyboard shortcuts and dictation are shown in every menu language. They were written by an AI assistant and have not been checked by native speakers. `tests/shared-phrases.test.js` checks that no language lacks one.
 
 ### Readable text
 
@@ -418,17 +439,19 @@ The test runs Lists from its source code.
 
 `tests/installed-acceptance.test.js` proves the stand-in internet catches customer words in an address, a header or the start of a secure connection, and that the Excel file and the interrupted template import behave as the check expects. Brightdesk Lists offers no online language-resource download, and the update check is not yet configured in these builds, so a real update feed failing has not been tested, and the offline-first status stays **In progress**.
 
+The check ends the program at once, like a power cut, and waits until it has really ended. Windows can report an error when a part of the program has just closed by itself; that alone no longer fails the check. `tests/installed-check-clean-up.test.js` proves this, and that a program still running after 15 seconds does fail it.
+
 ## The former Suite
 
-Brightdesk Lists is a product of its own. The former Suite's welcome page, product list and product centre have been removed. If saved settings cannot be read, Lists still opens.
+Brightdesk Lists is a product of its own. The former Suite's welcome page, product list and product centre have been removed. If saved settings cannot be read, Lists still opens. The hidden screens of the other nine products and the code behind them have been removed too. Work that an earlier version saved for them is kept on the computer as it was.
 
 ## While the window opens
 
 Nothing is drawn until the Brightdesk Lists window has started. Before this, the page the window is built from showed for a moment each time the window opened.
 
-## When the Mac checks run
+## When the checks run
 
-The tests run on every change to Brightdesk Lists, on Linux and, for the window and font tests, on Windows too. The Windows and Linux installers and voice parts are built once a day, early in the morning Sydney time, and in runs started by hand. A release always builds its own installers first, and checks them and their voice parts. Building them on every change held all work up for hours, so a fault in an installer can take up to a day to show. The Mac checks run once a day, early in the morning Sydney time, and in every run started by hand, which includes every release. The free GitHub plan has few Mac machines, and running them on every change held all work up for more than a day. A fault that affects only Mac can therefore reach `main` and be found the next morning. The project owner approved this on 28 December 2026.
+Every check runs on every change to Brightdesk Lists, on Windows, on macOS (Apple silicon and an Intel Mac) and on Linux: the tests, and the installers, which are built, installed and used offline, with their voice parts. The same checks also run once a day, early in the morning Sydney time, and in runs started by hand. A release builds and checks its own installers and their voice parts before anything is published. The owner asked for no check to be skipped, so a change can wait longer for GitHub's machines.
 
 ### App folder tests and build output
 
@@ -445,3 +468,4 @@ The build-time `js-yaml` dependency is locked to patched version `4.3.3` to addr
 ## Ready to type in straight away
 
 Brightdesk Lists shows your work before the computer has finished listing its fonts, which can take many seconds. What you type meanwhile stays when the fonts arrive. `tests/slow-start.e2e.test.js` covers it in the real product.
+
