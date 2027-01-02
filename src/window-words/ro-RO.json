@@ -825,5 +825,8 @@
   "none": "niciunul",
   "Customise the ribbon": "Particularizează panglica",
   "Reset": "Resetează",
-  "Customise status bar": "Particularizați bara de stare"
+  "Customise status bar": "Particularizați bara de stare",
+  "{name} could not open your saved work": "{name} nu a putut deschide lucrul salvat",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Nimic nou nu a fost salvat peste el. Reporniți {name} pentru a încerca din nou.",
+  "Open without it": "Deschide fără el"
 }

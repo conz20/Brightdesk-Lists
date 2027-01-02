@@ -825,5 +825,8 @@
   "none": "ஏதுமில்லை",
   "Customise the ribbon": "ரிப்பனைத் தனிப்பயனாக்கு",
   "Reset": "மீட்டமை",
-  "Customise status bar": "நிலைப் பட்டியைத் தனிப்பயனாக்கு"
+  "Customise status bar": "நிலைப் பட்டியைத் தனிப்பயனாக்கு",
+  "{name} could not open your saved work": "{name} உங்கள் சேமித்த பணியைத் திறக்க முடியவில்லை",
+  "Nothing new has been saved over it. Restart {name} to try again.": "அதன் மேல் புதிதாக எதுவும் சேமிக்கப்படவில்லை. மீண்டும் முயல {name} ஐ மறுதொடக்கம் செய்யவும்.",
+  "Open without it": "அது இல்லாமல் திற"
 }

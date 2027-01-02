@@ -825,5 +825,8 @@
   "none": "κανένα",
   "Customise the ribbon": "Προσαρμογή κορδέλας",
   "Reset": "Επαναφορά",
-  "Customise status bar": "Προσαρμογή της γραμμής κατάστασης"
+  "Customise status bar": "Προσαρμογή της γραμμής κατάστασης",
+  "{name} could not open your saved work": "Το {name} δεν μπόρεσε να ανοίξει την αποθηκευμένη εργασία σας",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Δεν αποθηκεύτηκε τίποτα νέο πάνω της. Επανεκκινήστε το {name} για να δοκιμάσετε ξανά.",
+  "Open without it": "Άνοιγμα χωρίς αυτήν"
 }

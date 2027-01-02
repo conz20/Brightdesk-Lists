@@ -825,5 +825,8 @@
   "none": "لا يوجد",
   "Customise the ribbon": "تخصيص الشريط",
   "Reset": "إعادة تعيين",
-  "Customise status bar": "تخصيص شريط الحالة"
+  "Customise status bar": "تخصيص شريط الحالة",
+  "{name} could not open your saved work": "تعذّر على {name} فتح عملك المحفوظ",
+  "Nothing new has been saved over it. Restart {name} to try again.": "لم يُحفظ أي شيء جديد فوقه. أعد تشغيل {name} للمحاولة مرة أخرى.",
+  "Open without it": "فتح بدونه"
 }

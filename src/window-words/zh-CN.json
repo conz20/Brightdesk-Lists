@@ -825,5 +825,8 @@
   "none": "无",
   "Customise the ribbon": "自定义功能区",
   "Reset": "重置",
-  "Customise status bar": "自定义状态栏"
+  "Customise status bar": "自定义状态栏",
+  "{name} could not open your saved work": "{name} 无法打开您保存的工作",
+  "Nothing new has been saved over it. Restart {name} to try again.": "没有新内容覆盖它。请重新启动 {name} 再试一次。",
+  "Open without it": "不带该工作打开"
 }

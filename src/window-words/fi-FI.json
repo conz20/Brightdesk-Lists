@@ -825,5 +825,8 @@
   "none": "ei mitään",
   "Customise the ribbon": "Mukauta valintanauhaa",
   "Reset": "Palauta",
-  "Customise status bar": "Mukauta tilariviä"
+  "Customise status bar": "Mukauta tilariviä",
+  "{name} could not open your saved work": "{name} ei voinut avata tallennettua työtäsi",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Sen päälle ei ole tallennettu mitään uutta. Yritä uudelleen käynnistämällä {name} uudelleen.",
+  "Open without it": "Avaa ilman sitä"
 }

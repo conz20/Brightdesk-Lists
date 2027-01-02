@@ -825,5 +825,8 @@
   "none": "нет",
   "Customise the ribbon": "Настроить ленту",
   "Reset": "Сбросить",
-  "Customise status bar": "Настроить строку состояния"
+  "Customise status bar": "Настроить строку состояния",
+  "{name} could not open your saved work": "{name} не удалось открыть вашу сохранённую работу",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Поверх неё ничего нового не сохранено. Перезапустите {name}, чтобы попробовать ещё раз.",
+  "Open without it": "Открыть без неё"
 }

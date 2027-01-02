@@ -825,5 +825,8 @@
   "none": "কিছুই না",
   "Customise the ribbon": "রিবন কাস্টমাইজ করুন",
   "Reset": "রিসেট",
-  "Customise status bar": "স্ট্যাটাস বার সাজিয়ে নিন"
+  "Customise status bar": "স্ট্যাটাস বার সাজিয়ে নিন",
+  "{name} could not open your saved work": "{name} আপনার সংরক্ষিত কাজ খুলতে পারেনি",
+  "Nothing new has been saved over it. Restart {name} to try again.": "এর ওপর নতুন কিছু সংরক্ষণ করা হয়নি। আবার চেষ্টা করতে {name} পুনরায় চালু করুন।",
+  "Open without it": "এটি ছাড়াই খুলুন"
 }

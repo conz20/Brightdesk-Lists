@@ -825,5 +825,8 @@
   "none": "aucun",
   "Customise the ribbon": "Personnaliser le ruban",
   "Reset": "Réinitialiser",
-  "Customise status bar": "Personnaliser la barre d’état"
+  "Customise status bar": "Personnaliser la barre d’état",
+  "{name} could not open your saved work": "{name} n’a pas pu ouvrir votre travail enregistré",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Rien de nouveau n’a été enregistré par-dessus. Redémarrez {name} pour réessayer.",
+  "Open without it": "Ouvrir sans ce travail"
 }

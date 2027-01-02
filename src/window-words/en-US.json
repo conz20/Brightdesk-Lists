@@ -825,5 +825,8 @@
   "none": "none",
   "Customise the ribbon": "Customize the ribbon",
   "Reset": "Reset",
-  "Customise status bar": "Customize status bar"
+  "Customise status bar": "Customize status bar",
+  "{name} could not open your saved work": "{name} could not open your saved work",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Nothing new has been saved over it. Restart {name} to try again.",
+  "Open without it": "Open without it"
 }

@@ -825,5 +825,8 @@
   "none": "ọ dịghị",
   "Customise the ribbon": "Hazie ribọn",
   "Reset": "Tọgharịa",
-  "Customise status bar": "Hazie ogwe ọnọdụ"
+  "Customise status bar": "Hazie ogwe ọnọdụ",
+  "{name} could not open your saved work": "{name} enweghị ike imepe ọrụ gị echekwara",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Ọ dịghị ihe ọhụrụ echekwara n'elu ya. Malitegharịa {name} ka ị nwaa ọzọ.",
+  "Open without it": "Mepee na-enweghị ya"
 }

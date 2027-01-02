@@ -825,5 +825,8 @@
   "none": "keine",
   "Customise the ribbon": "Menüband anpassen",
   "Reset": "Zurücksetzen",
-  "Customise status bar": "Statusleiste anpassen"
+  "Customise status bar": "Statusleiste anpassen",
+  "{name} could not open your saved work": "{name} konnte Ihre gespeicherte Arbeit nicht öffnen",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Sie wurde nicht überschrieben. Starten Sie {name} neu, um es noch einmal zu versuchen.",
+  "Open without it": "Ohne sie öffnen"
 }

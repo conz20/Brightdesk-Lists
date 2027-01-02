@@ -825,5 +825,8 @@
   "none": "wala",
   "Customise the ribbon": "I-customize ang ribbon",
   "Reset": "I-reset",
-  "Customise status bar": "I-customize ang status bar"
+  "Customise status bar": "I-customize ang status bar",
+  "{name} could not open your saved work": "Hindi mabuksan ng {name} ang na-save mong gawa",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Walang bagong na-save sa ibabaw nito. I-restart ang {name} para subukan ulit.",
+  "Open without it": "Buksan nang wala ito"
 }

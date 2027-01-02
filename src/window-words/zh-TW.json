@@ -825,5 +825,8 @@
   "none": "無",
   "Customise the ribbon": "自訂功能區",
   "Reset": "重設",
-  "Customise status bar": "自訂狀態列"
+  "Customise status bar": "自訂狀態列",
+  "{name} could not open your saved work": "{name} 無法開啟您儲存的工作",
+  "Nothing new has been saved over it. Restart {name} to try again.": "沒有新內容覆蓋它。請重新啟動 {name} 再試一次。",
+  "Open without it": "不含該工作直接開啟"
 }

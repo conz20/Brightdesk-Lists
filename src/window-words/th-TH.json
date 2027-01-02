@@ -825,5 +825,8 @@
   "none": "ไม่มี",
   "Customise the ribbon": "กำหนดริบบอนเอง",
   "Reset": "รีเซ็ต",
-  "Customise status bar": "ปรับแต่งแถบสถานะ"
+  "Customise status bar": "ปรับแต่งแถบสถานะ",
+  "{name} could not open your saved work": "{name} เปิดงานที่คุณบันทึกไว้ไม่ได้",
+  "Nothing new has been saved over it. Restart {name} to try again.": "ไม่มีสิ่งใหม่บันทึกทับงานนั้น เริ่ม {name} ใหม่เพื่อลองอีกครั้ง",
+  "Open without it": "เปิดโดยไม่มีงานนั้น"
 }

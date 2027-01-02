@@ -825,5 +825,8 @@
   "none": "yok",
   "Customise the ribbon": "Şeridi özelleştir",
   "Reset": "Sıfırla",
-  "Customise status bar": "Durum çubuğunu özelleştir"
+  "Customise status bar": "Durum çubuğunu özelleştir",
+  "{name} could not open your saved work": "{name} kayıtlı çalışmanızı açamadı",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Üzerine yeni bir şey kaydedilmedi. Yeniden denemek için {name} programını yeniden başlatın.",
+  "Open without it": "Onsuz aç"
 }

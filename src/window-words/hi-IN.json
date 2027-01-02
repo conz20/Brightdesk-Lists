@@ -825,5 +825,8 @@
   "none": "कोई नहीं",
   "Customise the ribbon": "रिबन अनुकूलित करें",
   "Reset": "रीसेट करें",
-  "Customise status bar": "स्टेटस बार अनुकूलित करें"
+  "Customise status bar": "स्टेटस बार अनुकूलित करें",
+  "{name} could not open your saved work": "{name} आपका सहेजा हुआ काम नहीं खोल सका",
+  "Nothing new has been saved over it. Restart {name} to try again.": "उसके ऊपर कुछ भी नया सहेजा नहीं गया है। फिर से कोशिश करने के लिए {name} को दोबारा शुरू करें।",
+  "Open without it": "उसके बिना खोलें"
 }

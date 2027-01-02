@@ -825,5 +825,8 @@
   "none": "nessuno",
   "Customise the ribbon": "Personalizza la barra multifunzione",
   "Reset": "Ripristina",
-  "Customise status bar": "Personalizza la barra di stato"
+  "Customise status bar": "Personalizza la barra di stato",
+  "{name} could not open your saved work": "{name} non è riuscito ad aprire il lavoro salvato",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Non è stato salvato nulla di nuovo al suo posto. Riavvia {name} per riprovare.",
+  "Open without it": "Apri senza"
 }

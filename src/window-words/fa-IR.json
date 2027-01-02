@@ -825,5 +825,8 @@
   "none": "هیچ",
   "Customise the ribbon": "سفارشی‌سازی نوار",
   "Reset": "بازنشانی",
-  "Customise status bar": "سفارشی کردن نوار وضعیت"
+  "Customise status bar": "سفارشی کردن نوار وضعیت",
+  "{name} could not open your saved work": "{name} نتوانست کار ذخیره‌شدهٔ شما را باز کند",
+  "Nothing new has been saved over it. Restart {name} to try again.": "چیز تازه‌ای روی آن ذخیره نشده است. برای تلاش دوباره، {name} را دوباره راه‌اندازی کنید.",
+  "Open without it": "باز کردن بدون آن"
 }

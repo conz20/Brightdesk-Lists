@@ -825,5 +825,8 @@
   "none": "គ្មាន",
   "Customise the ribbon": "ប្ដូររបារមុខងារតាមចិត្ត",
   "Reset": "កំណត់ឡើងវិញ",
-  "Customise status bar": "ប្ដូររបារស្ថានភាពតាមបំណង"
+  "Customise status bar": "ប្ដូររបារស្ថានភាពតាមបំណង",
+  "{name} could not open your saved work": "{name} មិនអាចបើកការងារដែលអ្នកបានរក្សាទុកទេ",
+  "Nothing new has been saved over it. Restart {name} to try again.": "គ្មានអ្វីថ្មីត្រូវបានរក្សាទុកជាន់លើវាទេ។ ចាប់ផ្ដើម {name} ឡើងវិញ ដើម្បីព្យាយាមម្ដងទៀត។",
+  "Open without it": "បើកដោយគ្មានវា"
 }

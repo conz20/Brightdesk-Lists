@@ -825,5 +825,8 @@
   "none": "없음",
   "Customise the ribbon": "리본 사용자 지정",
   "Reset": "재설정",
-  "Customise status bar": "상태 표시줄 사용자 지정"
+  "Customise status bar": "상태 표시줄 사용자 지정",
+  "{name} could not open your saved work": "{name}에서 저장된 작업을 열 수 없습니다",
+  "Nothing new has been saved over it. Restart {name} to try again.": "새로운 내용으로 덮어쓰지 않았습니다. 다시 시도하려면 {name}을(를) 다시 시작하세요.",
+  "Open without it": "작업 없이 열기"
 }

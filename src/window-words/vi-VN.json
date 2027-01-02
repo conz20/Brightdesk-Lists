@@ -825,5 +825,8 @@
   "none": "không có",
   "Customise the ribbon": "Tùy chỉnh dải băng",
   "Reset": "Đặt lại",
-  "Customise status bar": "Tùy chỉnh thanh trạng thái"
+  "Customise status bar": "Tùy chỉnh thanh trạng thái",
+  "{name} could not open your saved work": "{name} không mở được công việc bạn đã lưu",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Chưa có gì mới được lưu đè lên. Hãy khởi động lại {name} để thử lại.",
+  "Open without it": "Mở mà không có công việc đó"
 }

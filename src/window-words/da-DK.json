@@ -825,5 +825,8 @@
   "none": "ingen",
   "Customise the ribbon": "Tilpas båndet",
   "Reset": "Nulstil",
-  "Customise status bar": "Tilpas statuslinjen"
+  "Customise status bar": "Tilpas statuslinjen",
+  "{name} could not open your saved work": "{name} kunne ikke åbne dit gemte arbejde",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Der er ikke gemt noget nyt oven i det. Genstart {name} for at prøve igen.",
+  "Open without it": "Åbn uden det"
 }

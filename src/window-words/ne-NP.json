@@ -825,5 +825,8 @@
   "none": "कुनै पनि होइन",
   "Customise the ribbon": "रिबन अनुकूलन गर्नुहोस्",
   "Reset": "रिसेट गर्नुहोस्",
-  "Customise status bar": "स्थिति पट्टी अनुकूलन गर्नुहोस्"
+  "Customise status bar": "स्थिति पट्टी अनुकूलन गर्नुहोस्",
+  "{name} could not open your saved work": "{name} ले तपाईंको सुरक्षित गरिएको काम खोल्न सकेन",
+  "Nothing new has been saved over it. Restart {name} to try again.": "त्यसमाथि नयाँ केही पनि सुरक्षित गरिएको छैन। फेरि प्रयास गर्न {name} पुनः सुरु गर्नुहोस्।",
+  "Open without it": "त्यो बिना खोल्नुहोस्"
 }

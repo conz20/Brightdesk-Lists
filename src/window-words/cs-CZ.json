@@ -825,5 +825,8 @@
   "none": "žádné",
   "Customise the ribbon": "Přizpůsobit pás karet",
   "Reset": "Obnovit",
-  "Customise status bar": "Přizpůsobit stavový řádek"
+  "Customise status bar": "Přizpůsobit stavový řádek",
+  "{name} could not open your saved work": "{name} nemůže otevřít vaši uloženou práci",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Nic nového ji nepřepsalo. Restartujte {name} a zkuste to znovu.",
+  "Open without it": "Otevřít bez ní"
 }

@@ -825,5 +825,8 @@
   "none": "brak",
   "Customise the ribbon": "Dostosuj wstążkę",
   "Reset": "Przywróć",
-  "Customise status bar": "Dostosuj pasek stanu"
+  "Customise status bar": "Dostosuj pasek stanu",
+  "{name} could not open your saved work": "{name} nie może otworzyć zapisanej pracy",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Nic nowego jej nie nadpisało. Uruchom {name} ponownie, aby spróbować jeszcze raz.",
+  "Open without it": "Otwórz bez niej"
 }

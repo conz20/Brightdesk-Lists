@@ -825,5 +825,8 @@
   "none": "hakuna",
   "Customise the ribbon": "Badilisha utepe upendavyo",
   "Reset": "Weka upya",
-  "Customise status bar": "Geuza upau wa hali kukufaa"
+  "Customise status bar": "Geuza upau wa hali kukufaa",
+  "{name} could not open your saved work": "{name} haikuweza kufungua kazi yako iliyohifadhiwa",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Hakuna kitu kipya kilichohifadhiwa juu yake. Anzisha upya {name} ili ujaribu tena.",
+  "Open without it": "Fungua bila hiyo"
 }

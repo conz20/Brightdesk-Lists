@@ -825,5 +825,8 @@
   "none": "inget",
   "Customise the ribbon": "Anpassa menyfliksområdet",
   "Reset": "Återställ",
-  "Customise status bar": "Anpassa statusfältet"
+  "Customise status bar": "Anpassa statusfältet",
+  "{name} could not open your saved work": "{name} kunde inte öppna ditt sparade arbete",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Inget nytt har sparats över det. Starta om {name} för att försöka igen.",
+  "Open without it": "Öppna utan det"
 }

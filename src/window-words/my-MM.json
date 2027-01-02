@@ -825,5 +825,8 @@
   "none": "မရှိ",
   "Customise the ribbon": "ဖဲကြိုးကို စိတ်ကြိုက်ပြင်ရန်",
   "Reset": "ပြန်လည်သတ်မှတ်ရန်",
-  "Customise status bar": "အခြေအနေဘားကို စိတ်ကြိုက်ပြင်ရန်"
+  "Customise status bar": "အခြေအနေဘားကို စိတ်ကြိုက်ပြင်ရန်",
+  "{name} could not open your saved work": "{name} သည် သင်သိမ်းထားသော အလုပ်ကို ဖွင့်၍မရပါ",
+  "Nothing new has been saved over it. Restart {name} to try again.": "၎င်းအပေါ်တွင် အသစ်တစ်ခုမျှ ထပ်မသိမ်းထားပါ။ ထပ်စမ်းကြည့်ရန် {name} ကို ပြန်စပါ။",
+  "Open without it": "၎င်းမပါဘဲ ဖွင့်ရန်"
 }

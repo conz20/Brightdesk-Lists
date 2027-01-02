@@ -825,5 +825,8 @@
   "none": "ninguno",
   "Customise the ribbon": "Personalizar la cinta",
   "Reset": "Restablecer",
-  "Customise status bar": "Personalizar la barra de estado"
+  "Customise status bar": "Personalizar la barra de estado",
+  "{name} could not open your saved work": "{name} no pudo abrir su trabajo guardado",
+  "Nothing new has been saved over it. Restart {name} to try again.": "No se ha guardado nada nuevo encima. Reinicie {name} para intentarlo de nuevo.",
+  "Open without it": "Abrir sin él"
 }

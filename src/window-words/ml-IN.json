@@ -825,5 +825,8 @@
   "none": "ഒന്നുമില്ല",
   "Customise the ribbon": "റിബൺ ഇഷ്ടാനുസൃതമാക്കുക",
   "Reset": "പുനഃസജ്ജമാക്കുക",
-  "Customise status bar": "സ്റ്റാറ്റസ് ബാർ ക്രമീകരിക്കുക"
+  "Customise status bar": "സ്റ്റാറ്റസ് ബാർ ക്രമീകരിക്കുക",
+  "{name} could not open your saved work": "{name} നിങ്ങളുടെ സംരക്ഷിച്ച ജോലി തുറക്കാനായില്ല",
+  "Nothing new has been saved over it. Restart {name} to try again.": "അതിനു മുകളിൽ പുതിയതൊന്നും സംരക്ഷിച്ചിട്ടില്ല. വീണ്ടും ശ്രമിക്കാൻ {name} പുനരാരംഭിക്കുക.",
+  "Open without it": "അതില്ലാതെ തുറക്കുക"
 }

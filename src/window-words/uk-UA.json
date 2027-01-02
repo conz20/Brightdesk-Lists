@@ -825,5 +825,8 @@
   "none": "немає",
   "Customise the ribbon": "Налаштувати стрічку",
   "Reset": "Скинути",
-  "Customise status bar": "Налаштувати рядок стану"
+  "Customise status bar": "Налаштувати рядок стану",
+  "{name} could not open your saved work": "{name} не вдалося відкрити вашу збережену роботу",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Поверх неї нічого нового не збережено. Перезапустіть {name}, щоб спробувати ще раз.",
+  "Open without it": "Відкрити без неї"
 }

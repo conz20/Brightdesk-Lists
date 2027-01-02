@@ -825,5 +825,8 @@
   "none": "ਕੋਈ ਨਹੀਂ",
   "Customise the ribbon": "ਰਿਬਨ ਕਸਟਮਾਈਜ਼ ਕਰੋ",
   "Reset": "ਰੀਸੈੱਟ ਕਰੋ",
-  "Customise status bar": "ਸਥਿਤੀ ਪੱਟੀ ਅਨੁਕੂਲ ਬਣਾਓ"
+  "Customise status bar": "ਸਥਿਤੀ ਪੱਟੀ ਅਨੁਕੂਲ ਬਣਾਓ",
+  "{name} could not open your saved work": "{name} ਤੁਹਾਡਾ ਸੰਭਾਲਿਆ ਕੰਮ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਿਆ",
+  "Nothing new has been saved over it. Restart {name} to try again.": "ਇਸ ਦੇ ਉੱਪਰ ਕੁਝ ਵੀ ਨਵਾਂ ਨਹੀਂ ਸੰਭਾਲਿਆ ਗਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ {name} ਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰੋ।",
+  "Open without it": "ਇਸ ਤੋਂ ਬਿਨਾਂ ਖੋਲ੍ਹੋ"
 }

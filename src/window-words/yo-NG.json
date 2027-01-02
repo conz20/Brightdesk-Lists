@@ -825,5 +825,8 @@
   "none": "kò sí",
   "Customise the ribbon": "Ṣe rìbọ́ọ̀nù bí o ṣe fẹ́",
   "Reset": "Tún ṣètò",
-  "Customise status bar": "Ṣe àtúnṣe ọ̀pá ipò"
+  "Customise status bar": "Ṣe àtúnṣe ọ̀pá ipò",
+  "{name} could not open your saved work": "{name} kò lè ṣí iṣẹ́ rẹ tí o ti fi pamọ́",
+  "Nothing new has been saved over it. Restart {name} to try again.": "A kò fi ohun tuntun kankan pamọ́ sórí rẹ̀. Tún {name} bẹ̀rẹ̀ láti gbìyànjú lẹ́ẹ̀kan sí i.",
+  "Open without it": "Ṣí láìsí i"
 }

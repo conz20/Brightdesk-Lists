@@ -825,5 +825,8 @@
   "none": "کوئی نہیں",
   "Customise the ribbon": "ربن کو حسب منشا بنائیں",
   "Reset": "ری سیٹ کریں",
-  "Customise status bar": "اسٹیٹس بار کو حسب ضرورت بنائیں"
+  "Customise status bar": "اسٹیٹس بار کو حسب ضرورت بنائیں",
+  "{name} could not open your saved work": "{name} آپ کا محفوظ کیا ہوا کام نہیں کھول سکا",
+  "Nothing new has been saved over it. Restart {name} to try again.": "اس کے اوپر کوئی نئی چیز محفوظ نہیں کی گئی۔ دوبارہ کوشش کرنے کے لیے {name} کو دوبارہ شروع کریں۔",
+  "Open without it": "اس کے بغیر کھولیں"
 }

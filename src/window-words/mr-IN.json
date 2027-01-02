@@ -825,5 +825,8 @@
   "none": "काहीही नाही",
   "Customise the ribbon": "रिबन सानुकूलित करा",
   "Reset": "रीसेट करा",
-  "Customise status bar": "स्टेटस बार सानुकूल करा"
+  "Customise status bar": "स्टेटस बार सानुकूल करा",
+  "{name} could not open your saved work": "{name} तुमचे जतन केलेले काम उघडू शकले नाही",
+  "Nothing new has been saved over it. Restart {name} to try again.": "त्यावर काहीही नवीन जतन केलेले नाही. पुन्हा प्रयत्न करण्यासाठी {name} पुन्हा सुरू करा.",
+  "Open without it": "त्याशिवाय उघडा"
 }

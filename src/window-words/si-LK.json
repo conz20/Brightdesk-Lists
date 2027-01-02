@@ -825,5 +825,8 @@
   "none": "කිසිවක් නැත",
   "Customise the ribbon": "රිබනය අභිරුචිකරණය කරන්න",
   "Reset": "යළි සකසන්න",
-  "Customise status bar": "තත්ත්ව තීරුව රිසිකරණය කරන්න"
+  "Customise status bar": "තත්ත්ව තීරුව රිසිකරණය කරන්න",
+  "{name} could not open your saved work": "{name} හට ඔබේ සුරැකි වැඩ විවෘත කළ නොහැකි විය",
+  "Nothing new has been saved over it. Restart {name} to try again.": "ඒ මත අලුත් කිසිවක් සුරැකී නැත. නැවත උත්සාහ කිරීමට {name} යළි අරඹන්න.",
+  "Open without it": "එය නොමැතිව විවෘත කරන්න"
 }

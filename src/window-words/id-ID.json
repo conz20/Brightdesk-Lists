@@ -825,5 +825,8 @@
   "none": "tidak ada",
   "Customise the ribbon": "Sesuaikan pita",
   "Reset": "Atur ulang",
-  "Customise status bar": "Sesuaikan bilah status"
+  "Customise status bar": "Sesuaikan bilah status",
+  "{name} could not open your saved work": "{name} tidak dapat membuka pekerjaan Anda yang tersimpan",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Tidak ada hal baru yang disimpan menimpanya. Mulai ulang {name} untuk mencoba lagi.",
+  "Open without it": "Buka tanpanya"
 }

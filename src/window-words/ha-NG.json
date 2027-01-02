@@ -825,5 +825,8 @@
   "none": "babu",
   "Customise the ribbon": "Keɓance ribon",
   "Reset": "Sake saitawa",
-  "Customise status bar": "Daidaita sandar matsayi"
+  "Customise status bar": "Daidaita sandar matsayi",
+  "{name} could not open your saved work": "{name} ya kasa buɗe aikinku da aka adana",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Ba a adana wani sabon abu a kansa ba. Sake kunna {name} don sake gwadawa.",
+  "Open without it": "Buɗe ba tare da shi ba"
 }

@@ -825,5 +825,8 @@
   "none": "ምንም",
   "Customise the ribbon": "ሪባኑን አብጅ",
   "Reset": "ዳግም አስጀምር",
-  "Customise status bar": "የሁኔታ አሞሌን አብጅ"
+  "Customise status bar": "የሁኔታ አሞሌን አብጅ",
+  "{name} could not open your saved work": "{name} የተቀመጠ ሥራዎን መክፈት አልቻለም",
+  "Nothing new has been saved over it. Restart {name} to try again.": "በላዩ ላይ አዲስ ነገር አልተቀመጠም። እንደገና ለመሞከር {name}ን እንደገና ያስጀምሩ።",
+  "Open without it": "ያለ እሱ ክፈት"
 }

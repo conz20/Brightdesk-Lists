@@ -825,5 +825,8 @@
   "none": "ingen",
   "Customise the ribbon": "Tilpass båndet",
   "Reset": "Tilbakestill",
-  "Customise status bar": "Tilpass statuslinjen"
+  "Customise status bar": "Tilpass statuslinjen",
+  "{name} could not open your saved work": "{name} kunne ikke åpne det lagrede arbeidet ditt",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Ingenting nytt er lagret over det. Start {name} på nytt for å prøve igjen.",
+  "Open without it": "Åpne uten det"
 }

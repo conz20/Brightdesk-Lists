@@ -825,5 +825,8 @@
   "none": "なし",
   "Customise the ribbon": "リボンのユーザー設定",
   "Reset": "リセット",
-  "Customise status bar": "ステータス バーをカスタマイズ"
+  "Customise status bar": "ステータス バーをカスタマイズ",
+  "{name} could not open your saved work": "{name} は保存した作業を開けませんでした",
+  "Nothing new has been saved over it. Restart {name} to try again.": "新しい内容で上書きされてはいません。{name} を再起動して、もう一度お試しください。",
+  "Open without it": "作業なしで開く"
 }

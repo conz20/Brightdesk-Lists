@@ -825,5 +825,8 @@
   "none": "tiada",
   "Customise the ribbon": "Suaikan reben",
   "Reset": "Set semula",
-  "Customise status bar": "Sesuaikan bar status"
+  "Customise status bar": "Sesuaikan bar status",
+  "{name} could not open your saved work": "{name} tidak dapat membuka kerja anda yang disimpan",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Tiada apa-apa baharu disimpan di atasnya. Mulakan semula {name} untuk mencuba lagi.",
+  "Open without it": "Buka tanpanya"
 }

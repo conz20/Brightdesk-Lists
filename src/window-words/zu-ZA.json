@@ -825,5 +825,8 @@
   "none": "lutho",
   "Customise the ribbon": "Hlela iribhoni ngokwakho",
   "Reset": "Setha kabusha",
-  "Customise status bar": "Yenza ibha yesimo ibe ngeyakho"
+  "Customise status bar": "Yenza ibha yesimo ibe ngeyakho",
+  "{name} could not open your saved work": "I-{name} ayikwazanga ukuvula umsebenzi wakho olondoloziwe",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Akukho okusha okulondolozwe phezu kwawo. Qala kabusha i-{name} ukuze uzame futhi.",
+  "Open without it": "Vula ngaphandle kwawo"
 }

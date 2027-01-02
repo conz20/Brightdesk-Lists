@@ -825,5 +825,8 @@
   "none": "žiadne",
   "Customise the ribbon": "Prispôsobiť pás s nástrojmi",
   "Reset": "Obnoviť",
-  "Customise status bar": "Prispôsobiť stavový riadok"
+  "Customise status bar": "Prispôsobiť stavový riadok",
+  "{name} could not open your saved work": "{name} nemôže otvoriť vašu uloženú prácu",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Nič nové ju neprepísalo. Reštartujte {name} a skúste to znova.",
+  "Open without it": "Otvoriť bez nej"
 }

@@ -825,5 +825,8 @@
   "none": "nincs",
   "Customise the ribbon": "Menüszalag testreszabása",
   "Reset": "Visszaállítás",
-  "Customise status bar": "Állapotsor testreszabása"
+  "Customise status bar": "Állapotsor testreszabása",
+  "{name} could not open your saved work": "A {name} nem tudta megnyitni a mentett munkáját",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Semmi új nem került a helyére. Indítsa újra a {name} programot az ismételt próbálkozáshoz.",
+  "Open without it": "Megnyitás nélküle"
 }

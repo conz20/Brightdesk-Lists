@@ -825,5 +825,8 @@
   "none": "ללא",
   "Customise the ribbon": "התאמה אישית של רצועת הכלים",
   "Reset": "איפוס",
-  "Customise status bar": "התאמה אישית של שורת המצב"
+  "Customise status bar": "התאמה אישית של שורת המצב",
+  "{name} could not open your saved work": "{name} לא הצליח לפתוח את העבודה השמורה שלך",
+  "Nothing new has been saved over it. Restart {name} to try again.": "שום דבר חדש לא נשמר מעליה. יש להפעיל מחדש את {name} כדי לנסות שוב.",
+  "Open without it": "פתיחה בלעדיה"
 }

@@ -825,5 +825,8 @@
   "none": "nenhum",
   "Customise the ribbon": "Personalizar a faixa de opções",
   "Reset": "Redefinir",
-  "Customise status bar": "Personalizar a barra de status"
+  "Customise status bar": "Personalizar a barra de status",
+  "{name} could not open your saved work": "O {name} não conseguiu abrir seu trabalho salvo",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Nada novo foi salvo por cima dele. Reinicie o {name} para tentar de novo.",
+  "Open without it": "Abrir sem ele"
 }

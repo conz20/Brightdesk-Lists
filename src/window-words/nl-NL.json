@@ -825,5 +825,8 @@
   "none": "geen",
   "Customise the ribbon": "Lint aanpassen",
   "Reset": "Herstellen",
-  "Customise status bar": "Statusbalk aanpassen"
+  "Customise status bar": "Statusbalk aanpassen",
+  "{name} could not open your saved work": "{name} kon uw opgeslagen werk niet openen",
+  "Nothing new has been saved over it. Restart {name} to try again.": "Er is niets nieuws overheen opgeslagen. Start {name} opnieuw om het nog eens te proberen.",
+  "Open without it": "Openen zonder dit werk"
 }
