@@ -15,7 +15,7 @@ test('Lists has its own workspace rather than the generic rich-text editor', () 
   assert.match(html, /id="lists-sidebar-items"/);
   assert.match(html, /id="lists-table"/);
   assert.match(renderer, /function renderListsWorkspace\(\)/);
-  assert.match(renderer, /if \(isLists\) renderListsWorkspace\(\)/);
+  assert.match(renderer, /^    renderListsWorkspace\(\);$/m);
   assert.match(renderer, /lists: \{ title: 'My lists', lists: \[\] \}/);
   assert.ok(html.indexOf('src="lists-service.js"') < html.indexOf('src="app.js"'));
 });
