@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What Linux software centres show about Brightdesk Lists. Check changes with: appstreamcli validate -->
+<component type="desktop-application">
+  <id>org.brightdesk.lists</id>
+  <name>Brightdesk Lists</name>
+  <summary>Keep track of things in lists offline</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="org.brightdesk">
+    <name>Brightdesk</name>
+  </developer>
+  <description>
+    <p>Brightdesk Lists keeps lists with your own columns and items on your own computer. It works without the internet and without an account.</p>
+    <ul>
+      <li>Create lists with the columns you need</li>
+      <li>Sort, filter and search your lists</li>
+      <li>Dictate with speech recognition that stays on your computer</li>
+    </ul>
+    <p>Your files stay on your computer. There are no advertisements and nothing is recorded about how you use it.</p>
+  </description>
+  <launchable type="desktop-id">org.brightdesk.lists.desktop</launchable>
+  <categories>
+    <category>Office</category>
+  </categories>
+  <url type="homepage">https://github.com/conz20/Brightdesk-Lists</url>
+  <url type="bugtracker">https://github.com/conz20/Brightdesk-Lists/issues</url>
+  <url type="vcs-browser">https://github.com/conz20/Brightdesk-Lists</url>
+  <branding>
+    <color type="primary" scheme_preference="light">#539e96</color>
+    <color type="primary" scheme_preference="dark">#0a665e</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+</component>
